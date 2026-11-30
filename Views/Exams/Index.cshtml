@@ -39,7 +39,7 @@
                     @if (isStaff)
                     {
                         <form asp-action="Delete" asp-controller="Exams" asp-route-id="@exam.Id" method="post" class="d-inline"
-                              onsubmit="return confirm('¿Borrar este examen y sus preguntas?'); event.stopPropagation();">
+                              onsubmit="return confirm('¿Estás seguro de que quieres eliminar este examen? Esto borrará sus preguntas y, si los hay, los intentos de los alumnos asociados.'); event.stopPropagation();">
                             <button type="submit" class="btn btn-sm btn-outline-danger">Borrar</button>
                         </form>
                     }
