@@ -86,8 +86,15 @@ else
         </tbody>
     </table>
 
-    <form asp-action="TryDetail" asp-controller="Exams" method="post">
+    <form asp-action="TryDetail" asp-controller="Exams" method="post" asp-validation-summary="ModelOnly">
         <input type="hidden" name="attemptId" value="@Model.Id" />
+
+        @if (ViewBag.ErrorComentario != null)
+        {
+            <div class="alert alert-danger">
+                @ViewBag.ErrorComentario
+            </div>
+        }
 
         <div class="card mb-4">
             <div class="card-body">
@@ -95,12 +102,13 @@ else
 
                 <div class="mb-3">
                     <label class="form-label">Nota del Profesor (0-10)</label>
-                    <input class="form-control" name="profesorNota" type="number" step="0.01" min="0" max="10" value="@(Model.ProfesorNota.HasValue ? Model.ProfesorNota.Value.ToString("F2") : "")" />
+                    <input class="form-control" name="profesorNota" type="number" step="0.01" min="0" max="10" value="@(Model.ProfesorNota.HasValue ? Model.ProfesorNota.Value.ToString("F2") : (Model.Score?.ToString("F2") ?? ""))" />
                 </div>
 
                 <div class="mb-3">
                     <label class="form-label">Comentarios del Profesor</label>
-                    <textarea class="form-control" name="comentarioProfesor" rows="3">@Model.ComentarioProfesor</textarea>
+                    <textarea class="form-control" name="comentarioProfesor" rows="3" asp-validation-for="ComentarioProfesor">@Model.ComentarioProfesor</textarea>
+                    <span class="text-danger" asp-validation-for="ComentarioProfesor"></span>
                 </div>
 
                 <button type="submit" class="btn btn-primary">Guardar Revisión</button>
