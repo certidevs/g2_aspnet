@@ -22,14 +22,17 @@
     <div class="card-body p-4">
         <h2 class="h4 mb-1">@Model.Name</h2>
         <p class="text-secondary">@Model.Description</p>
-        <dl class="row mb-0">
-            <dt class="col-sm-3">Dirección</dt>
-            <dd class="col-sm-9">@Model.Address</dd>
-            <dt class="col-sm-3">Ciudad</dt>
-            <dd class="col-sm-9">@Model.City</dd>
-            <dt class="col-sm-3">Teléfono</dt>
-            <dd class="col-sm-9">@Model.Phone</dd>
-        </dl>
+        <div class="d-flex align-items-center gap-3">
+            <dl class="row mb-0 flex-grow-1">
+                <dt class="col-sm-3">Dirección</dt>
+                <dd class="col-sm-9">@Model.Address</dd>
+                <dt class="col-sm-3">Ciudad</dt>
+                <dd class="col-sm-9">@Model.City</dd>
+                <dt class="col-sm-3">Teléfono</dt>
+                <dd class="col-sm-9">@Model.Phone</dd>
+            </dl>
+            <img class="img-fluid centro-educativo flex-shrink-0" src="~/images/centro-educativo.svg" alt="Centro educativo" />
+        </div>
     </div>
     <div class="card-footer bg-transparent">
         <a class="btn btn-outline-secondary" asp-action="Index">Volver a centros</a>
@@ -81,7 +84,7 @@
         </div>
     }
 }
-else 
+else
 {
     <div class="alert alert-info">Inicia sesión para ver las aulas.</div>
 }

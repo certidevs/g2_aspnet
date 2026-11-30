@@ -270,3 +270,9 @@ h1, h2, h3, h4, h5, h6,
   border-style: solid;
   background-color: var(--bs-primary-bg-subtle);
 }
+
+/* SVG de centro educativo */
+.centro-educativo {
+    width: 120px;
+    height: auto;
+}
