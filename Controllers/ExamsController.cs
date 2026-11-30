@@ -750,7 +750,7 @@ public class ExamsController : Controller
     // Guarda la nota y comentario del profesor para un intento de examen.
     [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Teacher)]
     [HttpPost]
-    public IActionResult TryDetail(int attemptId, double profesorNota, string comentarioProfesor)
+    public IActionResult TryDetail(int attemptId, double? profesorNota, string comentarioProfesor)
     {
         var attempt = context.ExamAttempts
             .Include(ea => ea.Exam)
@@ -767,7 +767,29 @@ public class ExamsController : Controller
             return Forbid();
         }
 
-        attempt.ProfesorNota = profesorNota;
+        // Nota final: si el profesor no puso nota, se usa la automática
+        double? notaFinal = profesorNota ?? attempt.Score;
+
+        // Si el profesor modificó la nota respecto a la automática, el comentario es obligatorio
+        if (profesorNota.HasValue && attempt.Score.HasValue && profesorNota.Value != attempt.Score.Value)
+        {
+            if (string.IsNullOrWhiteSpace(comentarioProfesor))
+            {
+                ModelState.AddModelError(nameof(ExamAttempt.ComentarioProfesor), "Debe escribir un comentario al modificar la nota automática.");
+                ViewBag.ErrorComentario = "Debe escribir un comentario al modificar la nota automática.";
+
+                // Recargar el intento con sus respuestas para devolver la vista con el error
+                attempt = context.ExamAttempts
+                    .Include(ea => ea.Student)
+                    .Include(ea => ea.Exam).ThenInclude(e => e!.Questions)
+                    .Include(ea => ea.Answers).ThenInclude(a => a!.Question)
+                    .FirstOrDefault(ea => ea.Id == attemptId)!;
+
+                return View(attempt);
+            }
+        }
+
+        attempt.ProfesorNota = notaFinal;
         attempt.ComentarioProfesor = string.IsNullOrWhiteSpace(comentarioProfesor) ? null : comentarioProfesor.Trim();
         attempt.Validado = true;
         attempt.FechaValidacion = DateTime.UtcNow;
