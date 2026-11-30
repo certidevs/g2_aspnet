@@ -142,19 +142,19 @@ public sealed class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             .HasForeignKey(q => q.ExamId)
             .OnDelete(DeleteBehavior.Cascade);
 
-        // Restrict: un intento de examen pertenece a un examen y a un alumno; no se borra un examen con intentos.
+        // Cascade: un intento de examen pertenece a un examen; al borrar el examen se borran sus intentos.
         modelBuilder.Entity<ExamAttempt>()
             .HasOne(ea => ea.Exam)
             .WithMany(e => e.ExamAttempts)
             .HasForeignKey(ea => ea.ExamId)
-            .OnDelete(DeleteBehavior.Restrict);
+            .OnDelete(DeleteBehavior.Cascade);
 
-        // Restrict: no se borra un alumno que tiene intentos de examen.
+        // Cascade: al borrar un alumno se borran también sus intentos de examen.
         modelBuilder.Entity<ExamAttempt>()
             .HasOne(ea => ea.Student)
             .WithMany()
             .HasForeignKey(ea => ea.StudentId)
-            .OnDelete(DeleteBehavior.Restrict);
+            .OnDelete(DeleteBehavior.Cascade);
 
         // Cascade: una respuesta es parte de un intento y no tiene sentido sin él.
         modelBuilder.Entity<ExamAnswer>()
@@ -163,12 +163,12 @@ public sealed class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             .HasForeignKey(a => a.ExamAttemptId)
             .OnDelete(DeleteBehavior.Cascade);
 
-        // Restrict: una respuesta pertenece a una pregunta; no se borra una pregunta con respuestas de intentos.
+        // Restrict: si se borra una pregunta, tambien sus respuestas.
         modelBuilder.Entity<ExamAnswer>()
             .HasOne(a => a.Question)
             .WithMany()
             .HasForeignKey(a => a.QuestionId)
-            .OnDelete(DeleteBehavior.Restrict);
+            .OnDelete(DeleteBehavior.Cascade);
 
 
     }
