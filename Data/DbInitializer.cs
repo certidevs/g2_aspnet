@@ -25,6 +25,7 @@ public static class DbInitializer
         await EnsureRoleAsync(roleManager, RoleNames.Admin);
         await EnsureRoleAsync(roleManager, RoleNames.Teacher);
         await EnsureRoleAsync(roleManager, RoleNames.Student);
+        await EnsureRoleAsync(roleManager, RoleNames.Gestor);
 
         var userManager = services.GetRequiredService<UserManager<ApplicationUser>>();
         await EnsureUserAsync(
