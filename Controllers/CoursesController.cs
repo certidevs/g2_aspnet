@@ -69,7 +69,7 @@ public class CoursesController : Controller
     }
 
     [HttpGet]
-    [Authorize]
+    [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Gestor)]
     public IActionResult Create()
     {
         var course = new Course();
@@ -78,7 +78,7 @@ public class CoursesController : Controller
     }
 
     [HttpGet]
-    [Authorize]
+    [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Gestor)]
     public IActionResult Edit(int id)
     {
         var course = context.Courses.Find(id);
@@ -126,7 +126,7 @@ public class CoursesController : Controller
         return View("Details", course);
     }
 
-    [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Teacher)]
+    [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Gestor + "," + RoleNames.Teacher)]
     [HttpPost]
     public IActionResult Start(int id)
     {
@@ -171,7 +171,7 @@ public class CoursesController : Controller
         return RedirectToAction("Details", new { id });
     }
 
-    [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Teacher)]
+    [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Gestor + "," + RoleNames.Teacher)]
     [HttpPost]
     public IActionResult Finish(int id)
     {
@@ -203,7 +203,7 @@ public class CoursesController : Controller
     }
 
     [HttpPost]
-    [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Teacher)]
+    [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Gestor)]
     [ValidateAntiForgeryToken]
     public IActionResult Save(Course course)
     {
@@ -235,7 +235,7 @@ public class CoursesController : Controller
     }
 
     [HttpPost]
-    [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Teacher)]
+    [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Gestor)]
     [ValidateAntiForgeryToken]
     public IActionResult Delete(int id)
     {
