@@ -1,3 +1,4 @@
+@using System.Diagnostics.Eventing.Reader
 @model Academy
 @{
     ViewData["Title"] = Model.Name;
@@ -35,9 +36,9 @@
     </div>
 </div>
 
+<h2 class="h4">Aulas</h2>
 @if (User.Identity?.IsAuthenticated == true)
 {
-    <h2 class="h4">Aulas</h2>
     @if (Model.Classrooms.Count == 0)
     {
         <div class="alert alert-info">Este centro todavía no tiene aulas.</div>
@@ -79,6 +80,10 @@
             </table>
         </div>
     }
+}
+else 
+{
+    <div class="alert alert-info">Inicia sesión para ver las aulas.</div>
 }
 
 <h2 class="h4">Cursos</h2>
