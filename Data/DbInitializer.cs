@@ -70,6 +70,13 @@ public static class DbInitializer
             displayName: "Lucía Fernández",
             password: "Student123!",
             role: RoleNames.Student);
+        await EnsureUserAsync(
+            userManager,
+            username: "gestor",
+            email: "gestor@g2.local",
+            displayName: "Melocoton",
+            password: "Gestor123!",
+            role: RoleNames.Gestor);
 
         // Cuentas demo ya creadas: "user" y "teacher" son profesores; "student", "student2" y "student3", alumnos.
         var teacher1 = context.Users.First(u => u.UserName == "user");
