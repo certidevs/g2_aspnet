@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Serialization;           // Serializar es transformar de objeto a texto (JSON)
 using G2AspNet.Data;
@@ -750,7 +751,7 @@ public class ExamsController : Controller
     // Guarda la nota y comentario del profesor para un intento de examen.
     [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Teacher)]
     [HttpPost]
-    public IActionResult TryDetail(int attemptId, double? profesorNota, string comentarioProfesor)
+    public IActionResult TryDetail(int attemptId, string profesorNota, string comentarioProfesor)
     {
         var attempt = context.ExamAttempts
             .Include(ea => ea.Exam)
@@ -767,11 +768,19 @@ public class ExamsController : Controller
             return Forbid();
         }
 
-        // Nota final: si el profesor no puso nota, se usa la automática
-        double? notaFinal = profesorNota ?? attempt.Score;
+        // Nota final: parsear con cultura invariante para aceptar tanto punto como coma decimal
+        double? notaParseada = null;
+        if (!string.IsNullOrWhiteSpace(profesorNota))
+        {
+            var valorNormalizado = profesorNota.Replace(',', '.');
+            double.TryParse(valorNormalizado, NumberStyles.Any, CultureInfo.InvariantCulture, out var np);
+            notaParseada = np;
+        }
+
+        double? notaFinal = notaParseada ?? attempt.Score;
 
         // Si el profesor modificó la nota respecto a la automática, el comentario es obligatorio
-        if (profesorNota.HasValue && attempt.Score.HasValue && profesorNota.Value != attempt.Score.Value)
+        if (profesorNota != null && attempt.Score.HasValue && notaParseada.HasValue && notaParseada.Value != attempt.Score.Value)
         {
             if (string.IsNullOrWhiteSpace(comentarioProfesor))
             {
