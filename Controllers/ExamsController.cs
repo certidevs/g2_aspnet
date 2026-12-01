@@ -916,7 +916,7 @@ public class ExamsController : Controller
         context.SaveChanges();
 
         TempData["Message"] = $"Se han validado {intentos.Count} intentos y se han creado las notas en calificaciones.";
-        return RedirectToAction("Validate", new { id = exam.Id });
+        return RedirectToAction("Index");
     }
 
     // Elimina un examen y sus preguntas e intentos asociados (en cascada).
