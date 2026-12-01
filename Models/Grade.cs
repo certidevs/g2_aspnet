@@ -37,4 +37,7 @@ public class Grade
     public ExamAttempt? ExamAttempt { get; set; }
 
     public bool IsRead { get; set; } = false;
+
+    // Nombre de la foto guardada en wwwroot/uploads/exams
+    public string? ImageFileName { get; set; }
 }

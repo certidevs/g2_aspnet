@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc.Rendering; // SelectList (desplegable del formula
 using Microsoft.EntityFrameworkCore;
 using G2AspNet.Data;
 using G2AspNet.Models;
+using G2AspNet.Services;
 using Microsoft.AspNetCore.Authorization;
 using G2AspNet.Utilities;
 
@@ -11,10 +12,12 @@ namespace G2AspNet.Controllers;
 public class GradesController : Controller
 {
     private readonly ApplicationDbContext context;
+    private readonly ImageStorage images;
 
-    public GradesController(ApplicationDbContext context)
+    public GradesController(ApplicationDbContext context, ImageStorage images)
     {
         this.context = context;
+        this.images = images;
     }
 
     // Devuelve las notas visibles según el rol del usuario.
@@ -150,7 +153,7 @@ public class GradesController : Controller
 
     [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Teacher)]
     [HttpPost]
-    public IActionResult Save(Grade grade)
+    public IActionResult Save(Grade grade, IFormFile? image, bool removeImage)
     {
         // La matrícula tiene que existir: si no, la base de datos rechaza la clave foránea (error 500).
         if (!context.Enrollments.Any(e => e.Id == grade.EnrollmentId))
@@ -166,6 +169,23 @@ public class GradesController : Controller
 
         if (grade.Id == 0)
         {
+            // Guardar imagen si se subió, o asignar placeholder aleatorio fijo
+            if (image != null)
+            {
+                var upload = images.Save(image, ImageFolder.Exams);
+                if (!upload.Succeeded)
+                {
+                    ModelState.AddModelError(string.Empty, upload.Error!);
+                    LoadEnrollments(grade);
+                    return View("Form", grade);
+                }
+                grade.ImageFileName = upload.FileName;
+            }
+            else
+            {
+                grade.ImageFileName = $"placeholder{new Random().Next(1, 5)}.jpg";
+            }
+
             context.Grades.Add(grade);
         }
         else
@@ -182,6 +202,27 @@ public class GradesController : Controller
             if (!isAdmin && !GradeRules.EsDocenteDelCurso(context, existing.Enrollment!.CourseId, User.GetRequiredUserId()))
             {
                 return Forbid();
+            }
+
+            // Guardar imagen si se subió, o mantener la actual / quitarla
+            if (image != null)
+            {
+                var upload = images.Save(image, ImageFolder.Exams);
+                if (!upload.Succeeded)
+                {
+                    ModelState.AddModelError(string.Empty, upload.Error!);
+                    LoadEnrollments(grade);
+                    return View("Form", grade);
+                }
+                existing.ImageFileName = upload.FileName;
+            }
+            else if (removeImage)
+            {
+                existing.ImageFileName = null;
+            }
+            else
+            {
+                existing.ImageFileName = context.Grades.AsNoTracking().Where(g => g.Id == grade.Id).Select(g => g.ImageFileName).FirstOrDefault();
             }
 
             existing.Value = grade.Value;
