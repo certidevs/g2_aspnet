@@ -7,6 +7,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;           // Serializar es transformar de objeto a texto (JSON)
 using G2AspNet.Data;
 using G2AspNet.Models;
+using G2AspNet.Services;
 using G2AspNet.Utilities;
 
 namespace G2AspNet.Controllers;
@@ -14,10 +15,12 @@ namespace G2AspNet.Controllers;
 public class ExamsController : Controller
 {
     private readonly ApplicationDbContext context;
+    private readonly ImageStorage images;
 
-    public ExamsController(ApplicationDbContext context)
+    public ExamsController(ApplicationDbContext context, ImageStorage images)
     {
         this.context = context;
+        this.images = images;
     }
 
     // Devuelve los exámenes visibles según el rol del usuario.
@@ -348,7 +351,7 @@ public class ExamsController : Controller
     // accion="saveExam": valida y guarda el examen con todas sus preguntas en la base de datos.
     [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Teacher)]
     [HttpPost]
-    public IActionResult Save(Exam exam, Question pregunta, string accion)
+    public IActionResult Save(Exam exam, Question pregunta, string accion, IFormFile? image)
     {
         if (accion == "saveQuestion")
         {
@@ -487,6 +490,33 @@ public class ExamsController : Controller
             }
             exam.TeacherId = User.GetRequiredUserId();
             exam.CreatedAt = DateTime.UtcNow;
+
+            // Guardar imagen si se subió, o asignar placeholder aleatorio fijo
+            if (image != null)
+            {
+                var upload = images.Save(image, ImageFolder.Exams);
+                if (!upload.Succeeded)
+                {
+                    ModelState.AddModelError(string.Empty, upload.Error!);
+                    var preguntasJson = TempData.Peek("PreguntasBorrador") as string;
+                    var preguntasDtos = string.IsNullOrEmpty(preguntasJson)
+                        ? new List<QuestionBorradorDto>()
+                        : JsonSerializer.Deserialize<List<QuestionBorradorDto>>(preguntasJson) ?? new List<QuestionBorradorDto>();
+                    var preguntas = preguntasDtos.Select(MapQuestionDtoToEntity).ToList();
+                    ViewBag.Preguntas = preguntas;
+                    ViewBag.PreguntaActual = pregunta ?? new Question { ExamId = exam.Id };
+                    ViewBag.EsPrimeraPregunta = preguntas.Count == 0;
+                    ViewBag.AreQuestionNotSaved = AreQuestionNotSaved(pregunta!);
+                    ViewBag.Courses = new SelectList(context.Courses.OrderBy(c => c.Name).ToList(), "Id", "Name");
+                    return View("Form", exam);
+                }
+                exam.ImageFileName = upload.FileName;
+            }
+            else
+            {
+                exam.ImageFileName = $"placeholder{new Random().Next(1, 5)}.jpg";
+            }
+
             context.Exams.Add(exam);
             context.SaveChanges(); // Para obtener el Id generado
         }
@@ -508,6 +538,32 @@ public class ExamsController : Controller
             existing.Description = exam.Description;
             existing.CourseId = exam.CourseId;
             existing.IsActive = exam.IsActive;
+
+            // Guardar imagen si se subió, o mantener la actual
+            if (image != null)
+            {
+                var upload = images.Save(image, ImageFolder.Exams);
+                if (!upload.Succeeded)
+                {
+                    ModelState.AddModelError(string.Empty, upload.Error!);
+                    var preguntasJson = TempData.Peek("PreguntasBorrador") as string;
+                    var preguntasDtos = string.IsNullOrEmpty(preguntasJson)
+                        ? new List<QuestionBorradorDto>()
+                        : JsonSerializer.Deserialize<List<QuestionBorradorDto>>(preguntasJson) ?? new List<QuestionBorradorDto>();
+                    var preguntas = preguntasDtos.Select(MapQuestionDtoToEntity).ToList();
+                    ViewBag.Preguntas = preguntas;
+                    ViewBag.PreguntaActual = pregunta ?? new Question { ExamId = exam.Id };
+                    ViewBag.EsPrimeraPregunta = preguntas.Count == 0;
+                    ViewBag.AreQuestionNotSaved = AreQuestionNotSaved(pregunta!);
+                    ViewBag.Courses = new SelectList(context.Courses.OrderBy(c => c.Name).ToList(), "Id", "Name");
+                    return View("Form", exam);
+                }
+                existing.ImageFileName = upload.FileName;
+            }
+            else
+            {
+                existing.ImageFileName = context.Exams.AsNoTracking().Where(e => e.Id == exam.Id).Select(e => e.ImageFileName).FirstOrDefault();
+            }
 
             exam = existing;
         }
@@ -540,6 +596,16 @@ public class ExamsController : Controller
         }
 
         context.SaveChanges();
+
+        // Borrar imagen antigua si se reemplazó con una nueva
+        if (image != null && exam.Id > 0)
+        {
+            var oldImage = context.Exams.AsNoTracking().Where(e => e.Id == exam.Id).Select(e => e.ImageFileName).FirstOrDefault();
+            if (oldImage != null && oldImage != exam.ImageFileName)
+            {
+                images.Delete(oldImage, ImageFolder.Exams);
+            }
+        }
 
         // Limpiar borrador de TempData
         TempData.Remove("ExamBorrador");
