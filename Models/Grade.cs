@@ -35,4 +35,6 @@ public class Grade
 
     public int? ExamAttemptId { get; set; }
     public ExamAttempt? ExamAttempt { get; set; }
+
+    public bool IsRead { get; set; } = false;
 }
