@@ -26,7 +26,7 @@
 {
     <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@Model.Id">Editar examen/Añadir preguntas</a>
     
-    @if (Model.FechaCierre.HasValue && DateTime.UtcNow > Model.FechaCierre.Value)
+    @if (Model.FechaCierre.HasValue && DateTime.UtcNow > Model.FechaCierre.Value && !Model.Validated)
     {
         <a class="btn btn-sm btn-success" asp-action="Validate" asp-route-id="@Model.Id">Revisión examen</a>
     }
