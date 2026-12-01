@@ -107,18 +107,31 @@ public class ExamsController : Controller
     }
 
     // Listado de exámenes.
-    // Un admin o profesor ve todos; un alumno solo ve los exámenes activos.
+    // Un admin o profesor ve todos agrupados por estado (abiertos, pendientes de revisión, revisados);
+    // un alumno solo ve los exámenes abiertos de sus cursos con matrícula válida.
     [Authorize]
     public IActionResult Index()
     {
+        var nownow = DateTime.UtcNow;
+        var isStaff = User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Teacher);
+
         var query = VisibleExams();
 
-        if (!User.IsInRole(RoleNames.Admin) && !User.IsInRole(RoleNames.Teacher))
+        if (!isStaff)
         {
-            query = query.Where(e => e.IsActive);
+            // Alumno: solo exámenes abiertos (fecha de cierre no pasada)
+            query = query.Where(e => !e.FechaCierre.HasValue || e.FechaCierre.Value > nownow);
         }
 
         var exams = query.OrderByDescending(e => e.CreatedAt).ToList();
+
+        if (isStaff)
+        {
+            ViewBag.ExamsActivos = exams.Where(e => !e.FechaCierre.HasValue || e.FechaCierre.Value > nownow).ToList();
+            ViewBag.ExamsPendientes = exams.Where(e => e.FechaCierre.HasValue && e.FechaCierre.Value <= nownow && !e.Validated).ToList();
+            ViewBag.ExamsRevisados = exams.Where(e => e.Validated).ToList();
+        }
+
         return View(exams);
     }
 
@@ -192,13 +205,13 @@ public class ExamsController : Controller
             }
 
             // Verificar fechas de apertura y cierre
-            var ahora = DateTime.UtcNow;
-            if (exam.FechaApertura.HasValue && ahora < exam.FechaApertura.Value)
+            var nownow = DateTime.UtcNow;
+            if (exam.FechaApertura.HasValue && nownow < exam.FechaApertura.Value)
             {
                 TempData["Error"] = $"Este examen aún no está disponible. Se abre el {exam.FechaApertura.Value:dd/MM/yyyy HH:mm}.";
                 return RedirectToAction("Index");
             }
-            if (exam.FechaCierre.HasValue && ahora > exam.FechaCierre.Value)
+            if (exam.FechaCierre.HasValue && nownow > exam.FechaCierre.Value)
             {
                 TempData["Error"] = $"Este examen ya se cerró el {exam.FechaCierre.Value:dd/MM/yyyy HH:mm}.";
                 return RedirectToAction("Index");
@@ -570,13 +583,13 @@ public class ExamsController : Controller
             }
 
             // Verificar fechas
-            var ahora = DateTime.UtcNow;
-            if (exam.FechaApertura.HasValue && ahora < exam.FechaApertura.Value)
+            var nownow = DateTime.UtcNow;
+            if (exam.FechaApertura.HasValue && nownow < exam.FechaApertura.Value)
             {
                 TempData["Error"] = $"Este examen aún no está disponible.";
                 return RedirectToAction("Index");
             }
-            if (exam.FechaCierre.HasValue && ahora > exam.FechaCierre.Value)
+            if (exam.FechaCierre.HasValue && nownow > exam.FechaCierre.Value)
             {
                 TempData["Error"] = $"Este examen ya se cerró.";
                 return RedirectToAction("Index");
@@ -697,8 +710,8 @@ public class ExamsController : Controller
         }
 
         // Solo accesible cuando el examen ha cerrado
-        var ahora = DateTime.UtcNow;
-        if (exam.FechaCierre.HasValue && ahora < exam.FechaCierre.Value)
+        var nownow = DateTime.UtcNow;
+        if (exam.FechaCierre.HasValue && nownow < exam.FechaCierre.Value)
         {
             TempData["Error"] = $"Este examen aún está abierto. Se cierra el {exam.FechaCierre.Value:dd/MM/yyyy HH:mm}.";
             return RedirectToAction("Details", new { id = exam.Id });
