@@ -55,26 +55,38 @@ Lo que funciona ahora mismo.
 ## 6. Reparto por persona
 
 ### Alfonso
-- [x] Ocultar botones de Matricula, Examen, Notas para no logeados
-- [x] La ocultacion de botones esta reflejada en Controllers? Debe estar en Controllers?
+- [x] Ocultar botones de Matricula, Examen, Notas para no logeados.
+- [x] Los permisos de acceso a ciertas vistas debe estar reflejada en Controllers.
+- [ ] Un alumno puede cambiar de curso una matricula ya pagada y no deberia poder.
+- [ ] Fecha y numero de intentos al crear un examen.
+- [x] Crear Rol gestor. (Hecho por Ruben).
+    - [ ] Modificar la autorizacion por roles o avisar de hacerlo para toda entidad.
 
 ### Ruben
 - [x] Detalles de curso abierto a todos. Ocultar cierta informacion a discrecion de Ruben.
-- [ ] Vista para gestor donde para añadir profesor a curso 
-- [x] La ocultacion de botones esta reflejada en Controllers? Debe estar en Controllers?
+- [ ] Vista para gestor que sirva para añadir profesor a curso .
+- [x] Los permisos de acceso a ciertas vistas debe estar reflejada en Controllers.
+- [ ] Un profesor puede editar o borrar cursos de otro y no deberia.
+  - [ ] Posible solucion: si estas logueado como teacher, que solo te aparezcan tus cursos (hasta ahora aparecen todos los cursos). Quiza para esto deba haber dos vistas, "Mis cursos" y "Todos los cursos". (Ambas pueden estar en el mismo .cshtml).
+- [ ] Introducir imagenes: posibilidad de añadir imagen en el form de creacion/edicion y que aparezca en el curso correspondiente.
+  - [ ] Actualmente con el formato tabla en el indice de cursos puede aparecer como imagen pequeña a modo de avatar, despues podria cambiarse a una vista por tarjetas como propone Alan y ponerlas mas grandes y visibles.
 
 ### Pol
-- [x] Ocultar Boton Aulas para no logeados
-- [x] Academias abierto a todos
-- [ ] Detalles Academia abierto a todos, pero aulas oculto y solo visible para usuarios con dichas aulas.
-- [ ] La ocultacion de botones esta reflejada en Controllers? Debe estar en Controllers?
+- [x] Ocultar Boton Aulas para no logeados.
+- [x] Academias abierto a todos.
+- [x] Detalles Academia abierto a todos, pero aulas oculto y solo visible para usuarios con dichas aulas.
+- [ ] Los permisos de acceso a ciertas vistas debe estar reflejada en Controllers.
+- [ ] Alta de aulas. (No existe un boton para entrar al formulario de creacion de un nuevo aula).
+- [ ] Un alumno tiene capacidad de crear y renombrar centro, no deberia tener esa capacidad.
+- [ ] Introducir imagenes: posibilidad de añadir imagen en el form de creacion/edicion y que aparezca en la academia correspondiente.
+  - [ ] Actualmente con el formato tabla en el indice de academias puede aparecer como imagen pequeña a modo de avatar, despues podria cambiarse a una vista por tarjetas como propone Alan y ponerlas mas grandes y visibles.
 
 ### Juanma
 - [x] Ocultar Boton lecciones para no logeados.
-- [ ] Lecciones visibles segun logging. (Solo te aparecen las lecciones de los cursos donde estas matriculado.)
-- [ ] La ocultacion de botones esta reflejada en Controllers? Debe estar en Controllers?
-- [ ] Crear Rol gestor.
-    - [ ] Modificar la autorizacion por roles o avisar de hacerlo para toda entidad
+- [ ] CRUD de lecciones. Es decir faltan los botones para crear, editar o borrar lecciones. Todo esto asociado a los roles pertinentes y reflejado en controlador.
+- [ ] Lecciones visibles segun logging. (Solo deben aparecer las lecciones de los cursos donde estas matriculado, no el resto).
+- [ ] En la Vista de detalle de Lecciones, la parte de asistencia solo debe poder verla el profesor asociado a dicho curso. El resto si que podra verlo el alumno que pertenezca a dicho curso.
+- [ ] Actualizar controlador para impedir a no autorizados a acceder a las vistas que no deben. (Aunque se oculte el boton de 'Lecciones' un usuario no loggeado puede acceder por url).
 
 
 
@@ -88,9 +100,6 @@ Lo que funciona ahora mismo.
 
 ### Propuestas y arreglos
 - Alfonso:
-    - Bug exam: al mandar la nota corregida, si el profesor no la cambia, no se guarda por defecto la automatica.
-    - Bug exam: form de preguntas tiene modo oscuro erroneo
-    - Feature exam: si la nota del profesor difiere de la auto, es obligatorio que escriba un coment
     - Feature exam: al dar a validar todo y enviar, volver a la vista de examenes y cerrar esa validacion
     - Feature exam: cuando un examen este para revision, indicarlo en la vista. Cuando el examen ya haya sido mandado a calificaciones se quita o se hace una distincion en la vista de terminados y acciones pendientes
     - Feature grades: poner las notas mas recientes al inicio o una distincion entre todas las notas y nuevas actualizaciones

@@ -896,7 +896,7 @@ public class ExamsController : Controller
         return RedirectToAction("Validate", new { id = exam.Id });
     }
 
-    // Elimina un examen y sus preguntas asociadas.
+    // Elimina un examen y sus preguntas e intentos asociados (en cascada).
     [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Teacher)]
     [HttpPost]
     public IActionResult Delete(int id)
@@ -917,6 +917,6 @@ public class ExamsController : Controller
         context.SaveChanges();
 
         TempData["Message"] = "Examen eliminado correctamente.";
-        return RedirectToAction("Details");
+        return RedirectToAction("Index");
     }
 }

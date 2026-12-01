@@ -296,6 +296,16 @@ public sealed class UserService
         }
 
         var avatarFileName = user.AvatarFileName;
+
+        // Verificar que el usuario no tenga registros relacionados que impidan el borrado
+        var tieneMatriculas = context.Enrollments.Any(e => e.StudentId == id);
+        var tieneIntentos = context.ExamAttempts.Any(ea => ea.StudentId == id);
+
+        if (tieneMatriculas || tieneIntentos)
+        {
+            return Failure("No se puede eliminar el usuario porque tiene matrículas asociadas.");
+        }
+
         var result = await userManager.DeleteAsync(user);
         if (result.Succeeded)
         {
