@@ -70,9 +70,12 @@ else
 
     <a class="btn btn-outline-secondary" asp-action="Index">Volver al listado</a>
 
-    <form asp-action="ValidateAll" asp-route-id="@exam.Id" method="post" class="d-inline mt-3">
-        <button type="submit" class="btn btn-success">Validar todo y enviar a calificaciones</button>
-    </form>
+    @if (!exam.Validated)
+    {
+        <form asp-action="ValidateAll" asp-route-id="@exam.Id" method="post" class="d-inline mt-3">
+            <button type="submit" class="btn btn-success">Validar todo y enviar a calificaciones</button>
+        </form>
+    }
 }
 
 @section Scripts {
