@@ -28,6 +28,8 @@ public class Exam
     [Range(1, 100, ErrorMessage = "El número de intentos debe estar entre 1 y 100")]
     public int MaxIntentos { get; set; } = 1;
 
+    public bool Validated { get; set; } = false;
+
     // Fks
     public int CourseId { get; set; }
     public Course? Course { get; set; }
