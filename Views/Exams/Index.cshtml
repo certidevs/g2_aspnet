@@ -40,13 +40,13 @@
                         <h6 class="card-subtitle mb-2 text-muted">@exam.Course?.Name</h6>
                         <div class="mb-2"><strong>Fecha:</strong> @exam.CreatedAt.ToShortDateString()</div>
                         <div class="mb-2"><strong>Activo:</strong> @(exam.IsActive ? "Sí" : "No")</div>
-                        @if (exam.FechaApertura.HasValue)
+                        @if (exam.FechaApertura != null)
                         {
-                            <div class="mb-2"><strong>Apertura:</strong> @exam.FechaApertura.Value.ToString("dd/MM/yyyy HH:mm")</div>
+                            <div class="mb-2"><strong>Apertura:</strong> @exam.FechaApertura?.ToString("dd/MM/yyyy HH:mm")</div>
                         }
-                        @if (exam.FechaCierre.HasValue)
+                        @if (exam.FechaCierre != null)
                         {
-                            <div class="mb-2"><strong>Cierre:</strong> @exam.FechaCierre.Value.ToString("dd/MM/yyyy HH:mm")</div>
+                            <div class="mb-2"><strong>Cierre:</strong> @exam.FechaCierre?.ToString("dd/MM/yyyy HH:mm")</div>
                         }
                         <div class="mb-2"><strong>Intentos:</strong> @exam.MaxIntentos</div>
                     </div>
@@ -97,13 +97,13 @@ else
                                         <div class="mb-2"><strong>Profesor:</strong> @(exam.Teacher?.DisplayName ?? exam.Teacher?.UserName)</div>
                                         <div class="mb-2"><strong>Fecha:</strong> @exam.CreatedAt.ToShortDateString()</div>
                                         <div class="mb-2"><strong>Activo:</strong> @(exam.IsActive ? "Sí" : "No")</div>
-                                        @if (exam.FechaApertura.HasValue)
+                                        @if (exam.FechaApertura != null)
                                         {
-                                            <div class="mb-2"><strong>Apertura:</strong> @exam.FechaApertura.Value.ToString("dd/MM/yyyy HH:mm")</div>
+                                            <div class="mb-2"><strong>Apertura:</strong> @exam.FechaApertura?.ToString("dd/MM/yyyy HH:mm")</div>
                                         }
-                                        @if (exam.FechaCierre.HasValue)
+                                        @if (exam.FechaCierre != null)
                                         {
-                                            <div class="mb-2"><strong>Cierre:</strong> @exam.FechaCierre.Value.ToString("dd/MM/yyyy HH:mm")</div>
+                                            <div class="mb-2"><strong>Cierre:</strong> @exam.FechaCierre?.ToString("dd/MM/yyyy HH:mm")</div>
                                         }
                                         <div class="mb-2"><strong>Intentos:</strong> @exam.MaxIntentos</div>
                                     </div>
@@ -149,13 +149,13 @@ else
                                         <div class="mb-2"><strong>Profesor:</strong> @(exam.Teacher?.DisplayName ?? exam.Teacher?.UserName)</div>
                                         <div class="mb-2"><strong>Fecha:</strong> @exam.CreatedAt.ToShortDateString()</div>
                                         <div class="mb-2"><strong>Activo:</strong> @(exam.IsActive ? "Sí" : "No")</div>
-                                        @if (exam.FechaApertura.HasValue)
+                                        @if (exam.FechaApertura != null)
                                         {
-                                            <div class="mb-2"><strong>Apertura:</strong> @exam.FechaApertura.Value.ToString("dd/MM/yyyy HH:mm")</div>
+                                            <div class="mb-2"><strong>Apertura:</strong> @exam.FechaApertura?.ToString("dd/MM/yyyy HH:mm")</div>
                                         }
-                                        @if (exam.FechaCierre.HasValue)
+                                        @if (exam.FechaCierre != null)
                                         {
-                                            <div class="mb-2"><strong>Cierre:</strong> @exam.FechaCierre.Value.ToString("dd/MM/yyyy HH:mm")</div>
+                                            <div class="mb-2"><strong>Cierre:</strong> @exam.FechaCierre?.ToString("dd/MM/yyyy HH:mm")</div>
                                         }
                                         <div class="mb-2"><strong>Intentos:</strong> @exam.MaxIntentos</div>
                                     </div>
@@ -201,13 +201,13 @@ else
                                         <div class="mb-2"><strong>Profesor:</strong> @(exam.Teacher?.DisplayName ?? exam.Teacher?.UserName)</div>
                                         <div class="mb-2"><strong>Fecha:</strong> @exam.CreatedAt.ToShortDateString()</div>
                                         <div class="mb-2"><strong>Activo:</strong> @(exam.IsActive ? "Sí" : "No")</div>
-                                        @if (exam.FechaApertura.HasValue)
+                                        @if (exam.FechaApertura != null)
                                         {
-                                            <div class="mb-2"><strong>Apertura:</strong> @exam.FechaApertura.Value.ToString("dd/MM/yyyy HH:mm")</div>
+                                            <div class="mb-2"><strong>Apertura:</strong> @exam.FechaApertura?.ToString("dd/MM/yyyy HH:mm")</div>
                                         }
-                                        @if (exam.FechaCierre.HasValue)
+                                        @if (exam.FechaCierre != null)
                                         {
-                                            <div class="mb-2"><strong>Cierre:</strong> @exam.FechaCierre.Value.ToString("dd/MM/yyyy HH:mm")</div>
+                                            <div class="mb-2"><strong>Cierre:</strong> @exam.FechaCierre?.ToString("dd/MM/yyyy HH:mm")</div>
                                         }
                                         <div class="mb-2"><strong>Intentos:</strong> @exam.MaxIntentos</div>
                                     </div>
