@@ -252,6 +252,13 @@ public class EnrollmentsController : Controller
                 return Forbid();
             }
 
+            if (existing.IsPaid)
+            {
+                ModelState.AddModelError(nameof(Enrollment.CourseId), "No se puede cambiar el curso de una matrícula ya pagada.");
+                LoadCourses();
+                return View("Form", enrollment);
+            }
+
             existing.CourseId = enrollment.CourseId;
             if (isAdmin)
             {
