@@ -16,6 +16,18 @@
     };
 }
 
+@* Helper para obtener la etiqueta legible del grado *@
+@{
+    string gradeLabel(GradeEnum? gradeEnum) => gradeEnum switch
+    {
+        GradeEnum.GradeA => "Sobresaliente",
+        GradeEnum.GradeB => "Notable",
+        GradeEnum.GradeC => "Suficiente",
+        GradeEnum.GradeD => "Insuficiente",
+        _ => gradeEnum?.ToString() ?? ""
+    };
+}
+
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h1 class="mb-0">Notas</h1>
     @if (isStaff)
@@ -41,7 +53,7 @@
                             Alumno: @(grade.Enrollment?.Student?.DisplayName ?? grade.Enrollment?.Student?.UserName)
                         </p>
                         <p class="card-text">Nota: @grade.Value</p>
-                        <span class="badge @badgeClass">@grade.GradeEnum</span>
+                        <span class="badge @badgeClass">@gradeLabel(grade.GradeEnum)</span>
                     </div>
                     <div class="card-footer bg-transparent d-flex flex-wrap gap-2">
                         <a class="btn btn-sm btn-outline-secondary" asp-action="Details" asp-route-id="@grade.Id">Ver</a>
@@ -78,7 +90,7 @@ else
                         <div class="card-body">
                             <h2 class="card-title h5">@grade.Enrollment?.Course?.Name</h2>
                             <p class="card-text text-secondary mb-1">Nota: @grade.Value</p>
-                            <span class="badge @badgeClass">@grade.GradeEnum</span>
+                            <span class="badge @badgeClass">@gradeLabel(grade.GradeEnum)</span>
                         </div>
                         <div class="card-footer bg-transparent d-flex flex-wrap gap-2">
                             <a class="btn btn-sm btn-outline-secondary" asp-action="Details" asp-route-id="@grade.Id">Ver</a>
@@ -117,7 +129,7 @@ else
                         <div class="card-body">
                             <h2 class="card-title h5">@grade.Enrollment?.Course?.Name</h2>
                             <p class="card-text text-secondary mb-1">Nota: @grade.Value</p>
-                            <span class="badge @badgeClass">@grade.GradeEnum</span>
+                            <span class="badge @badgeClass">@gradeLabel(grade.GradeEnum)</span>
                         </div>
                         <div class="card-footer bg-transparent d-flex flex-wrap gap-2">
                             <a class="btn btn-sm btn-outline-secondary" asp-action="Details" asp-route-id="@grade.Id">Ver</a>
