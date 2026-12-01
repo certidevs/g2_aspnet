@@ -276,3 +276,24 @@ h1, h2, h3, h4, h5, h6,
     width: 120px;
     height: auto;
 }
+
+/* Badges de calificación */
+.badge-sobresaliente {
+    background-color: #28a745;
+    color: #fff;
+}
+
+.badge-notable {
+    background-color: #17a2b8;
+    color: #fff;
+}
+
+.badge-suficiente {
+    background-color: #ffc107;
+    color: #000;
+}
+
+.badge-insuficiente {
+    background-color: #ff513e;
+    color: #000;
+}
