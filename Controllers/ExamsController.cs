@@ -532,6 +532,12 @@ public class ExamsController : Controller
             exam.TeacherId = User.GetRequiredUserId();
             exam.CreatedAt = DateTime.UtcNow;
 
+            // Convertir fechas de apertura y cierre a UTC para consistencia
+            if (exam.FechaApertura.HasValue)
+                exam.FechaApertura = exam.FechaApertura.Value.ToUniversalTime();
+            if (exam.FechaCierre.HasValue)
+                exam.FechaCierre = exam.FechaCierre.Value.ToUniversalTime();
+
             // Guardar imagen si se subió, o recuperar la previa de TempData, o asignar placeholder aleatorio fijo
             if (image != null)
             {
@@ -596,6 +602,12 @@ public class ExamsController : Controller
             existing.Description = exam.Description;
             existing.CourseId = exam.CourseId;
             existing.IsActive = exam.IsActive;
+
+            // Convertir fechas de apertura y cierre a UTC para consistencia
+            if (exam.FechaApertura.HasValue)
+                existing.FechaApertura = exam.FechaApertura.Value.ToUniversalTime();
+            if (exam.FechaCierre.HasValue)
+                existing.FechaCierre = exam.FechaCierre.Value.ToUniversalTime();
 
             // Guardar imagen si se subió, o mantener la actual
             if (image != null)
@@ -710,12 +722,12 @@ public class ExamsController : Controller
             var nownow = DateTime.UtcNow;
             if (exam.FechaApertura.HasValue && nownow < exam.FechaApertura.Value)
             {
-                TempData["Error"] = $"Este examen aún no está disponible.";
+                TempData["Error"] = "Este examen aún no está disponible.";
                 return RedirectToAction("Index");
             }
             if (exam.FechaCierre.HasValue && nownow > exam.FechaCierre.Value)
             {
-                TempData["Error"] = $"Este examen ya se cerró.";
+                TempData["Error"] = "Este examen ya se cerró.";
                 return RedirectToAction("Index");
             }
 
