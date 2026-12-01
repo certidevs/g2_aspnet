@@ -41,8 +41,25 @@ public class GradesController : Controller
     {
         var query = VisibleGrades();
 
-        var grades = query.OrderBy(g => g.EnrollmentId).ToList();
-        return View(grades);
+        var isStaff = User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Teacher);
+        var userId = User.GetRequiredUserId();
+
+        var grades = query.OrderByDescending(g => g.GradedAt).ToList();
+
+        if (!isStaff)
+        {
+            var newGrades = grades.Where(g => g.Enrollment!.StudentId == userId && !g.IsRead).ToList();
+            var readGrades = grades.Where(g => g.Enrollment!.StudentId == userId && g.IsRead).ToList();
+
+            ViewBag.NewGrades = newGrades;
+            ViewBag.ReadGrades = readGrades;
+        }
+        else
+        {
+            ViewBag.AllGrades = grades;
+        }
+
+        return View();
     }
 
     // Detalle de una nota con la matrícula a la que pertenece (alumno y curso).
@@ -65,6 +82,13 @@ public class GradesController : Controller
         if (!isStaff && grade.Enrollment?.StudentId != User.GetRequiredUserId())
         {
             return Forbid();
+        }
+
+        // Marcar como leída si es el alumno quien la consulta
+        if (!isStaff && !grade.IsRead)
+        {
+            grade.IsRead = true;
+            context.SaveChanges();
         }
 
         return View(grade);
