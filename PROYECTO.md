@@ -100,7 +100,6 @@ Lo que funciona ahora mismo.
 
 ### Propuestas y arreglos
 - Alfonso:
-    - Feature grades: poner las notas mas recientes al inicio o una distincion entre todas las notas y nuevas actualizaciones
     - 
 
 - Ruben:
