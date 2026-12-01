@@ -32,7 +32,7 @@ appsettings.Local.json
 secrets.json
 
 # Avatares subidos localmente
-wwwroot/uploads/*
+#wwwroot/uploads/*
 !wwwroot/uploads/avatars/
 wwwroot/uploads/avatars/*
 !wwwroot/uploads/avatars/.gitkeep
