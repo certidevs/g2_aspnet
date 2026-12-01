@@ -1,4 +1,5 @@
 @model List<Exam>
+@inject G2AspNet.Services.ImageStorage ImageStorage
 @{
     ViewData["Title"] = "Exámenes";
     var isStaff = User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Teacher);
@@ -27,6 +28,14 @@
             <div class="col">
                 <div class="card h-100 exam-card" data-exam-id="@exam.Id" style="cursor: pointer;">
                     <div class="card-body">
+                    @if (!string.IsNullOrWhiteSpace(exam.ImageFileName))
+                    {
+                        <img class="card-img-top" src="@ImageStorage.GetUrl(exam.ImageFileName, G2AspNet.Services.ImageFolder.Exams)" alt="Foto del examen" style="width: 100%; height: 150px; object-fit: cover; border-top-left-radius: 0.5rem; border-top-right-radius: 0.5rem;" />
+                    }
+                    else
+                    {
+                        <img class="card-img-top" src="/uploads/exams/placeholder1.jpg" alt="Placeholder del examen" style="width: 100%; height: 150px; object-fit: cover; border-top-left-radius: 0.5rem; border-top-right-radius: 0.5rem;" />
+                    }
                         <h5 class="card-title">@exam.Title</h5>
                         <h6 class="card-subtitle mb-2 text-muted">@exam.Course?.Name</h6>
                         <div class="mb-2"><strong>Fecha:</strong> @exam.CreatedAt.ToShortDateString()</div>
@@ -66,6 +75,14 @@ else
                             <div class="col">
                                 <div class="card h-100 exam-card" data-exam-id="@exam.Id" style="cursor: pointer;">
                                     <div class="card-body">
+                                    @if (!string.IsNullOrWhiteSpace(exam.ImageFileName))
+                                    {
+                                        <img class="card-img-top" src="@ImageStorage.GetUrl(exam.ImageFileName, G2AspNet.Services.ImageFolder.Exams)" alt="Foto del examen" style="width: 100%; height: 150px; object-fit: cover; border-top-left-radius: 0.5rem; border-top-right-radius: 0.5rem;" />
+                                    }
+                                    else
+                                    {
+                                        <img class="card-img-top" src="/uploads/exams/placeholder1.jpg" alt="Placeholder del examen" style="width: 100%; height: 150px; object-fit: cover; border-top-left-radius: 0.5rem; border-top-right-radius: 0.5rem;" />
+                                    }
                                         <h5 class="card-title">@exam.Title</h5>
                                         <h6 class="card-subtitle mb-2 text-muted">@exam.Course?.Name</h6>
                                         <div class="mb-2"><strong>Profesor:</strong> @(exam.Teacher?.DisplayName ?? exam.Teacher?.UserName)</div>
@@ -101,6 +118,14 @@ else
                             <div class="col">
                                 <div class="card h-100 exam-card" data-exam-id="@exam.Id" style="cursor: pointer;">
                                     <div class="card-body">
+                                    @if (!string.IsNullOrWhiteSpace(exam.ImageFileName))
+                                    {
+                                        <img class="card-img-top" src="@ImageStorage.GetUrl(exam.ImageFileName, G2AspNet.Services.ImageFolder.Exams)" alt="Foto del examen" style="width: 100%; height: 150px; object-fit: cover; border-top-left-radius: 0.5rem; border-top-right-radius: 0.5rem;" />
+                                    }
+                                    else
+                                    {
+                                        <img class="card-img-top" src="/uploads/exams/placeholder1.jpg" alt="Placeholder del examen" style="width: 100%; height: 150px; object-fit: cover; border-top-left-radius: 0.5rem; border-top-right-radius: 0.5rem;" />
+                                    }
                                         <h5 class="card-title">@exam.Title</h5>
                                         <h6 class="card-subtitle mb-2 text-muted">@exam.Course?.Name</h6>
                                         <div class="mb-2"><strong>Profesor:</strong> @(exam.Teacher?.DisplayName ?? exam.Teacher?.UserName)</div>
@@ -136,6 +161,14 @@ else
                             <div class="col">
                                 <div class="card h-100 exam-card" data-exam-id="@exam.Id" style="cursor: pointer;">
                                     <div class="card-body">
+                                    @if (!string.IsNullOrWhiteSpace(exam.ImageFileName))
+                                    {
+                                        <img class="card-img-top" src="@ImageStorage.GetUrl(exam.ImageFileName, G2AspNet.Services.ImageFolder.Exams)" alt="Foto del examen" style="width: 100%; height: 150px; object-fit: cover; border-top-left-radius: 0.5rem; border-top-right-radius: 0.5rem;" />
+                                    }
+                                    else
+                                    {
+                                        <img class="card-img-top" src="/uploads/exams/placeholder1.jpg" alt="Placeholder del examen" style="width: 100%; height: 150px; object-fit: cover; border-top-left-radius: 0.5rem; border-top-right-radius: 0.5rem;" />
+                                    }
                                         <h5 class="card-title">@exam.Title</h5>
                                         <h6 class="card-subtitle mb-2 text-muted">@exam.Course?.Name</h6>
                                         <div class="mb-2"><strong>Profesor:</strong> @(exam.Teacher?.DisplayName ?? exam.Teacher?.UserName)</div>
