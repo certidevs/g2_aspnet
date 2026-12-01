@@ -704,6 +704,13 @@ public class ExamsController : Controller
             return RedirectToAction("Details", new { id = exam.Id });
         }
 
+        // Solo accesible si el examen no ha sido validado previamente
+        if (exam.Validated)
+        {
+            TempData["Info"] = "Este examen ya ha sido validado y sus notas enviadas a calificaciones.";
+            return RedirectToAction("Details", new { id = exam.Id });
+        }
+
         // Obtener el último intento de cada alumno para este examen
         var intentos = context.ExamAttempts
             .Include(ea => ea.Student)
@@ -890,6 +897,9 @@ public class ExamsController : Controller
             }
         }
 
+        context.SaveChanges();
+
+        exam.Validated = true;
         context.SaveChanges();
 
         TempData["Message"] = $"Se han validado {intentos.Count} intentos y se han creado las notas en calificaciones.";
