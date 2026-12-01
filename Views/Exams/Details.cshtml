@@ -32,8 +32,17 @@ else
 <div class="mb-3">
     <strong>Curso:</strong> @Model.Course?.Name<br />
     <strong>Profesor:</strong> @(Model.Teacher?.DisplayName ?? Model.Teacher?.UserName)<br />
-    <strong>Fecha:</strong> @Model.CreatedAt.ToShortDateString()<br />
-    <strong>Activo:</strong> @(Model.IsActive ? "Sí" : "No")
+    <strong>Fecha creación:</strong> @Model.CreatedAt.ToShortDateString()<br />
+    @if (Model.FechaApertura.HasValue)
+    {
+        <strong>Fecha apertura:</strong> @Model.FechaApertura.Value.ToString("dd/MM/yyyy HH:mm")<br />
+    }
+    @if (Model.FechaCierre.HasValue)
+    {
+        <strong>Fecha cierre:</strong> @Model.FechaCierre.Value.ToString("dd/MM/yyyy HH:mm")<br />
+    }
+    <strong>Máximos intentos:</strong> @Model.MaxIntentos<br />
+    <strong>Estado:</strong> @(Model.IsActive ? "Activo" : "Inactivo") @(Model.Validated ? "(Validado)" : "")
 </div>
 
 @* Botones de staff: Editar examen y Revisión examen *@
