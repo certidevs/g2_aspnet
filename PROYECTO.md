@@ -57,8 +57,8 @@ Lo que funciona ahora mismo.
 ### Alfonso
 - [x] Ocultar botones de Matricula, Examen, Notas para no logeados.
 - [x] Los permisos de acceso a ciertas vistas debe estar reflejada en Controllers.
-- [ ] Un alumno puede cambiar de curso una matricula ya pagada y no deberia poder.
-- [ ] Fecha y numero de intentos al crear un examen.
+- [x] Un alumno puede cambiar de curso una matricula ya pagada y no deberia poder.
+- [x] Fecha y numero de intentos al crear un examen.
 - [x] Crear Rol gestor. (Hecho por Ruben).
     - [ ] Modificar la autorizacion por roles o avisar de hacerlo para toda entidad.
 
@@ -100,8 +100,6 @@ Lo que funciona ahora mismo.
 
 ### Propuestas y arreglos
 - Alfonso:
-    - Feature exam: al dar a validar todo y enviar, volver a la vista de examenes y cerrar esa validacion
-    - Feature exam: cuando un examen este para revision, indicarlo en la vista. Cuando el examen ya haya sido mandado a calificaciones se quita o se hace una distincion en la vista de terminados y acciones pendientes
     - Feature grades: poner las notas mas recientes al inicio o una distincion entre todas las notas y nuevas actualizaciones
     - 
 
