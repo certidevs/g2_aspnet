@@ -51,6 +51,9 @@ public class ExamsController : Controller
         public string TeacherId { get; set; } = string.Empty;
         public bool IsActive { get; set; }
         public DateTime CreatedAt { get; set; }
+
+        // Nombre de la foto guardada en wwwroot/uploads/exams
+        public string? ImageFileName { get; set; }
     }
 
     private sealed class QuestionBorradorDto
@@ -355,6 +358,12 @@ public class ExamsController : Controller
     {
         if (accion == "saveQuestion")
         {
+            // Recuperar la imagen ya guardada en TempData, si el POST no la trae (no hay input hidden)
+            var examenBorradorJson = TempData.Peek("ExamBorrador") as string;
+            var examenBorradorPrevio = string.IsNullOrEmpty(examenBorradorJson)
+                ? null
+                : JsonSerializer.Deserialize<ExamBorradorDto>(examenBorradorJson);
+
             // Guardar datos del examen tal como están (planos, sin ciclos)
             var examenDto = new ExamBorradorDto
             {
@@ -364,20 +373,45 @@ public class ExamsController : Controller
                 CourseId = exam.CourseId,
                 TeacherId = exam.TeacherId,
                 IsActive = exam.IsActive,
-                CreatedAt = exam.CreatedAt
+                CreatedAt = exam.CreatedAt,
+                ImageFileName = exam.ImageFileName ?? examenBorradorPrevio?.ImageFileName
             };
+
+            // Guardar imagen si se subió, o mantener la actual
+            if (image != null)
+            {
+                var upload = images.Save(image, ImageFolder.Exams);
+                if (!upload.Succeeded)
+                {
+                    ModelState.AddModelError(string.Empty, upload.Error!);
+                    var preguntasJson = TempData.Peek("PreguntasBorrador") as string;
+                    var preguntasDtos = string.IsNullOrEmpty(preguntasJson)
+                        ? new List<QuestionBorradorDto>()
+                        : JsonSerializer.Deserialize<List<QuestionBorradorDto>>(preguntasJson) ?? new List<QuestionBorradorDto>();
+                    var preguntas = preguntasDtos.Select(MapQuestionDtoToEntity).ToList();
+                    ViewBag.Preguntas = preguntas;
+                    ViewBag.PreguntaActual = pregunta ?? new Question { ExamId = exam.Id };
+                    ViewBag.EsPrimeraPregunta = preguntas.Count == 0;
+                    ViewBag.AreQuestionNotSaved = AreQuestionNotSaved(pregunta!);
+                    ViewBag.Courses = new SelectList(context.Courses.OrderBy(c => c.Name).ToList(), "Id", "Name");
+                    return View("Form", exam);
+                }
+                examenDto.ImageFileName = upload.FileName;
+                exam.ImageFileName = upload.FileName;
+            }
+
             TempData["ExamBorrador"] = JsonSerializer.Serialize(examenDto);
 
             // Leer preguntas existentes del borrador (sin marcar para borrar)
-            var preguntasJson = TempData.Peek("PreguntasBorrador") as string;
-            var preguntasDtos = string.IsNullOrEmpty(preguntasJson)
+            var preguntasJson2 = TempData.Peek("PreguntasBorrador") as string;
+            var preguntasDtos2 = string.IsNullOrEmpty(preguntasJson2)
                 ? new List<QuestionBorradorDto>()
-                : JsonSerializer.Deserialize<List<QuestionBorradorDto>>(preguntasJson) ?? new List<QuestionBorradorDto>();
+                : JsonSerializer.Deserialize<List<QuestionBorradorDto>>(preguntasJson2) ?? new List<QuestionBorradorDto>();
 
             // Agregar la pregunta actual si tiene texto
             if (pregunta != null && !string.IsNullOrWhiteSpace(pregunta.Text))
             {
-                preguntasDtos.Add(new QuestionBorradorDto
+                preguntasDtos2.Add(new QuestionBorradorDto
                 {
                     Id = 0,
                     Text = pregunta.Text,
@@ -390,9 +424,16 @@ public class ExamsController : Controller
                 });
             }
 
-            TempData["PreguntasBorrador"] = JsonSerializer.Serialize(preguntasDtos);
+            TempData["PreguntasBorrador"] = JsonSerializer.Serialize(preguntasDtos2);
 
-            return RedirectToAction("Create");
+            // Devolver la vista directamente para no perder los datos del formulario al guardar una pregunta
+            var preguntasGuardadas = preguntasDtos2.Select(MapQuestionDtoToEntity).ToList();
+            ViewBag.Preguntas = preguntasGuardadas;
+            ViewBag.PreguntaActual = new Question { ExamId = exam.Id };
+            ViewBag.EsPrimeraPregunta = preguntasGuardadas.Count == 0;
+            ViewBag.AreQuestionNotSaved = AreQuestionNotSaved(new Question { ExamId = exam.Id });
+            ViewBag.Courses = new SelectList(context.Courses.OrderBy(c => c.Name).ToList(), "Id", "Name");
+            return View("Form", exam);
         }
 
        /*  if (accion == "addQuestion")
@@ -491,7 +532,7 @@ public class ExamsController : Controller
             exam.TeacherId = User.GetRequiredUserId();
             exam.CreatedAt = DateTime.UtcNow;
 
-            // Guardar imagen si se subió, o asignar placeholder aleatorio fijo
+            // Guardar imagen si se subió, o recuperar la previa de TempData, o asignar placeholder aleatorio fijo
             if (image != null)
             {
                 var upload = images.Save(image, ImageFolder.Exams);
@@ -514,7 +555,24 @@ public class ExamsController : Controller
             }
             else
             {
-                exam.ImageFileName = $"placeholder{new Random().Next(1, 5)}.jpg";
+                // Recuperar la imagen ya subida en saveQuestion, si existe
+                var examenBorradorJson = TempData.Peek("ExamBorrador") as string;
+                if (!string.IsNullOrEmpty(examenBorradorJson))
+                {
+                    var examenBorrador = JsonSerializer.Deserialize<ExamBorradorDto>(examenBorradorJson);
+                    if (examenBorrador != null && !string.IsNullOrWhiteSpace(examenBorrador.ImageFileName))
+                    {
+                        exam.ImageFileName = examenBorrador.ImageFileName;
+                    }
+                    else
+                    {
+                        exam.ImageFileName = $"placeholder{new Random().Next(1, 5)}.jpg";
+                    }
+                }
+                else
+                {
+                    exam.ImageFileName = $"placeholder{new Random().Next(1, 5)}.jpg";
+                }
             }
 
             context.Exams.Add(exam);
