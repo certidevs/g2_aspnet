@@ -1,7 +1,7 @@
 @model G2AspNet.ViewModels.Courses.CourseIndexViewModel
 @{
     ViewData["Title"] = "Courses";
-    var isStaff = User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Teacher);
+    var isStaff = User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Gestor);
 }
 
 

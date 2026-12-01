@@ -58,15 +58,11 @@ Grupo 2: AcademyNET
 Lo que ya tenéis: el proyecto compila y arranca, tres roles, una buena portada y el recorrido matrícula, pago, examen y resultado.
 Fallos que hay que corregir
 
-    Notas: si el profesor deja la nota vacía se guarda un 0, y si escribe 7.5 se guarda 75.
-
     Un alumno puede crear y renombrar centros, y cambiar de curso una matrícula ya pagada.
 
     Un profesor puede editar o borrar cursos de otro.
 
     Sin iniciar sesión se ven nombres y asistencia de alumnos (/Lessons/Details/1).
-
-    Error 500 al borrar un examen con intentos, una pregunta respondida o un usuario con matrículas.
 
 Pendiente de terminar
 
@@ -75,8 +71,6 @@ Pendiente de terminar
     Alta de aulas y CRUD de lecciones.
 
 Tareas
-
-Alfonso: dejar redondo el flujo de examen y nota (decimales, fechas, intentos y borrados) antes de añadir nada más.
 
 Rubén: permisos: cada profesor solo sus cursos, matrículas protegidas y asistencia oculta a quien no deba verla.
 
