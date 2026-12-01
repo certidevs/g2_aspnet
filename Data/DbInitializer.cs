@@ -399,27 +399,27 @@ public static class DbInitializer
             // Notas solo de matrículas con curso avanzado o terminado. Algunas sin comentario (es opcional).
             context.Grades.AddRange(
                 // Excel aplicado a recursos humanos (finalizado)
-                new Grade { EnrollmentId = FindEnrollment(context, student1, excelCourse).Id, Value = 8.5, GradeType = GradeType.Exam, GradedAt = new DateTime(2026, 9, 29), Comments = "Buen dominio de las fórmulas." },
-                new Grade { EnrollmentId = FindEnrollment(context, student1, excelCourse).Id, Value = 9.0, GradeType = GradeType.Final, GradedAt = new DateTime(2026, 10, 8), Comments = "Excelente trabajo final." },
-                new Grade { EnrollmentId = FindEnrollment(context, student2, excelCourse).Id, Value = 7.0, GradeType = GradeType.Assignment, GradedAt = new DateTime(2026, 9, 28) },
-                new Grade { EnrollmentId = FindEnrollment(context, student2, excelCourse).Id, Value = 7.5, GradeType = GradeType.Final, GradedAt = new DateTime(2026, 10, 8), Comments = "Aprobado con buena evolución." },
-                new Grade { EnrollmentId = FindEnrollment(context, student3, excelCourse).Id, Value = 3.5, GradeType = GradeType.Assignment, GradedAt = new DateTime(2026, 9, 22), Comments = "Entrega incompleta." },
+                new Grade { EnrollmentId = FindEnrollment(context, student1, excelCourse).Id, Value = 8.5, GradeType = GradeType.Exam, GradedAt = new DateTime(2026, 9, 29), Comments = "Buen dominio de las fórmulas.", ImageFileName = "placeholder1.jpg" },
+                new Grade { EnrollmentId = FindEnrollment(context, student1, excelCourse).Id, Value = 9.0, GradeType = GradeType.Final, GradedAt = new DateTime(2026, 10, 8), Comments = "Excelente trabajo final.", ImageFileName = "placeholder2.jpg" },
+                new Grade { EnrollmentId = FindEnrollment(context, student2, excelCourse).Id, Value = 7.0, GradeType = GradeType.Assignment, GradedAt = new DateTime(2026, 9, 28), ImageFileName = "placeholder3.jpg" },
+                new Grade { EnrollmentId = FindEnrollment(context, student2, excelCourse).Id, Value = 7.5, GradeType = GradeType.Final, GradedAt = new DateTime(2026, 10, 8), Comments = "Aprobado con buena evolución.", ImageFileName = "placeholder1.jpg" },
+                new Grade { EnrollmentId = FindEnrollment(context, student3, excelCourse).Id, Value = 3.5, GradeType = GradeType.Assignment, GradedAt = new DateTime(2026, 9, 22), Comments = "Entrega incompleta.", ImageFileName = "placeholder4.jpg" },
 
                 // Fundamentos de SQL (finalizado)
-                new Grade { EnrollmentId = FindEnrollment(context, student1, sqlCourse).Id, Value = 9.5, GradeType = GradeType.Exam, GradedAt = new DateTime(2026, 10, 6), Comments = "Consultas muy bien resueltas." },
-                new Grade { EnrollmentId = FindEnrollment(context, student1, sqlCourse).Id, Value = 9.2, GradeType = GradeType.Final, GradedAt = new DateTime(2026, 10, 21) },
-                new Grade { EnrollmentId = FindEnrollment(context, student3, sqlCourse).Id, Value = 6.0, GradeType = GradeType.Exam, GradedAt = new DateTime(2026, 10, 6), Comments = "Repasar los JOIN." },
-                new Grade { EnrollmentId = FindEnrollment(context, student3, sqlCourse).Id, Value = 6.5, GradeType = GradeType.Final, GradedAt = new DateTime(2026, 10, 21) },
+                new Grade { EnrollmentId = FindEnrollment(context, student1, sqlCourse).Id, Value = 9.5, GradeType = GradeType.Exam, GradedAt = new DateTime(2026, 10, 6), Comments = "Consultas muy bien resueltas.", ImageFileName = "placeholder3.jpg" },
+                new Grade { EnrollmentId = FindEnrollment(context, student1, sqlCourse).Id, Value = 9.2, GradeType = GradeType.Final, GradedAt = new DateTime(2026, 10, 21), ImageFileName = "placeholder1.jpg" },
+                new Grade { EnrollmentId = FindEnrollment(context, student3, sqlCourse).Id, Value = 6.0, GradeType = GradeType.Exam, GradedAt = new DateTime(2026, 10, 6), Comments = "Repasar los JOIN.", ImageFileName = "placeholder2.jpg" },
+                new Grade { EnrollmentId = FindEnrollment(context, student3, sqlCourse).Id, Value = 6.5, GradeType = GradeType.Final, GradedAt = new DateTime(2026, 10, 21), ImageFileName = "placeholder1.jpg" },
 
                 // Introducción a ASP.NET Core MVC (en marcha)
-                new Grade { EnrollmentId = FindEnrollment(context, student1, aspnetCourse).Id, Value = 8.0, GradeType = GradeType.Assignment, GradedAt = new DateTime(2026, 10, 22), Comments = "Controlador y vistas correctos." },
-                new Grade { EnrollmentId = FindEnrollment(context, student1, aspnetCourse).Id, Value = 7.5, GradeType = GradeType.Exam, GradedAt = new DateTime(2026, 11, 4) },
-                new Grade { EnrollmentId = FindEnrollment(context, student2, aspnetCourse).Id, Value = 9.5, GradeType = GradeType.Assignment, GradedAt = new DateTime(2026, 10, 22), Comments = "Entrega muy cuidada." },
-                new Grade { EnrollmentId = FindEnrollment(context, student3, aspnetCourse).Id, Value = 4.5, GradeType = GradeType.Assignment, GradedAt = new DateTime(2026, 10, 29), Comments = "Faltan validaciones; hay que repetirla." },
+                new Grade { EnrollmentId = FindEnrollment(context, student1, aspnetCourse).Id, Value = 8.0, GradeType = GradeType.Assignment, GradedAt = new DateTime(2026, 10, 22), Comments = "Controlador y vistas correctos.", ImageFileName = "placeholder3.jpg" },
+                new Grade { EnrollmentId = FindEnrollment(context, student1, aspnetCourse).Id, Value = 7.5, GradeType = GradeType.Exam, GradedAt = new DateTime(2026, 11, 4), ImageFileName = "placeholder1.jpg" },
+                new Grade { EnrollmentId = FindEnrollment(context, student2, aspnetCourse).Id, Value = 9.5, GradeType = GradeType.Assignment, GradedAt = new DateTime(2026, 10, 22), Comments = "Entrega muy cuidada.", ImageFileName = "placeholder3.jpg" },
+                new Grade { EnrollmentId = FindEnrollment(context, student3, aspnetCourse).Id, Value = 4.5, GradeType = GradeType.Assignment, GradedAt = new DateTime(2026, 10, 29), Comments = "Faltan validaciones; hay que repetirla.", ImageFileName = "placeholder2.jpg" },
 
                 // Inglés para el trabajo (en marcha)
-                new Grade { EnrollmentId = FindEnrollment(context, student2, englishCourse).Id, Value = 7.8, GradeType = GradeType.Assignment, GradedAt = new DateTime(2026, 10, 30) },
-                new Grade { EnrollmentId = FindEnrollment(context, student3, englishCourse).Id, Value = 5.0, GradeType = GradeType.Exam, GradedAt = new DateTime(2026, 10, 30), Comments = "Aprobado justo; reforzar el vocabulario." }
+                new Grade { EnrollmentId = FindEnrollment(context, student2, englishCourse).Id, Value = 7.8, GradeType = GradeType.Assignment, GradedAt = new DateTime(2026, 10, 30), ImageFileName = "placeholder4.jpg" },
+                new Grade { EnrollmentId = FindEnrollment(context, student3, englishCourse).Id, Value = 5.0, GradeType = GradeType.Exam, GradedAt = new DateTime(2026, 10, 30), Comments = "Aprobado justo; reforzar el vocabulario.", ImageFileName = "placeholder1.jpg" }
             );
 
             context.SaveChanges();
@@ -437,7 +437,8 @@ public static class DbInitializer
                 CourseId = peopleCourse.Id,
                 TeacherId = teacher2.Id,
                 IsActive = true,
-                CreatedAt = DateTime.UtcNow
+                CreatedAt = DateTime.UtcNow,
+                ImageFileName = "placeholder1.jpg"
             };
             var exam2 = new Exam
             {
@@ -446,7 +447,8 @@ public static class DbInitializer
                 CourseId = historyCourse.Id,
                 TeacherId = teacher2.Id,
                 IsActive = true,
-                CreatedAt = DateTime.UtcNow
+                CreatedAt = DateTime.UtcNow,
+                ImageFileName = "placeholder2.jpg"
             };
 
             context.Exams.AddRange(exam1, exam2);
@@ -533,7 +535,8 @@ public static class DbInitializer
                 CreatedAt = new DateTime(2026, 9, 1, 8, 0, 0),
                 FechaApertura = new DateTime(2026, 10, 1, 8, 0, 0),
                 FechaCierre = new DateTime(2026, 10, 20, 23, 59, 59),
-                MaxIntentos = 3
+                MaxIntentos = 3,
+                ImageFileName = "placeholder3.jpg"
             };
             var examClosed2 = new Exam
             {
@@ -545,7 +548,8 @@ public static class DbInitializer
                 CreatedAt = new DateTime(2026, 9, 1, 8, 0, 0),
                 FechaApertura = new DateTime(2026, 10, 5, 8, 0, 0),
                 FechaCierre = new DateTime(2026, 10, 30, 23, 59, 59),
-                MaxIntentos = 3
+                MaxIntentos = 3,
+                ImageFileName = "placeholder4.jpg"
             };
 
             context.Exams.AddRange(examClosed1, examClosed2);
