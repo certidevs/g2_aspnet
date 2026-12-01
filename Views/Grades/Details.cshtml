@@ -1,7 +1,22 @@
 @model Grade
+@inject G2AspNet.Services.ImageStorage ImageStorage
 @{
     ViewData["Title"] = "Detalle de nota";
     var isStaff = User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Teacher);
+}
+
+@* Foto de la nota (o placeholder estático si no tiene) *@
+@if (!string.IsNullOrWhiteSpace(Model.ImageFileName))
+{
+    <div class="mb-3">
+        <img class="grade-photo" src="@ImageStorage.GetUrl(Model.ImageFileName, G2AspNet.Services.ImageFolder.Exams)" alt="Foto de la nota" style="max-width: 100%; max-height: 300px; object-fit: cover; border-radius: 0.5rem;" />
+    </div>
+}
+else
+{
+    <div class="mb-3">
+        <img class="grade-photo" src="/uploads/exams/placeholder1.jpg" alt="Placeholder de la nota" style="max-width: 100%; max-height: 300px; object-fit: cover; border-radius: 0.5rem;" />
+    </div>
 }
 
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
