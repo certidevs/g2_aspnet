@@ -36,11 +36,13 @@ wwwroot/uploads/*
 !wwwroot/uploads/avatars/
 wwwroot/uploads/avatars/*
 !wwwroot/uploads/avatars/.gitkeep
-!wwwroot/uploads/exams/placeholder1
-!wwwroot/uploads/exams/placeholder2
-!wwwroot/uploads/exams/placeholder3
-!wwwroot/uploads/exams/placeholder4
+
 wwwroot/uploads/exams/*
+!wwwroot/uploads/exams/placeholder1.jpg
+!wwwroot/uploads/exams/placeholder2.jpg
+!wwwroot/uploads/exams/placeholder3.jpg
+!wwwroot/uploads/exams/placeholder4.jpg
+!wwwroot/uploads/exams/.gitkeep
 
 # Logs and local environment files
 *.log
