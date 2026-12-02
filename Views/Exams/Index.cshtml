@@ -1,4 +1,5 @@
 @model List<Exam>
+@inject G2AspNet.Services.ImageStorage ImageStorage
 @{
     ViewData["Title"] = "Exámenes";
     var isStaff = User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Teacher);
@@ -27,10 +28,27 @@
             <div class="col">
                 <div class="card h-100 exam-card" data-exam-id="@exam.Id" style="cursor: pointer;">
                     <div class="card-body">
+                    @if (!string.IsNullOrWhiteSpace(exam.ImageFileName))
+                    {
+                        <img class="card-img-top" src="@ImageStorage.GetUrl(exam.ImageFileName, G2AspNet.Services.ImageFolder.Exams)" alt="Foto del examen" style="width: 100%; height: 150px; object-fit: cover; border-top-left-radius: 0.5rem; border-top-right-radius: 0.5rem;" />
+                    }
+                    else
+                    {
+                        <img class="card-img-top" src="/uploads/exams/placeholder1.jpg" alt="Placeholder del examen" style="width: 100%; height: 150px; object-fit: cover; border-top-left-radius: 0.5rem; border-top-right-radius: 0.5rem;" />
+                    }
                         <h5 class="card-title">@exam.Title</h5>
                         <h6 class="card-subtitle mb-2 text-muted">@exam.Course?.Name</h6>
                         <div class="mb-2"><strong>Fecha:</strong> @exam.CreatedAt.ToShortDateString()</div>
                         <div class="mb-2"><strong>Activo:</strong> @(exam.IsActive ? "Sí" : "No")</div>
+                        @if (exam.FechaApertura != null)
+                        {
+                            <div class="mb-2"><strong>Apertura:</strong> @exam.FechaApertura?.ToString("dd/MM/yyyy HH:mm")</div>
+                        }
+                        @if (exam.FechaCierre != null)
+                        {
+                            <div class="mb-2"><strong>Cierre:</strong> @exam.FechaCierre?.ToString("dd/MM/yyyy HH:mm")</div>
+                        }
+                        <div class="mb-2"><strong>Intentos:</strong> @exam.MaxIntentos</div>
                     </div>
                     <div class="card-footer d-flex justify-content-between align-items-center">
                         @if (isStaff)
@@ -66,11 +84,28 @@ else
                             <div class="col">
                                 <div class="card h-100 exam-card" data-exam-id="@exam.Id" style="cursor: pointer;">
                                     <div class="card-body">
+                                    @if (!string.IsNullOrWhiteSpace(exam.ImageFileName))
+                                    {
+                                        <img class="card-img-top" src="@ImageStorage.GetUrl(exam.ImageFileName, G2AspNet.Services.ImageFolder.Exams)" alt="Foto del examen" style="width: 100%; height: 150px; object-fit: cover; border-top-left-radius: 0.5rem; border-top-right-radius: 0.5rem;" />
+                                    }
+                                    else
+                                    {
+                                        <img class="card-img-top" src="/uploads/exams/placeholder1.jpg" alt="Placeholder del examen" style="width: 100%; height: 150px; object-fit: cover; border-top-left-radius: 0.5rem; border-top-right-radius: 0.5rem;" />
+                                    }
                                         <h5 class="card-title">@exam.Title</h5>
                                         <h6 class="card-subtitle mb-2 text-muted">@exam.Course?.Name</h6>
                                         <div class="mb-2"><strong>Profesor:</strong> @(exam.Teacher?.DisplayName ?? exam.Teacher?.UserName)</div>
                                         <div class="mb-2"><strong>Fecha:</strong> @exam.CreatedAt.ToShortDateString()</div>
                                         <div class="mb-2"><strong>Activo:</strong> @(exam.IsActive ? "Sí" : "No")</div>
+                                        @if (exam.FechaApertura != null)
+                                        {
+                                            <div class="mb-2"><strong>Apertura:</strong> @exam.FechaApertura?.ToString("dd/MM/yyyy HH:mm")</div>
+                                        }
+                                        @if (exam.FechaCierre != null)
+                                        {
+                                            <div class="mb-2"><strong>Cierre:</strong> @exam.FechaCierre?.ToString("dd/MM/yyyy HH:mm")</div>
+                                        }
+                                        <div class="mb-2"><strong>Intentos:</strong> @exam.MaxIntentos</div>
                                     </div>
                                     <div class="card-footer d-flex justify-content-between align-items-center">
                                         <form asp-action="Delete" asp-controller="Exams" asp-route-id="@exam.Id" method="post" class="d-inline"
@@ -101,11 +136,28 @@ else
                             <div class="col">
                                 <div class="card h-100 exam-card" data-exam-id="@exam.Id" style="cursor: pointer;">
                                     <div class="card-body">
+                                    @if (!string.IsNullOrWhiteSpace(exam.ImageFileName))
+                                    {
+                                        <img class="card-img-top" src="@ImageStorage.GetUrl(exam.ImageFileName, G2AspNet.Services.ImageFolder.Exams)" alt="Foto del examen" style="width: 100%; height: 150px; object-fit: cover; border-top-left-radius: 0.5rem; border-top-right-radius: 0.5rem;" />
+                                    }
+                                    else
+                                    {
+                                        <img class="card-img-top" src="/uploads/exams/placeholder1.jpg" alt="Placeholder del examen" style="width: 100%; height: 150px; object-fit: cover; border-top-left-radius: 0.5rem; border-top-right-radius: 0.5rem;" />
+                                    }
                                         <h5 class="card-title">@exam.Title</h5>
                                         <h6 class="card-subtitle mb-2 text-muted">@exam.Course?.Name</h6>
                                         <div class="mb-2"><strong>Profesor:</strong> @(exam.Teacher?.DisplayName ?? exam.Teacher?.UserName)</div>
                                         <div class="mb-2"><strong>Fecha:</strong> @exam.CreatedAt.ToShortDateString()</div>
                                         <div class="mb-2"><strong>Activo:</strong> @(exam.IsActive ? "Sí" : "No")</div>
+                                        @if (exam.FechaApertura != null)
+                                        {
+                                            <div class="mb-2"><strong>Apertura:</strong> @exam.FechaApertura?.ToString("dd/MM/yyyy HH:mm")</div>
+                                        }
+                                        @if (exam.FechaCierre != null)
+                                        {
+                                            <div class="mb-2"><strong>Cierre:</strong> @exam.FechaCierre?.ToString("dd/MM/yyyy HH:mm")</div>
+                                        }
+                                        <div class="mb-2"><strong>Intentos:</strong> @exam.MaxIntentos</div>
                                     </div>
                                     <div class="card-footer d-flex justify-content-between align-items-center">
                                         <form asp-action="Delete" asp-controller="Exams" asp-route-id="@exam.Id" method="post" class="d-inline"
@@ -136,11 +188,28 @@ else
                             <div class="col">
                                 <div class="card h-100 exam-card" data-exam-id="@exam.Id" style="cursor: pointer;">
                                     <div class="card-body">
+                                    @if (!string.IsNullOrWhiteSpace(exam.ImageFileName))
+                                    {
+                                        <img class="card-img-top" src="@ImageStorage.GetUrl(exam.ImageFileName, G2AspNet.Services.ImageFolder.Exams)" alt="Foto del examen" style="width: 100%; height: 150px; object-fit: cover; border-top-left-radius: 0.5rem; border-top-right-radius: 0.5rem;" />
+                                    }
+                                    else
+                                    {
+                                        <img class="card-img-top" src="/uploads/exams/placeholder1.jpg" alt="Placeholder del examen" style="width: 100%; height: 150px; object-fit: cover; border-top-left-radius: 0.5rem; border-top-right-radius: 0.5rem;" />
+                                    }
                                         <h5 class="card-title">@exam.Title</h5>
                                         <h6 class="card-subtitle mb-2 text-muted">@exam.Course?.Name</h6>
                                         <div class="mb-2"><strong>Profesor:</strong> @(exam.Teacher?.DisplayName ?? exam.Teacher?.UserName)</div>
                                         <div class="mb-2"><strong>Fecha:</strong> @exam.CreatedAt.ToShortDateString()</div>
                                         <div class="mb-2"><strong>Activo:</strong> @(exam.IsActive ? "Sí" : "No")</div>
+                                        @if (exam.FechaApertura != null)
+                                        {
+                                            <div class="mb-2"><strong>Apertura:</strong> @exam.FechaApertura?.ToString("dd/MM/yyyy HH:mm")</div>
+                                        }
+                                        @if (exam.FechaCierre != null)
+                                        {
+                                            <div class="mb-2"><strong>Cierre:</strong> @exam.FechaCierre?.ToString("dd/MM/yyyy HH:mm")</div>
+                                        }
+                                        <div class="mb-2"><strong>Intentos:</strong> @exam.MaxIntentos</div>
                                     </div>
                                     <div class="card-footer d-flex justify-content-between align-items-center">
                                         <form asp-action="Delete" asp-controller="Exams" asp-route-id="@exam.Id" method="post" class="d-inline"

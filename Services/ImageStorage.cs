@@ -123,6 +123,85 @@ public sealed class ImageStorage
             Encoding.ASCII.GetString(header, 8, 4) == "WEBP";
     }
 
+    /// <summary>Valida y guarda una imagen en la carpeta indicada.</summary>
+    public ImageUploadResult Save(IFormFile file, ImageFolder folder)
+    {
+        if (file.Length <= 0)
+        {
+            return ImageUploadResult.Failure("Selecciona una imagen.");
+        }
+
+        if (file.Length > options.MaxFileSizeBytes)
+        {
+            return ImageUploadResult.Failure("La imagen no puede superar 5 MB.");
+        }
+
+        var extension = Path.GetExtension(file.FileName).ToLowerInvariant();
+        if (!options.AllowedExtensions.Contains(extension, StringComparer.OrdinalIgnoreCase))
+        {
+            return ImageUploadResult.Failure("Solo se permiten imágenes JPG, PNG, GIF o WEBP.");
+        }
+
+        using var input = file.OpenReadStream();
+        var header = new byte[12];
+        var bytesRead = input.Read(header, 0, header.Length);
+        if (!LooksLikeSupportedImage(header, bytesRead, extension))
+        {
+            return ImageUploadResult.Failure("El contenido del archivo no parece una imagen válida.");
+        }
+
+        var fileName = $"{Guid.NewGuid():N}{extension}";
+        var directory = GetDirectory(folder);
+        var path = Path.Combine(directory, fileName);
+        Directory.CreateDirectory(directory);
+
+        try
+        {
+            using var output = new FileStream(path, FileMode.CreateNew, FileAccess.Write, FileShare.None);
+            output.Write(header, 0, bytesRead);
+            input.CopyTo(output);
+        }
+        catch (IOException exception)
+        {
+            TryDelete(path);
+            logger.LogError(exception, "No se pudo guardar la imagen {Path}", path);
+            return ImageUploadResult.Failure("No se pudo guardar la imagen. Inténtalo de nuevo.");
+        }
+
+        return ImageUploadResult.Success(fileName);
+    }
+
+    /// <summary>Elimina una imagen de la carpeta indicada.</summary>
+    public void Delete(string? fileName, ImageFolder folder)
+    {
+        if (!IsSafeFileName(fileName))
+        {
+            return;
+        }
+
+        TryDelete(Path.Combine(GetDirectory(folder), fileName!));
+    }
+
+    /// <summary>Construye la URL pública de una imagen en la carpeta indicada.</summary>
+    public string? GetUrl(string? fileName, ImageFolder folder)
+    {
+        if (!IsSafeFileName(fileName))
+        {
+            return null;
+        }
+
+        return $"/uploads/{FolderName(folder)}/{Uri.EscapeDataString(fileName!)}";
+    }
+
+    private string GetDirectory(ImageFolder folder) => Path.Combine(webRootPath, "uploads", FolderName(folder));
+
+    private static string FolderName(ImageFolder folder) => folder switch
+    {
+        ImageFolder.Avatars => "avatars",
+        ImageFolder.Exams => "exams",
+        _ => "avatars"
+    };
+
     private void TryDelete(string path)
     {
         try

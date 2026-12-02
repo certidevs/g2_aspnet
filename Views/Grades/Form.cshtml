@@ -1,11 +1,12 @@
 @model Grade
+@inject G2AspNet.Services.ImageStorage ImageStorage
 @{
     ViewData["Title"] = Model.Id == 0 ? "Nueva nota" : "Editar nota";
 }
 
 <h1>@ViewData["Title"]</h1>
 
-<form asp-action="Save" method="post" class="col-lg-8">
+<form asp-action="Save" method="post" enctype="multipart/form-data" class="col-lg-8">
     <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
     <input type="hidden" asp-for="Id" />
 
@@ -29,6 +30,27 @@
     </div>
 
     </div>
+
+    @if (!string.IsNullOrWhiteSpace(Model.ImageFileName))
+    {
+        <div class="mb-3">
+            <img class="grade-photo" src="@ImageStorage.GetUrl(Model.ImageFileName, G2AspNet.Services.ImageFolder.Exams)" alt="Foto de la nota" />
+        </div>
+    }
+
+    <div class="mb-3">
+        <label class="form-label" for="image">Foto (opcional)</label>
+        <input class="form-control" type="file" id="image" name="image" accept="image/jpeg,image/png,image/gif,image/webp" />
+        <div class="form-text">JPG, PNG, GIF o WEBP; máximo 5 MB.</div>
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(Model.ImageFileName))
+    {
+        <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" id="removeImage" name="removeImage" value="true" />
+            <label class="form-check-label" for="removeImage">Quitar la foto actual</label>
+        </div>
+    }
 
     <button class="btn btn-primary" type="submit">Guardar</button>
     <a class="btn btn-outline-secondary" asp-action="Index">Cancelar</a>
