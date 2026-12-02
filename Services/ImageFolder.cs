@@ -4,5 +4,6 @@ namespace G2AspNet.Services;
 public enum ImageFolder
 {
     Avatars,
-    Exams
+    Exams,
+    Courses
 }

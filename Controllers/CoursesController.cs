@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http; // IFormFile
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering; // SelectList (desplegables del formulario)
 using G2AspNet.Data;
@@ -6,16 +7,19 @@ using G2AspNet.Models;
 using G2AspNet.ViewModels.Courses;
 using Microsoft.EntityFrameworkCore;
 using G2AspNet.Utilities;
+using G2AspNet.Services; // ImageStorage
 
 namespace G2AspNet.Controllers;
 
 public class CoursesController : Controller
 {
     private readonly ApplicationDbContext context;
+    private readonly ImageStorage imageStorage;
 
-    public CoursesController(ApplicationDbContext context)
+    public CoursesController(ApplicationDbContext context, ImageStorage imageStorage)
     {
         this.context = context;
+        this.imageStorage = imageStorage;
     }
 
     private IQueryable<Course> ManageableCourses()
@@ -73,6 +77,16 @@ public class CoursesController : Controller
     public IActionResult Create()
     {
         var course = new Course();
+
+        // Recuperar el nombre de imagen guardado en TempData tras un error de validación previa,
+        // para que la previsualización no se pierda al volver al formulario.
+        var tempImage = TempData["CourseImageFileName"] as string;
+        if (!string.IsNullOrEmpty(tempImage))
+        {
+            course.ImageFileName = tempImage;
+            TempData.Remove("CourseImageFileName");
+        }
+
         LoadAcademiesAndTeachers(course);
         return View("Form", course);
     }
@@ -205,7 +219,7 @@ public class CoursesController : Controller
     [HttpPost]
     [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Gestor)]
     [ValidateAntiForgeryToken]
-    public IActionResult Save(Course course)
+    public IActionResult Save(Course course, IFormFile? image, bool removeImage)
     {
         // El centro tiene que existir: si no, la base de datos rechaza la clave foránea (error 500).
         if (!context.Academies.Any(a => a.Id == course.AcademyId))
@@ -213,19 +227,109 @@ public class CoursesController : Controller
             ModelState.AddModelError(nameof(Course.AcademyId), "Selecciona un centro.");
         }
 
-        if (!ModelState.IsValid)
+        // Si estamos editando, cargamos el curso real para conservar la imagen actual si no se sube una nueva.
+        if (course.Id != 0)
         {
-            LoadAcademiesAndTeachers(course);
-            return View("Form", course);
-        }
+            var existing = context.Courses.Find(course.Id);
+            if (existing == null)
+            {
+                return NotFound();
+            }
 
-        if (course.Id == 0)
-        {
-            context.Courses.Add(course);
+            // Lógica de imagen: quitar, sustituir o mantener la actual.
+            if (removeImage)
+            {
+                imageStorage.Delete(existing.ImageFileName);
+                existing.ImageFileName = null;
+            }
+            else if (image is not null && image.Length > 0)
+            {
+                imageStorage.Delete(existing.ImageFileName);
+                var result = imageStorage.Save(image, ImageFolder.Courses);
+                if (result.Succeeded)
+                {
+                    existing.ImageFileName = result.FileName!;
+                }
+                else
+                {
+                    ModelState.AddModelError(string.Empty, result.Error!);
+                }
+            }
+            // Si no hay imagen nueva y no se pide quitar, se mantiene la que ya tiene.
+
+            // Copiamos los campos editables del formulario al entity real.
+            existing.Name = course.Name;
+            existing.Description = course.Description;
+            existing.Level = course.Level;
+            existing.Price = course.Price;
+            existing.MaxStudents = course.MaxStudents;
+            existing.Status = course.Status;
+            existing.StartDate = course.StartDate;
+            existing.EndDate = course.EndDate;
+            existing.AcademyId = course.AcademyId;
+            existing.TeacherId = course.TeacherId;
+
+            if (!ModelState.IsValid)
+            {
+                LoadAcademiesAndTeachers(existing);
+                return View("Form", existing);
+            }
+
+            context.Courses.Update(existing);
         }
         else
         {
-            context.Courses.Update(course);
+            // Si venimos de un error de validación previa y no se subió imagen nueva,
+            // recuperar el nombre de imagen de TempData (a menos que se pida quitar).
+            if ((image is null || image.Length == 0) && !removeImage)
+            {
+                var tempImage = TempData["CourseImageFileName"] as string;
+                if (!string.IsNullOrEmpty(tempImage))
+                {
+                    course.ImageFileName = tempImage;
+                    TempData.Remove("CourseImageFileName");
+                }
+            }
+            else if (removeImage)
+            {
+                TempData.Remove("CourseImageFileName");
+                course.ImageFileName = null;
+            }
+
+            // Creación: manejar la imagen si se subió una.
+            if (image is not null && image.Length > 0)
+            {
+                var result = imageStorage.Save(image, ImageFolder.Courses);
+                if (result.Succeeded)
+                {
+                    course.ImageFileName = result.FileName!;
+                }
+                else
+                {
+                    ModelState.AddModelError(string.Empty, result.Error!);
+                }
+            }
+
+            // Si no se puso ninguna imagen, asignar un placeholder aleatorio para que el curso no quede sin foto.
+            if (string.IsNullOrEmpty(course.ImageFileName))
+            {
+                var placeholders = new[] { "placeholder1.jpg", "placeholder2.jpg", "placeholder3.jpg" };
+                course.ImageFileName = placeholders[Random.Shared.Next(placeholders.Length)];
+            }
+
+            if (!ModelState.IsValid)
+            {
+                // Guardar el nombre de imagen en TempData para no perderla en el próximo POST.
+                if (!string.IsNullOrEmpty(course.ImageFileName))
+                {
+                    TempData["CourseImageFileName"] = course.ImageFileName;
+                }
+
+                LoadAcademiesAndTeachers(course);
+                return View("Form", course);
+            }
+
+            context.Courses.Add(course);
         }
 
         context.SaveChanges();

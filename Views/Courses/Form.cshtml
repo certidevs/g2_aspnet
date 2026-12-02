@@ -5,7 +5,7 @@
 
 <h1>@ViewData["Title"]</h1>
 
-<form asp-action="Save" method="post" class="col-lg-8">
+<form asp-action="Save" method="post" enctype="multipart/form-data" class="col-lg-8">
     <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
     <input type="hidden" asp-for="Id" />
 
@@ -87,6 +87,24 @@
             </div>
         }
     </div>
+
+    <div class="row mb-3">
+        <div class="col-md-4">
+            <label class="form-label">Foto del curso</label><br />
+            @if (!string.IsNullOrEmpty(Model.ImageFileName))
+            {
+                <div class="mb-2">
+                    <img src="@Url.Content("~/uploads/courses/" + Model.ImageFileName)" alt="Foto del curso" class="img-fluid" style="max-height: 150px; object-fit: cover;" />
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="removeImage" id="removeImage" />
+                    <label class="form-check-label" for="removeImage">Quitar la foto actual</label>
+                </div>
+            }
+            <input type="file" name="image" accept="image/*" class="form-control" />
+        </div>
+    </div>
+
     <div class="row">
         <div class="col-md-3 mb-3">
             <button class="btn btn-primary" type="submit">Guardar</button>
