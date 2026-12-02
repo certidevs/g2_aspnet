@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering; // SelectList (desplegables), lo usa el bloque comentado de abajo
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization; // [Authorize], [Authorize(Roles=...)]
 using G2AspNet.Data;
 using G2AspNet.Models; // la clase Lesson, la usa el bloque comentado de abajo
 
@@ -16,6 +17,7 @@ public class LessonsController : Controller
     }
 
     // Lista todas las lecciones con su curso y su aula, de la más antigua a la más reciente.
+    [Authorize]
     public async Task<IActionResult> Index()
     {
         var lessons = await context.Lessons
@@ -28,6 +30,7 @@ public class LessonsController : Controller
     }
 
     // Detalle de una lección con su curso, su aula y las asistencias que se han apuntado.
+    [Authorize]
     public async Task<IActionResult> Details(int id)
     {
         var lesson = await context.Lessons
@@ -55,6 +58,7 @@ public class LessonsController : Controller
     }
 
     // GET /Lessons/Create: muestra el formulario vacío (la misma vista Form sirve para crear y editar).
+    [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Teacher)]
     public async Task<IActionResult> Create()
     {
         // Proponemos una lección de dos horas que empieza mañana a las 9:00 para que las fechas no salgan vacías.
@@ -69,6 +73,7 @@ public class LessonsController : Controller
     }
 
     // GET /Lessons/Edit/5: muestra el formulario relleno con los datos de la lección.
+    [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Teacher)]
     public async Task<IActionResult> Edit(int id)
     {
         var lesson = await context.Lessons.FindAsync(id);
@@ -83,6 +88,7 @@ public class LessonsController : Controller
     }
 
     // POST /Lessons/Save: crea (Id == 0) o actualiza (Id != 0) una lección.
+    [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Teacher)]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Save(Lesson lesson)
@@ -147,6 +153,7 @@ public class LessonsController : Controller
     }
 
     // POST /Lessons/Delete/5: borra la lección.
+    [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Teacher)]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Delete(int id)
