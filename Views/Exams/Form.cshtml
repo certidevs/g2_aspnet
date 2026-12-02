@@ -1,4 +1,5 @@
 @model Exam
+@inject G2AspNet.Services.ImageStorage ImageStorage
 @{
     ViewData["Title"] = Model.Id == 0 ? "Nuevo examen" : "Editar examen";
     var preguntas = ViewBag.Preguntas ?? new List<Question>();
@@ -12,7 +13,7 @@
 <h1>@ViewData["Title"]</h1>
 
 @* Formulario para crear o editar un examen. Envía a la acción Save del controlador Exams. *@
-<form asp-action="Save" method="post" class="col-lg-8">
+<form asp-action="Save" method="post" enctype="multipart/form-data" class="col-lg-8">
     <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
     <input type="hidden" asp-for="Id" />
 
@@ -64,7 +65,21 @@
         </div>
     </div>
 
-    <h3>Preguntas guardadas (@preguntas.Count)</h3>
+    @* Campo: Foto del examen (opcional) *@
+    @if (!string.IsNullOrWhiteSpace(Model.ImageFileName))
+    {
+        <div class="mb-3">
+            <img class="exam-photo" src="@ImageStorage.GetUrl(Model.ImageFileName, G2AspNet.Services.ImageFolder.Exams)" alt="Foto del examen" />
+        </div>
+    }
+
+    <div class="mb-3">
+        <label class="form-label" for="image">Foto del examen (opcional)</label>
+        <input class="form-control" type="file" id="image" name="image" accept="image/jpeg,image/png,image/gif,image/webp" />
+        <div class="form-text">JPG, PNG, GIF o WEBP; máximo 5 MB.</div>
+    </div>
+
+    <h3>Preguntas guardados (@preguntas.Count)</h3>
 
     @* Aviso si hay una pregunta sin guardar *@
     @if (ViewBag.AreQuestionNotSaved == true)
