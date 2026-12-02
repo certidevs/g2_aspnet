@@ -8,7 +8,6 @@ namespace G2AspNet.Controllers;
 
 public class AcademyController(ApplicationDbContext context) : Controller
 {
-[Authorize]
     public async Task<IActionResult> Index(string? search, string? city)
     {
         var query = context.Academies.AsQueryable();
@@ -29,7 +28,6 @@ public class AcademyController(ApplicationDbContext context) : Controller
         return View(academies);
     }
 
-[Authorize]
     public async Task<IActionResult> Details(int id)
     {
         var academy = await context.Academies
