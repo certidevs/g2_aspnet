@@ -25,6 +25,7 @@ public class AcademyController(ApplicationDbContext context) : Controller
         ViewBag.City = city;
 
         var academies = await query.OrderBy(a => a.Name).ToListAsync();
+        ViewBag.AcademiesByCity = academies.GroupBy(a => a.City).OrderBy(g => g.Key).ToList();
         return View(academies);
     }
 
