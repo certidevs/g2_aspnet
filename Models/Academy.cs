@@ -23,4 +23,7 @@ public class Academy
 
     public List<Classroom> Classrooms { get; set; } = [];
     public List<Course> Courses { get; set; } = [];
+
+    // Nombre de la foto guardada en wwwroot/uploads/academies
+    public string? ImageFileName { get; set; }
 }
