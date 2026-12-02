@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Identity; // GetRequiredUserId()
 using G2AspNet.Data;
 using G2AspNet.Models; // la clase Lesson, la usa el bloque comentado de abajo
 using G2AspNet.Utilities; // EnrollmentRules
+using G2AspNet.ViewModels.Lessons; // CourseLessonViewModel, LessonDayViewModel
 
 namespace G2AspNet.Controllers;
 
@@ -20,15 +21,19 @@ public class LessonsController : Controller
 
     // Lista todas las lecciones con su curso y su aula, de la más antigua a la más reciente.
     // Un alumno solo ve lecciones de cursos en los que tiene matrícula válida.
+    // Un profesor solo ve lecciones de sus propios cursos.
     [Authorize]
     public async Task<IActionResult> Index()
     {
         var userId = User.GetRequiredUserId();
         var isStaff = User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Teacher);
+        ViewBag.CurrentStudentId = userId;
+        ViewBag.IsTeacher = isStaff;
 
         var query = context.Lessons
             .Include(l => l.Course)
             .Include(l => l.Classroom)
+            .Include(l => l.Attendances).ThenInclude(a => a.Enrollment)
             .AsQueryable();
 
         if (!isStaff)
@@ -39,10 +44,33 @@ public class LessonsController : Controller
                 e.StudentId == userId &&
                 EnrollmentRules.PlaceTakingStatuses.Contains(e.Status)));
         }
+        else if (User.IsInRole(RoleNames.Teacher) && !User.IsInRole(RoleNames.Admin))
+        {
+            // Un profesor solo ve lecciones de sus propios cursos
+            query = query.Where(l => l.Course.TeacherId == userId);
+        }
 
         var lessons = await query.OrderBy(l => l.StartDate).ToListAsync();
 
-        return View(lessons);
+        // Agrupamos las lecciones por curso y, dentro de cada curso, por día.
+        var courseGroups = lessons
+            .GroupBy(l => l.CourseId)
+            .OrderBy(g => g.Key)
+            .Select(g => new CourseLessonViewModel
+            {
+                Course = g.First().Course,
+                Days = g
+                    .GroupBy(l => l.StartDate.Date)
+                    .OrderBy(d => d.Key)
+                    .Select(d => new LessonDayViewModel
+                    {
+                        Date = d.Key,
+                        DateLabel = d.Key.ToString("dddd dd/MM/yyyy"),
+                        Lessons = d.OrderBy(l => l.StartDate).ToList()
+                    }).ToList()
+            }).ToList();
+
+        return View(courseGroups);
     }
 
     // Detalle de una lección con su curso, su aula y las asistencias que se han apuntado.
@@ -61,6 +89,16 @@ public class LessonsController : Controller
         }
 
         var userId = User.GetRequiredUserId();
+
+        // Un profesor solo puede ver lecciones de sus propios cursos
+        if (User.IsInRole(RoleNames.Teacher) && !User.IsInRole(RoleNames.Admin))
+        {
+            if (lesson.Course.TeacherId != userId)
+            {
+                return Forbid();
+            }
+        }
+
         var isTeacher = lesson.Course.TeacherId == userId;
         ViewBag.IsTeacher = isTeacher;
         ViewBag.CurrentStudentId = userId;
@@ -71,7 +109,17 @@ public class LessonsController : Controller
     // Rellena los dos desplegables del formulario: el curso (obligatorio) y el aula (opcional).
     private async Task LoadCoursesAndClassrooms()
     {
-        var courses = await context.Courses.OrderBy(c => c.Name).ToListAsync();
+        var userId = User.GetRequiredUserId();
+
+        var coursesQuery = context.Courses.OrderBy(c => c.Name).AsQueryable();
+
+        // Un profesor solo puede elegir cursos que sean suyos
+        if (User.IsInRole(RoleNames.Teacher) && !User.IsInRole(RoleNames.Admin))
+        {
+            coursesQuery = coursesQuery.Where(c => c.TeacherId == userId);
+        }
+
+        var courses = await coursesQuery.ToListAsync();
         ViewBag.Courses = new SelectList(courses, "Id", "Name");
 
         var classrooms = await context.Classrooms.OrderBy(c => c.Name).ToListAsync();
@@ -104,6 +152,17 @@ public class LessonsController : Controller
             return NotFound();
         }
 
+        var userId = User.GetRequiredUserId();
+
+        // Un profesor solo puede editar lecciones de sus propios cursos
+        if (User.IsInRole(RoleNames.Teacher) && !User.IsInRole(RoleNames.Admin))
+        {
+            if (lesson.Course.TeacherId != userId)
+            {
+                return Forbid();
+            }
+        }
+
         await LoadCoursesAndClassrooms();
         return View("Form", lesson);
     }
@@ -120,6 +179,17 @@ public class LessonsController : Controller
         if (course == null)
         {
             ModelState.AddModelError(nameof(Lesson.CourseId), "Selecciona un curso.");
+        }
+
+        var userId = User.GetRequiredUserId();
+
+        // Un profesor solo puede crear o editar lecciones de sus propios cursos
+        if (User.IsInRole(RoleNames.Teacher) && !User.IsInRole(RoleNames.Admin))
+        {
+            if (course == null || course.TeacherId != userId)
+            {
+                ModelState.AddModelError(string.Empty, "No tienes permiso para crear o editar lecciones de este curso.");
+            }
         }
 
         // El aula es opcional (ClassroomId es int?): solo la comprobamos si se ha elegido una.
@@ -184,6 +254,17 @@ public class LessonsController : Controller
         if (lesson == null)
         {
             return NotFound();
+        }
+
+        var userId = User.GetRequiredUserId();
+
+        // Un profesor solo puede eliminar lecciones de sus propios cursos
+        if (User.IsInRole(RoleNames.Teacher) && !User.IsInRole(RoleNames.Admin))
+        {
+            if (lesson.Course.TeacherId != userId)
+            {
+                return Forbid();
+            }
         }
 
         // Attendance -> Lesson es OnDelete(Cascade): al borrar la lección se borran también sus asistencias.

@@ -65,7 +65,7 @@ else
                 </tr>
             </thead>
             <tbody>
-                            @foreach (var attendance in Model.Attendances.OrderBy(a => a.Id).Where(a => ViewBag.IsTeacher || a.Enrollment.StudentId == (string)ViewBag.CurrentStudentId))
+                            @foreach (var attendance in Model.Attendances.OrderBy(a => a.Id).Where(a => ViewBag.IsTeacher == true || a.Enrollment?.StudentId == ViewBag.CurrentStudentId as string))
                             {
                                 <tr>
                                     <td>@(attendance.Enrollment?.Student?.DisplayName ?? attendance.Enrollment?.Student?.UserName)</td>
