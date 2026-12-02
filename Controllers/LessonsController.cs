@@ -2,8 +2,10 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering; // SelectList (desplegables), lo usa el bloque comentado de abajo
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authorization; // [Authorize], [Authorize(Roles=...)]
+using Microsoft.AspNetCore.Identity; // GetRequiredUserId()
 using G2AspNet.Data;
 using G2AspNet.Models; // la clase Lesson, la usa el bloque comentado de abajo
+using G2AspNet.Utilities; // EnrollmentRules
 
 namespace G2AspNet.Controllers;
 
@@ -17,14 +19,28 @@ public class LessonsController : Controller
     }
 
     // Lista todas las lecciones con su curso y su aula, de la más antigua a la más reciente.
+    // Un alumno solo ve lecciones de cursos en los que tiene matrícula válida.
     [Authorize]
     public async Task<IActionResult> Index()
     {
-        var lessons = await context.Lessons
+        var userId = User.GetRequiredUserId();
+        var isStaff = User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Teacher);
+
+        var query = context.Lessons
             .Include(l => l.Course)
             .Include(l => l.Classroom)
-            .OrderBy(l => l.StartDate)
-            .ToListAsync();
+            .AsQueryable();
+
+        if (!isStaff)
+        {
+            // Un alumno solo ve lecciones de cursos donde tiene matrícula válida
+            query = query.Where(l => context.Enrollments.Any(e =>
+                e.CourseId == l.CourseId &&
+                e.StudentId == userId &&
+                EnrollmentRules.PlaceTakingStatuses.Contains(e.Status)));
+        }
+
+        var lessons = await query.OrderBy(l => l.StartDate).ToListAsync();
 
         return View(lessons);
     }
