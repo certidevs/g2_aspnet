@@ -65,10 +65,10 @@ else
                 </tr>
             </thead>
             <tbody>
-                @foreach (var attendance in Model.Attendances.OrderBy(a => a.Id))
-                {
-                    <tr>
-                        <td>@(attendance.Enrollment?.Student?.DisplayName ?? attendance.Enrollment?.Student?.UserName)</td>
+                            @foreach (var attendance in Model.Attendances.OrderBy(a => a.Id).Where(a => ViewBag.IsTeacher || a.Enrollment.StudentId == (string)ViewBag.CurrentStudentId))
+                            {
+                                <tr>
+                                    <td>@(attendance.Enrollment?.Student?.DisplayName ?? attendance.Enrollment?.Student?.UserName)</td>
                         <td>@Html.DisplayFor(m => attendance.Status)</td>
                         <td>
                             <a class="btn btn-sm btn-outline-primary" asp-controller="Attendances" asp-action="Details" asp-route-id="@attendance.Id">Ver</a>
