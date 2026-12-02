@@ -44,13 +44,6 @@ public class LessonsController : Controller
         return View(lesson);
     }
 
-    // TODO (issue #25): Create, Edit, Save y Delete con su vista Form (issue #26).
-    // Tienes un ejemplo completo y funcionando en AcademyController (Create, Edit, Save y Delete).
-
-    // TODO (issue #25): Create, Edit, Save y Delete
-    // Pasos: 1) borra la línea «/* DESCOMENTA DESDE AQUÍ» y la línea «FIN DESCOMENTA */», 2) ajusta los campos de tu entidad, 3) descomenta Views/Lessons/Form.cshtml, 4) descomenta los botones de Index y Details.
-    /* DESCOMENTA DESDE AQUÍ
-
     // Rellena los dos desplegables del formulario: el curso (obligatorio) y el aula (opcional).
     private async Task LoadCoursesAndClassrooms()
     {
@@ -177,6 +170,4 @@ public class LessonsController : Controller
             : $"Lección «{lesson.Name}» eliminada. Asistencias borradas con ella: {attendanceCount}.";
         return RedirectToAction(nameof(Index));
     }
-
-    FIN DESCOMENTA */
 }
