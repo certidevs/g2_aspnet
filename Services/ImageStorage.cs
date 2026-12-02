@@ -199,6 +199,7 @@ public sealed class ImageStorage
     {
         ImageFolder.Avatars => "avatars",
         ImageFolder.Exams => "exams",
+        ImageFolder.Courses => "courses",
         _ => "avatars"
     };
 

@@ -276,6 +276,16 @@ public static class DbInitializer
 
             context.SaveChanges();
 
+            // Asigna placeholders a los cursos demo de forma distribuida (no secuencial 1-2-3).
+            var placeholders = new[] { "placeholder1.jpg", "placeholder2.jpg", "placeholder3.jpg" };
+            var phIdx = 0;
+            foreach (var course in context.Courses.ToList())
+            {
+                course.ImageFileName = placeholders[phIdx];
+                phIdx = (phIdx + 2) % 3; // salta de 2 en 2 para no ser 1,2,3,1,2,3...
+            }
+            context.SaveChanges();
+
             // Reparte los cursos anteriores entre los dos profesores demo (Id impar: uno, Id par: el otro).
             foreach (var course in context.Courses.ToList())
             {

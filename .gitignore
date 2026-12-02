@@ -44,6 +44,12 @@ wwwroot/uploads/exams/*
 !wwwroot/uploads/exams/placeholder4.jpg
 !wwwroot/uploads/exams/.gitkeep
 
+wwwroot/uploads/courses/*
+!wwwroot/uploads/courses/placeholder1.jpg
+!wwwroot/uploads/courses/placeholder2.jpg
+!wwwroot/uploads/courses/placeholder3.jpg
+!wwwroot/uploads/courses/.gitkeep
+
 # Logs and local environment files
 *.log
 .env

@@ -36,6 +36,10 @@ else
         {
             <div class="col">
                 <div class="card h-100 grade-card" data-grade-id="@item.Course.Id" style="cursor: pointer;">
+                    @if (!string.IsNullOrEmpty(item.Course.ImageFileName))
+                    {
+                        <img src="@Url.Content("~/uploads/courses/" + item.Course.ImageFileName)" alt="Foto del curso" class="card-img-top" style="height: 180px; object-fit: cover;" />
+                    }
                     <div class="card-body">
                         <h5 class="card-title">@item.Course.Name</h5>
                         <h6 class="card-subtitle mb-2 text-muted">@item.Course.Description</h6>
