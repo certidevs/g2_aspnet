@@ -8,6 +8,7 @@ namespace G2AspNet.Controllers;
 
 public class AcademyController(ApplicationDbContext context) : Controller
 {
+[Authorize]
     public async Task<IActionResult> Index(string? search, string? city)
     {
         var query = context.Academies.AsQueryable();
@@ -28,6 +29,7 @@ public class AcademyController(ApplicationDbContext context) : Controller
         return View(academies);
     }
 
+[Authorize]
     public async Task<IActionResult> Details(int id)
     {
         var academy = await context.Academies
@@ -54,14 +56,14 @@ public class AcademyController(ApplicationDbContext context) : Controller
     // GET /Academy/Create: muestra el formulario vacío.
     // Crear y editar usan la MISMA vista (Form): lo único que cambia es el modelo que le pasamos.
     
-    [Authorize(Roles = RoleNames.Admin)]
+    [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Gestor)]
     public IActionResult Create()
     {
         return View("Form", new Academy());
     }
 
     // GET /Academy/Edit/5: muestra el mismo formulario, pero relleno con los datos del centro.
-    [Authorize(Roles = RoleNames.Admin)]
+    [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Gestor)]
     public async Task<IActionResult> Edit(int id)
     {
         var academy = await context.Academies.FindAsync(id);
@@ -77,7 +79,7 @@ public class AcademyController(ApplicationDbContext context) : Controller
 
     // POST /Academy/Save: recibe el formulario. Sirve para crear (Id == 0) y para editar (Id != 0).
     // [ValidateAntiForgeryToken] comprueba el token oculto que el formulario añade solo (evita envíos falsificados).
-    [Authorize]
+    [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Gestor)]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Save(Academy academy)
@@ -119,7 +121,7 @@ public class AcademyController(ApplicationDbContext context) : Controller
     }
 
     // POST /Academy/Delete/5: borra el centro, salvo que tenga aulas o cursos.
-    [Authorize(Roles = RoleNames.Admin)]    
+    [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Gestor)]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Delete(int id)
