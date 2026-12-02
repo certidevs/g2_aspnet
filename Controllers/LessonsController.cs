@@ -60,6 +60,11 @@ public class LessonsController : Controller
             return NotFound();
         }
 
+        var userId = User.GetRequiredUserId();
+        var isTeacher = lesson.Course.TeacherId == userId;
+        ViewBag.IsTeacher = isTeacher;
+        ViewBag.CurrentStudentId = userId;
+
         return View(lesson);
     }
 
