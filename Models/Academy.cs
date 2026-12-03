@@ -23,4 +23,6 @@ public class Academy
 
     public List<Classroom> Classrooms { get; set; } = [];
     public List<Course> Courses { get; set; } = [];
+    public IFormFile? Portrait { get; set; }
+    public string? PortraitFileName { get; set; }
 }
