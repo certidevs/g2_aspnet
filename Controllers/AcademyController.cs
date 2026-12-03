@@ -3,10 +3,11 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using G2AspNet.Data;
 using G2AspNet.Models;
+using G2AspNet.Services;
 
 namespace G2AspNet.Controllers;
 
-public class AcademyController(ApplicationDbContext context) : Controller
+public class AcademyController(ApplicationDbContext context, ImageStorage images) : Controller
 {
     public async Task<IActionResult> Index(string? search, string? city)
     {
@@ -82,6 +83,18 @@ public class AcademyController(ApplicationDbContext context) : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Save(Academy academy)
     {
+        Academy? existing = null;
+        if (academy.Id != 0)
+        {
+            existing = await context.Academies.FindAsync(academy.Id);
+            if (existing == null)
+            {
+                return NotFound();
+            }
+
+            academy.PortraitFileName = existing.PortraitFileName;
+        }
+
         // ModelState.IsValid es false si algún campo incumple los atributos del modelo ([Required], [StringLength]...).
         // En ese caso volvemos al formulario con los datos escritos y los mensajes de error junto a cada campo.
         if (!ModelState.IsValid)
@@ -89,29 +102,53 @@ public class AcademyController(ApplicationDbContext context) : Controller
             return View("Form", academy);
         }
 
-        if (academy.Id == 0)
+        string? newPortraitFileName = null;
+        if (academy.Portrait is not null)
         {
-            // Id == 0 significa "centro nuevo": lo añadimos y la base de datos le asigna el Id al guardar.
+            var upload = images.Save(academy.Portrait, ImageFolder.Academies);
+            if (!upload.Succeeded)
+            {
+                ModelState.AddModelError(string.Empty, upload.Error!);
+                return View("Form", academy);
+            }
+
+            newPortraitFileName = upload.FileName!;
+            academy.PortraitFileName = newPortraitFileName;
+        }
+
+        var oldPortraitFileName = existing?.PortraitFileName;
+        if (existing == null)
+        {
             context.Academies.Add(academy);
         }
         else
         {
-            // Id != 0 significa "centro existente": buscamos la fila real y copiamos los campos del formulario.
-            var existing = await context.Academies.FindAsync(academy.Id);
-
-            if (existing == null)
-            {
-                return NotFound();
-            }
-
             existing.Name = academy.Name;
             existing.Description = academy.Description;
             existing.Address = academy.Address;
             existing.City = academy.City;
             existing.Phone = academy.Phone;
+            existing.PortraitFileName = academy.PortraitFileName;
         }
 
-        await context.SaveChangesAsync();
+        try
+        {
+            await context.SaveChangesAsync();
+        }
+        catch (DbUpdateException)
+        {
+            if (newPortraitFileName is not null)
+            {
+                images.Delete(newPortraitFileName, ImageFolder.Academies);
+            }
+
+            throw;
+        }
+
+        if (newPortraitFileName is not null && oldPortraitFileName is not null)
+        {
+            images.Delete(oldPortraitFileName, ImageFolder.Academies);
+        }
 
         // TempData sobrevive a UNA redirección: _Layout.cshtml lo enseña como mensaje verde en la lista.
         TempData["Message"] = "Centro guardado correctamente.";
@@ -146,6 +183,7 @@ public class AcademyController(ApplicationDbContext context) : Controller
 
         context.Academies.Remove(academy);
         await context.SaveChangesAsync();
+        images.Delete(academy.PortraitFileName, ImageFolder.Academies);
 
         TempData["Message"] = $"Centro «{academy.Name}» eliminado.";
         return RedirectToAction(nameof(Index));
