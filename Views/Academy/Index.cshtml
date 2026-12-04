@@ -7,7 +7,7 @@
 
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
     <h1 class="h2 mb-0">Centros de formación</h1>
-    @if (User.IsInRole(RoleNames.Admin))
+    @if (User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Gestor))
     {
         <a class="btn btn-primary" asp-action="Create">Nuevo centro</a>
     }
@@ -21,8 +21,7 @@
     <div class="row g-2 align-items-end">
         <div class="col-md">
             <label for="Search" class="form-label">Buscar</label>
-            <input id="Search" name="search" value="@search" class="form-control"
-                   placeholder="Nombre del centro" />
+            <input id="Search" name="search" value="@search" class="form-control" placeholder="Nombre del centro" />
         </div>
         <div class="col-md-auto"><button class="btn btn-primary" type="submit">Buscar</button></div>
     </div>
@@ -55,33 +54,56 @@ else
                     <th></th>
                 </tr>
             </thead>
+
             <tbody>
                 @foreach (var academy in Model)
                 {
                     <tr>
-                        <td class="fw-semibold">
-                            <a asp-action="Details" asp-route-id="@academy.Id">@academy.Name</a>
-                        </td>
-                        <td>
-                            <a asp-action="Index" asp-route-city="@academy.City" asp-route-search="@search">@academy.City</a>
-                        </td>
-                        <td>@academy.Address</td>
-                        <td>@academy.Phone</td>
-                        <td>
-                            <a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@academy.Id">Ver</a>
-                            @if (User.IsInRole(RoleNames.Admin))
-                            {
-                                <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@academy.Id">Editar</a>
-                                @* Borrar es un POST (nunca un enlace): el navegador pide confirmación antes de enviarlo. *@
-                                <form asp-action="Delete" asp-route-id="@academy.Id" method="post" class="d-inline"
-                                    onsubmit="return confirm('¿Eliminar este centro?');">
-                                    <button class="btn btn-sm btn-outline-danger" type="submit">Eliminar</button>
-                                </form>
-                            }
-                        </td>
-                    </tr>
-                }
-            </tbody>
-        </table>
-    </div>
-}
+                        <div class="col">
+                            <div class="card h-100 shadow-sm">
+                                <div class="card-header bg-primary text-white">
+                                    <h5 class="mb-0">@academy.Name</h5>
+                                </div>
+
+                                <div class="card-body">
+                                    <p class="card-text">
+                                        <strong>Ciudad:</strong>
+                                        <a asp-action="Index" asp-route-city="@academy.City" asp-route-search="@search">
+                                            @academy.City </a>
+                                        </p>
+
+                                        <p class="card-text">
+                                            <strong>Dirección:</strong><br />
+                                            @academy.Address
+                                        </p>
+
+                                        <p class="card-text">
+                                            <strong>Teléfono:</strong><br />
+                                            @academy.Phone
+                                        </p>
+                                    </div>
+
+                                    <div class="card-footer">
+                                        <a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@academy.Id">
+                                            Ver </a>
+
+                                            @if (User.IsInRole(RoleNames.Admin))
+                                            {
+                                                <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@academy.Id">
+                                                    Editar </a>
+
+                                                    <form asp-action="Delete" asp-route-id="@academy.Id" method="post" class="d-inline"
+                                                        onsubmit="return confirm('¿Eliminar este centro?');">
+                                                        <button type="submit" class="btn btn-sm btn-outline-danger">
+                                                            Eliminar
+                                                        </button>
+                                                    </form>
+                                                }
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        }
+
+                        }
