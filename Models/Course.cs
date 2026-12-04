@@ -30,6 +30,8 @@ public class Course : IValidatableObject
     public List<Lesson> Lessons { get; set; } = new();
     public List<Enrollment> Enrollments { get; set; } = new();
 
+    public string? ImageFileName { get; set; }
+
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {
         if (EndDate < StartDate)
