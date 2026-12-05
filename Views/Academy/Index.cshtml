@@ -43,89 +43,62 @@ else
 {
     <p class="text-secondary">Total: @Model.Count</p>
 
-    <div class="table-responsive border rounded">
-        <table class="table align-middle mb-0">
-            <thead>
-                <tr>
-                    <th>Centro</th>
-                    <th>Ciudad</th>
-                    <th>Dirección</th>
-                    <th>Teléfono</th>
-                    <th></th>
-                </tr>
-            </thead>
+    <div class="row row-cols-1 row-cols-lg-2 g-3">
+        @foreach (var academy in Model)
+        {
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-header bg-primary text-white">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                            <h5 class="mb-0">@academy.Name</h5>
+                            <div class="d-flex flex-wrap gap-2">
+                                <a class="btn btn-sm btn-outline-primary" asp-action="Details"
+                                   asp-route-id="@academy.Id"> Ver </a>
 
-            <tbody>
-                @foreach (var academy in Model)
-                {
-                    <tr>
-                        <div class="col">
-                            <div class="card h-100 shadow-sm">
-                                <div class="card-header bg-primary text-white">
-                                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
-                                        <h5 class="mb-0">@academy.Name</h5>
-                                        <div class="d-flex flex-wrap gap-2">
-                                            <a class="btn btn-sm btn-outline-primary" asp-action="Details"
-                                            asp-route-id="@academy.Id"> Ver </a>
+                                @if (User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Gestor))
+                                {
+                                    <a class="btn btn-sm btn-outline-secondary" asp-action="Edit"
+                                       asp-route-id="@academy.Id"> Editar </a>
 
-                                            @if (User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Gestor))
-                                            {
-                                                <a class="btn btn-sm btn-outline-secondary" asp-action="Edit"
-                                                asp-route-id="@academy.Id"> Editar </a>
-
-                                                <form asp-action="Delete" asp-route-id="@academy.Id" method="post" class="d-inline"
-                                                    onsubmit="return confirm('¿Eliminar este centro?');">
-                                                    <button type="submit" class="btn btn-sm btn-outline-danger"> Eliminar </button>
-                                                </form>
-                                            }
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="card-body">
-                                    @{
-                                        var portraitFileName = string.IsNullOrEmpty(academy.PortraitFileName) ?
-                            Url.Content("~/images/centro-educativo.svg") : academy.PortraitFileName;
-                                    }
-                                    <div class="d-flex align-items-center">
-                                    
-                                        <!-- Datos del Centro -->
-                                        <div class="flex-grow-1 pe-3">
-                                            <p class="card-text mb-2"> <strong>Ciudad:</strong>
-                                                <a asp-action="Index" asp-route-city="@academy.City" asp-route-search="@search">
-                                                    @academy.City </a>
-                                                </p>
-
-                                                <p class="card-text"> <strong>Dirección:</strong> <br /> @academy.Address </p>
-
-                                                <p class="card-text"> <strong>Teléfono:</strong><br /> @academy.Phone </p>
-                                            </div>
-
-                                            <!-- Imagen del Centro -->
-                                            <div class="text-center">
-                                                <img src="@portraitFileName" class="card-img-top" alt="@academy.Name"
-                                                     style="width:120px; height:150px; object-fit:cover;"
-                                                     onerror="this.src='/images/centro-educativo.svg';" />
-                                            </div>
-
-                                            <div class="card-footer">
-                                                @* <a class="btn btn-sm btn-outline-primary" asp-action="Details"
-                                                asp-route-id="@academy.Id"> Ver </a>
-
-                                                @if (User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Gestor))
-                                                {
-                                                    <a class="btn btn-sm btn-outline-secondary" asp-action="Edit"
-                                                    asp-route-id="@academy.Id"> Editar </a>
-
-                                                    <form asp-action="Delete" asp-route-id="@academy.Id" method="post" class="d-inline"
-                                                        onsubmit="return confirm('¿Eliminar este centro?');">
-                                                        <button type="submit" class="btn btn-sm btn-outline-danger"> Eliminar </button>
-                                                    </form>
-                                                } *@
-                                            </tr>
-                                        }
-                                    </tbody>
-                                </table>
+                                    <form asp-action="Delete" asp-route-id="@academy.Id" method="post" class="d-inline"
+                                          onsubmit="return confirm('¿Eliminar este centro?');">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger"> Eliminar </button>
+                                    </form>
+                                }
                             </div>
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+                        @{
+                            var portraitFileName = string.IsNullOrEmpty(academy.PortraitFileName)
+                                ? Url.Content("~/images/centro-educativo.svg")
+                                : academy.PortraitFileName;
                         }
-                        }
+                        <div class="d-flex align-items-center">
+                            <div class="flex-grow-1 pe-3">
+                                <p class="card-text mb-2">
+                                    <strong>Ciudad:</strong>
+                                    <a asp-action="Index" asp-route-city="@academy.City" asp-route-search="@search">
+                                        @academy.City
+                                    </a>
+                                </p>
+                                <p class="card-text">
+                                    <strong>Dirección:</strong><br />@academy.Address
+                                </p>
+                                <p class="card-text">
+                                    <strong>Teléfono:</strong><br />@academy.Phone
+                                </p>
+                            </div>
+                            <div class="text-center">
+                                <img src="@portraitFileName" class="card-img-top" alt="@academy.Name"
+                                     style="width:120px; height:150px; object-fit:cover;"
+                                     onerror="this.src='/images/centro-educativo.svg';" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
