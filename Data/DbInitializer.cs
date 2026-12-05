@@ -296,6 +296,69 @@ public static class DbInitializer
             context.SaveChanges();
         }
 
+        // Cursos con fecha de presentacion y cursos de prueba relativos al arranque
+        var ahora = DateTime.UtcNow;
+
+        var techMastersDb = context.Academies.First(a => a.Name == "Tech Masters");
+        var adeccoSchoolDb = context.Academies.First(a => a.Name == "Adecco School");
+        var digitalSkillsHubDb = context.Academies.First(a => a.Name == "Digital Skills Hub");
+
+        var fisicaCourse = new Course
+        {
+            Name = "Física Avanzada para la Universidad",
+            Description = "Mecánica clásica, termodinámica y electromagnetismo para estudiantes de física.",
+            Level = CourseLevel.Advanced,
+            Price = 350,
+            StartDate = new DateOnly(2026, 11, 2),
+            EndDate = new DateOnly(2027, 3, 15),
+            MaxStudents = 20,
+            Status = CourseStatus.Open,
+            AcademyId = techMastersDb.Id,
+            TeacherId = teacher2.Id
+        };
+        var matesCourse = new Course
+        {
+            Name = "Matemáticas Avanzadas para la Universidad",
+            Description = "Cálculo multivariable, ecuaciones diferenciales y álgebra lineal.",
+            Level = CourseLevel.Advanced,
+            Price = 330,
+            StartDate = new DateOnly(2027, 2, 1),
+            EndDate = new DateOnly(2027, 4, 30),
+            MaxStudents = 18,
+            Status = CourseStatus.Open,
+            AcademyId = techMastersDb.Id,
+            TeacherId = teacher2.Id
+        };
+        var cursoPrueba1 = new Course
+        {
+            Name = "Curso de prueba 1",
+            Description = "Curso creado con fechas relativas al arranque (mes antes y mes después).",
+            Level = CourseLevel.Beginner,
+            Price = 100,
+            StartDate = DateOnly.FromDateTime(ahora.AddMonths(-1)),
+            EndDate = DateOnly.FromDateTime(ahora.AddMonths(1)),
+            MaxStudents = 25,
+            Status = CourseStatus.Open,
+            AcademyId = adeccoSchoolDb.Id,
+            TeacherId = teacher1.Id
+        };
+        var cursoPrueba2 = new Course
+        {
+            Name = "Curso de prueba 2",
+            Description = "Curso creado con fechas relativas al arranque (mes después y dos meses después).",
+            Level = CourseLevel.Beginner,
+            Price = 100,
+            StartDate = DateOnly.FromDateTime(ahora.AddMonths(1)),
+            EndDate = DateOnly.FromDateTime(ahora.AddMonths(2)),
+            MaxStudents = 25,
+            Status = CourseStatus.Open,
+            AcademyId = digitalSkillsHubDb.Id,
+            TeacherId = teacher2.Id
+        };
+
+        context.Courses.AddRange(fisicaCourse, matesCourse, cursoPrueba1, cursoPrueba2);
+        context.SaveChanges();
+
         // Cursos sobre los que se crean las lecciones, matrículas, notas y asistencias de demo.
         var excelCourse = context.Courses.First(c => c.Name == "Excel aplicado a recursos humanos");
         var sqlCourse = context.Courses.First(c => c.Name == "Fundamentos de SQL y bases de datos");
@@ -304,6 +367,10 @@ public static class DbInitializer
         var peopleCourse = context.Courses.First(c => c.Name == "Primeros pasos en la gestión de personas");
         var historyCourse = context.Courses.First(c => c.Name == "Historia de España en movimiento");
         var webCourse = context.Courses.First(c => c.Name == "Interfaces web con componentes modernos");
+        var fisicaCourseDb = context.Courses.First(c => c.Name == "Física Avanzada para la Universidad");
+        var matesCourseDb = context.Courses.First(c => c.Name == "Matemáticas Avanzadas para la Universidad");
+        var cursoPrueba1Db = context.Courses.First(c => c.Name == "Curso de prueba 1");
+        var cursoPrueba2Db = context.Courses.First(c => c.Name == "Curso de prueba 2");
 
         if (!context.Lessons.Any())
         {
@@ -317,6 +384,13 @@ public static class DbInitializer
             var englishA1 = context.Classrooms.First(c => c.Name == "English A1");
             var historiaModerna = context.Classrooms.First(c => c.Name == "Historia Moderna");
             var aulaVirtualEso = context.Classrooms.First(c => c.Name == "Aula Virtual ESO");
+
+            // Zona horaria de España (UTC+1 en invierno) para convertir fechas fijas del 18/12 a UTC
+            var tzSpain = TimeZoneInfo.FindSystemTimeZoneById("Romance Standard Time");
+            var fechaLeccion18Local = new DateTime(2026, 12, 18, 19, 0, 0);
+            var fechaLeccion18Utc = TimeZoneInfo.ConvertTimeToUtc(fechaLeccion18Local, tzSpain);
+            var fechaLeccion19Local = new DateTime(2026, 12, 19, 15, 0, 0);
+            var fechaLeccion19Utc = TimeZoneInfo.ConvertTimeToUtc(fechaLeccion19Local, tzSpain);
 
             context.Lessons.AddRange(
                 // Excel aplicado a recursos humanos: curso finalizado, lunes de 18:00 a 20:00.
@@ -357,7 +431,10 @@ public static class DbInitializer
 
                 // Interfaces web con componentes modernos: empieza la semana que viene (martes de 10:00 a 12:00).
                 new Lesson { Name = "Componentes y plantillas", Description = "Qué es un componente y cómo se reutiliza.", StartDate = new DateTime(2026, 11, 10, 10, 0, 0), EndDate = new DateTime(2026, 11, 10, 12, 0, 0), CourseId = webCourse.Id, ClassroomId = angularLab.Id },
-                new Lesson { Name = "Estado y eventos", Description = "Cómo reacciona un componente a las acciones del usuario.", StartDate = new DateTime(2026, 11, 17, 10, 0, 0), EndDate = new DateTime(2026, 11, 17, 12, 0, 0), CourseId = webCourse.Id, ClassroomId = angularLab.Id }
+                new Lesson { Name = "Estado y eventos", Description = "Cómo reacciona un componente a las acciones del usuario.", StartDate = new DateTime(2026, 11, 17, 10, 0, 0), EndDate = new DateTime(2026, 11, 17, 12, 0, 0), CourseId = webCourse.Id, ClassroomId = angularLab.Id },
+                new Lesson { Name = "Mecánica Clásica", Description = "Leyes de Newton, movimiento y fuerzas.", StartDate = fechaLeccion18Utc, EndDate = fechaLeccion18Utc.AddHours(2), CourseId = fisicaCourseDb.Id, ClassroomId = netAdvanced.Id },
+                new Lesson { Name = "Cálculo Multivariable", Description = "Integrales dobles, triples y campos vectores.", StartDate = fechaLeccion19Utc, EndDate = fechaLeccion19Utc.AddHours(2), CourseId = matesCourseDb.Id, ClassroomId = angularLab.Id },
+                new Lesson { Name = "Lección de prueba 1", Description = "Lección creada 3 horas después del arranque del servidor.", StartDate = ahora.AddHours(3), EndDate = ahora.AddHours(5), CourseId = cursoPrueba1Db.Id }
             );
 
             context.SaveChanges();
@@ -389,6 +466,22 @@ public static class DbInitializer
                 new Enrollment { StudentId = student3.Id, CourseId = historyCourse.Id, EnrolledAt = new DateTime(2026, 11, 4, 8, 30, 0), IsPaid = false, Status = EnrollmentStatus.Pending },
 
                 new Enrollment { StudentId = student2.Id, CourseId = webCourse.Id, EnrolledAt = new DateTime(2026, 11, 4, 20, 0, 0), IsPaid = false, Status = EnrollmentStatus.Pending }
+            );
+
+            // Matrículas de los 3 alumnos al curso de Física Avanzada (para ver los exámenes)
+            var fisicaCourseForEnrollment = context.Courses.First(c => c.Name == "Física Avanzada para la Universidad");
+            context.Enrollments.AddRange(
+                new Enrollment { StudentId = student1.Id, CourseId = fisicaCourseForEnrollment.Id, EnrolledAt = new DateTime(2026, 11, 1, 10, 0, 0), IsPaid = true, Status = EnrollmentStatus.Active },
+                new Enrollment { StudentId = student2.Id, CourseId = fisicaCourseForEnrollment.Id, EnrolledAt = new DateTime(2026, 11, 2, 12, 0, 0), IsPaid = true, Status = EnrollmentStatus.Active },
+                new Enrollment { StudentId = student3.Id, CourseId = fisicaCourseForEnrollment.Id, EnrolledAt = new DateTime(2026, 11, 3, 9, 0, 0), IsPaid = true, Status = EnrollmentStatus.Active }
+            );
+
+            // Matrículas de los 3 alumnos al Curso de prueba 1 (para ver el examen de prueba)
+            var cursoPrueba1ForEnrollment = context.Courses.First(c => c.Name == "Curso de prueba 1");
+            context.Enrollments.AddRange(
+                new Enrollment { StudentId = student1.Id, CourseId = cursoPrueba1ForEnrollment.Id, EnrolledAt = new DateTime(2026, 11, 1, 11, 0, 0), IsPaid = true, Status = EnrollmentStatus.Active },
+                new Enrollment { StudentId = student2.Id, CourseId = cursoPrueba1ForEnrollment.Id, EnrolledAt = new DateTime(2026, 11, 2, 13, 0, 0), IsPaid = true, Status = EnrollmentStatus.Active },
+                new Enrollment { StudentId = student3.Id, CourseId = cursoPrueba1ForEnrollment.Id, EnrolledAt = new DateTime(2026, 11, 3, 10, 0, 0), IsPaid = true, Status = EnrollmentStatus.Active }
             );
 
             context.SaveChanges();
@@ -452,6 +545,116 @@ public static class DbInitializer
             };
 
             context.Exams.AddRange(exam1, exam2);
+            context.SaveChanges();
+
+            // Examen para fecha de presentacion (fechas fijas del 18/12, hora España a UTC)
+            var ahoraExams = DateTime.UtcNow;
+            var tzSpainExams = TimeZoneInfo.FindSystemTimeZoneById("Romance Standard Time");
+            var fechaAperturaExamenLocal = new DateTime(2026, 12, 18, 1, 0, 0);
+            var fechaAperturaExamenUtc = TimeZoneInfo.ConvertTimeToUtc(fechaAperturaExamenLocal, tzSpainExams);
+            var fechaCierreExamenLocal = new DateTime(2026, 12, 19, 23, 59, 59);
+            var fechaCierreExamenUtc = TimeZoneInfo.ConvertTimeToUtc(fechaCierreExamenLocal, tzSpainExams);
+
+            var examenFisica = new Exam
+            {
+                Title = "Mecánica Cuántica - Examen",
+                Description = "Examen teórico de mecánica cuántica.",
+                CourseId = fisicaCourseDb.Id,
+                TeacherId = teacher2.Id,
+                IsActive = true,
+                CreatedAt = DateTime.UtcNow,
+                FechaApertura = fechaAperturaExamenUtc,
+                FechaCierre = fechaCierreExamenUtc,
+                MaxIntentos = 3,
+                ImageFileName = "placeholder3.jpg"
+            };
+
+            // Examen de prueba (fechas relativas al arranque: 3h antes y 3h después)
+            var examenPrueba = new Exam
+            {
+                Title = "Examen de prueba 1",
+                Description = "Examen creado con fechas relativas al arranque (3h antes y 3h después).",
+                CourseId = cursoPrueba1Db.Id,
+                TeacherId = teacher1.Id,
+                IsActive = true,
+                CreatedAt = DateTime.UtcNow,
+                FechaApertura = ahoraExams.AddHours(-3),
+                FechaCierre = ahoraExams.AddHours(3),
+                MaxIntentos = 3,
+                ImageFileName = "placeholder4.jpg"
+            };
+
+            context.Exams.AddRange(examenFisica, examenPrueba);
+            context.SaveChanges();
+
+            // Preguntas del examen tipo test
+            context.Questions.AddRange(
+                new Question
+                {
+                    Text = "¿Cuál es la ecuación de Schrödinger dependiente del tiempo para una partícula sin espín en un potencial V(x)?",
+                    Option1 = "iℏ ∂ψ/∂t = -ℏ²/2m ∇²ψ + V(x)ψ",
+                    Option2 = "∂²ψ/∂x² + (2m/ℏ²)(E - V)ψ = 0",
+                    Option3 = "Δx Δp ≥ ℏ/2",
+                    Option4 = "H|ψ⟩ = E|ψ⟩",
+                    CorrectOption = 1,
+                    ExamId = examenFisica.Id
+                },
+                new Question
+                {
+                    Text = "¿Qué relación se cumple entre la incertidumbre en posición (Δx) y momento (Δp) según el principio de incertidumbre de Heisenberg?",
+                    Option1 = "Δx + Δp ≥ h",
+                    Option2 = "Δx Δp ≤ ℏ/2",
+                    Option3 = "Δx Δp = ℏ",
+                    Option4 = "Δx Δp ≥ ℏ/2",
+                    CorrectOption = 4,
+                    ExamId = examenFisica.Id
+                },
+                new Question
+                {
+                    Text = "¿Qué matrices representan el operador de espín para una partícula de espín 1/2?",
+                    Option1 = "Matrices de Gell-Mann",
+                    Option2 = "Matrices de Pauli",
+                    Option3 = "Matrices de Dirac",
+                    Option4 = "Matrices de Hamilton",
+                    CorrectOption = 2,
+                    ExamId = examenFisica.Id
+                }
+            );
+
+            // Preguntas del examen de prueba 1
+            context.Questions.AddRange(
+                new Question
+                {
+                    Text = "¿Cuál es la capital de Francia?",
+                    Option1 = "Londres",
+                    Option2 = "París",
+                    Option3 = "Berlín",
+                    Option4 = "Roma",
+                    CorrectOption = 2,
+                    ExamId = examenPrueba.Id
+                },
+                new Question
+                {
+                    Text = "¿Cuánto es 2 + 2?",
+                    Option1 = "3",
+                    Option2 = "4",
+                    Option3 = "5",
+                    Option4 = "6",
+                    CorrectOption = 2,
+                    ExamId = examenPrueba.Id
+                },
+                new Question
+                {
+                    Text = "¿Quién escribió 'Cien años de soledad'?",
+                    Option1 = "Gabriel García Márquez",
+                    Option2 = "Mario Vargas Llosa",
+                    Option3 = "Julio Cortázar",
+                    Option4 = "Jorge Luis Borges",
+                    CorrectOption = 1,
+                    ExamId = examenPrueba.Id
+                }
+            );
+
             context.SaveChanges();
 
             context.Questions.AddRange(
