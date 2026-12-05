@@ -39,14 +39,14 @@ public static class DbInitializer
             userManager,
             username: "user",
             email: "user@g2.local",
-            displayName: "Usuario de demo",
+            displayName: "Profesor1",
             password: "User123!",
             role: RoleNames.Teacher);
         await EnsureUserAsync(
             userManager,
             username: "student",
             email: "student@g2.local",
-            displayName: "Estudiante de demo",
+            displayName: "Alumno1",
             password: "Student123!",
             role: RoleNames.Student);
         // Segundo profesor y dos alumnos más, para repartir cursos, matrículas, notas y asistencias.
@@ -54,28 +54,28 @@ public static class DbInitializer
             userManager,
             username: "teacher",
             email: "teacher@g2.local",
-            displayName: "Marta Ruiz",
+            displayName: "Profesor2",
             password: "Teacher123!",
             role: RoleNames.Teacher);
         await EnsureUserAsync(
             userManager,
             username: "student2",
             email: "student2@g2.local",
-            displayName: "Carlos Gómez",
+            displayName: "Alumno2",
             password: "Student123!",
             role: RoleNames.Student);
         await EnsureUserAsync(
             userManager,
             username: "student3",
             email: "student3@g2.local",
-            displayName: "Lucía Fernández",
+            displayName: "Alumno3",
             password: "Student123!",
             role: RoleNames.Student);
         await EnsureUserAsync(
             userManager,
             username: "gestor",
             email: "gestor@g2.local",
-            displayName: "Melocoton",
+            displayName: "Gestor",
             password: "Gestor123!",
             role: RoleNames.Gestor);
 
@@ -525,8 +525,8 @@ public static class DbInitializer
         {
             var exam1 = new Exam
             {
-                Title = "Examen de Prueba 1",
-                Description = "Examen tipo test sobre conceptos básicos.",
+                Title = "Examen de Gestión de Personas",
+                Description = "Examen sobre gestión de personas, selección, acogida y desarrollo profesional.",
                 CourseId = peopleCourse.Id,
                 TeacherId = teacher2.Id,
                 IsActive = true,
@@ -535,8 +535,8 @@ public static class DbInitializer
             };
             var exam2 = new Exam
             {
-                Title = "Examen de Prueba 2",
-                Description = "Segundo examen tipo test con preguntas variadas.",
+                Title = "Examen de Historia de España",
+                Description = "Examen sobre historia de España desde la antigüedad hasta la actualidad.",
                 CourseId = historyCourse.Id,
                 TeacherId = teacher2.Id,
                 IsActive = true,
@@ -661,63 +661,63 @@ public static class DbInitializer
                 // Preguntas del examen 1
                 new Question
                 {
-                    Text = "¿Cuál es la capital de Francia?",
-                    Option1 = "Londres",
-                    Option2 = "París",
-                    Option3 = "Berlín",
-                    Option4 = "Roma",
+                    Text = "¿Cuál es el objetivo principal de un proceso de selección de personal?",
+                    Option1 = "Contratar al candidato más barato",
+                    Option2 = "Encontrar al candidato más adecuado para el puesto y la empresa",
+                    Option3 = "Cubrir la vacante lo más rápido posible",
+                    Option4 = "Reducir el número de empleados",
                     CorrectOption = 2,
                     ExamId = exam1.Id
                 },
                 new Question
                 {
-                    Text = "¿Cuánto es 2 + 2?",
-                    Option1 = "3",
-                    Option2 = "4",
-                    Option3 = "5",
-                    Option4 = "6",
+                    Text = "¿Qué es la acogida (onboarding) de un nuevo empleado?",
+                    Option1 = "Entregar el contrato de trabajo",
+                    Option2 = "El proceso de integración del nuevo empleado en la empresa y su puesto",
+                    Option3 = "Realizar la entrevista final",
+                    Option4 = "Darle el alta en la seguridad social",
                     CorrectOption = 2,
                     ExamId = exam1.Id
                 },
                 new Question
                 {
-                    Text = "¿Quién escribió 'Cien años de soledad'?",
-                    Option1 = "Gabriel García Márquez",
-                    Option2 = "Mario Vargas Llosa",
-                    Option3 = "Julio Cortázar",
-                    Option4 = "Jorge Luis Borges",
+                    Text = "¿Qué es un plan de desarrollo profesional?",
+                    Option1 = "Un calendario de vacaciones",
+                    Option2 = "Un documento que define los objetivos de carrera y formación de un empleado",
+                    Option3 = "Una lista de sanciones disciplinarias",
+                    Option4 = "Un cálculo de nómina",
+                    CorrectOption = 2,
+                    ExamId = exam1.Id
+                },
+                        // Preguntas del examen 2
+                new Question
+                {
+                    Text = "¿En qué año comenzó la Guerra Civil Española?",
+                    Option1 = "1931",
+                    Option2 = "1936",
+                    Option3 = "1939",
+                    Option4 = "1945",
+                    CorrectOption = 2,
+                    ExamId = exam2.Id
+                },
+                new Question
+                {
+                    Text = "¿Quién fue el primer rey de la dinastía borbónica en España?",
+                    Option1 = "Carlos I",
+                    Option2 = "Felipe V",
+                    Option3 = "Fernando VI",
+                    Option4 = "Carlos III",
+                    CorrectOption = 2,
+                    ExamId = exam2.Id
+                },
+                new Question
+                {
+                    Text = "¿Qué evento marcó el inicio de la Reconquista?",
+                    Option1 = "La batalla de Covadonga",
+                    Option2 = "La toma de Granada",
+                    Option3 = "La batalla de las Navas de Tolosa",
+                    Option4 = "La conquista de Toledo",
                     CorrectOption = 1,
-                    ExamId = exam1.Id
-                },
-                // Preguntas del examen 2
-                new Question
-                {
-                    Text = "¿Qué planeta es conocido como el planeta rojo?",
-                    Option1 = "Tierra",
-                    Option2 = "Marte",
-                    Option3 = "Júpiter",
-                    Option4 = "Venus",
-                    CorrectOption = 2,
-                    ExamId = exam2.Id
-                },
-                new Question
-                {
-                    Text = "¿En qué año llegó el hombre a la Luna?",
-                    Option1 = "1965",
-                    Option2 = "1969",
-                    Option3 = "1972",
-                    Option4 = "1959",
-                    CorrectOption = 2,
-                    ExamId = exam2.Id
-                },
-                new Question
-                {
-                    Text = "¿Cuál es el océano más grande del mundo?",
-                    Option1 = "Atlántico",
-                    Option2 = "Índico",
-                    Option3 = "Pacífico",
-                    Option4 = "Ártico",
-                    CorrectOption = 3,
                     ExamId = exam2.Id
                 }
             );
@@ -730,8 +730,8 @@ public static class DbInitializer
         {
             var examClosed1 = new Exam
             {
-                Title = "Examen Final de Matemáticas",
-                Description = "Examen final del primer trimestre de matemáticas.",
+                Title = "Examen Final de ASP.NET Core MVC",
+                Description = "Examen final del primer trimestre de ASP.NET Core MVC.",
                 CourseId = aspnetCourse.Id,
                 TeacherId = teacher2.Id,
                 IsActive = false,
@@ -758,35 +758,35 @@ public static class DbInitializer
             context.Exams.AddRange(examClosed1, examClosed2);
             context.SaveChanges();
 
-            // Preguntas del examen 1 (Matemáticas)
+            // Preguntas del examen 1 (ASP.NET Core MVC)
             context.Questions.AddRange(
                 new Question
                 {
-                    Text = "¿Cuánto es 7 × 8?",
-                    Option1 = "54",
-                    Option2 = "56",
-                    Option3 = "64",
-                    Option4 = "72",
+                    Text = "¿Qué atributo se usa para definir una acción que responde a peticiones HTTP GET en ASP.NET Core MVC?",
+                    Option1 = "[HttpPost]",
+                    Option2 = "[HttpGet]",
+                    Option3 = "[HttpPut]",
+                    Option4 = "[HttpDelete]",
                     CorrectOption = 2,
                     ExamId = examClosed1.Id
                 },
                 new Question
                 {
-                    Text = "¿Cuál es el valor de π (pi) aproximado?",
-                    Option1 = "3.14",
-                    Option2 = "3.16",
-                    Option3 = "3.18",
-                    Option4 = "3.20",
+                    Text = "¿Qué es un ViewModel en ASP.NET Core MVC?",
+                    Option1 = "Una clase que representa datos para la vista",
+                    Option2 = "Una clase que representa la base de datos",
+                    Option3 = "Una clase que representa el controlador",
+                    Option4 = "Una clase que representa la ruta",
                     CorrectOption = 1,
                     ExamId = examClosed1.Id
                 },
                 new Question
                 {
-                    Text = "¿Cuál es la raíz cuadrada de 144?",
-                    Option1 = "10",
-                    Option2 = "11",
-                    Option3 = "12",
-                    Option4 = "13",
+                    Text = "¿Qué middleware permite el uso de controladores y vistas en ASP.NET Core MVC?",
+                    Option1 = "app.UseAuthentication()",
+                    Option2 = "app.UseAuthorization()",
+                    Option3 = "app.MapControllers()",
+                    Option4 = "app.MapRazorPages()",
                     CorrectOption = 3,
                     ExamId = examClosed1.Id
                 });
