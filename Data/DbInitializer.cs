@@ -881,7 +881,7 @@ public static class DbInitializer
                 new ExamAnswer
                 {
                     ExamAttemptId = exam1Attempt1.Id,
-                    QuestionId = context.Questions.First(q => q.ExamId == examClosed1.Id && q.Text == "¿Qué middleware permite el uso de controladores y vistas en ASP.NET Core MVC?").Id,
+                    QuestionId = context.Questions.First(q => q.ExamId == examClosed1.Id && q.Text == "¿Cuál es la raíz cuadrada de 144?").Id,
                     SelectedOption = 4,
                     IsCorrect = false,
                     ComentarioAlumno = "Confundí la configuración MVC con Razor Pages."
@@ -913,9 +913,9 @@ public static class DbInitializer
                 new ExamAnswer
                 {
                     ExamAttemptId = exam1Attempt2.Id,
-                    QuestionId = context.Questions.First(q => q.ExamId == examClosed1.Id && q.Text == "¿Qué es un ViewModel en ASP.NET Core MVC?").Id,
-                    SelectedOption = 1,
-                    IsCorrect = true,
+                    QuestionId = context.Questions.First(q => q.ExamId == examClosed1.Id && q.Text == "¿Cuál es el valor de π (pi) aproximado?").Id,
+                    SelectedOption = 2,
+                    IsCorrect = false,
                     ComentarioAlumno = null
                 },
                 new ExamAnswer
