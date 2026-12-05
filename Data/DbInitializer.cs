@@ -844,7 +844,7 @@ public static class DbInitializer
                 new ExamAnswer
                 {
                     ExamAttemptId = exam1Attempt1.Id,
-                    QuestionId = context.Questions.First(q => q.ExamId == examClosed1.Id && q.Text == "¿Cuánto es 7 × 8?").Id,
+                    QuestionId = context.Questions.First(q => q.ExamId == examClosed1.Id && q.Text == "¿Qué atributo se usa para definir una acción que responde a peticiones HTTP GET en ASP.NET Core MVC?").Id,
                     SelectedOption = 2,
                     IsCorrect = true,
                     ComentarioAlumno = null
@@ -852,7 +852,7 @@ public static class DbInitializer
                 new ExamAnswer
                 {
                     ExamAttemptId = exam1Attempt1.Id,
-                    QuestionId = context.Questions.First(q => q.ExamId == examClosed1.Id && q.Text == "¿Cuál es el valor de π (pi) aproximado?").Id,
+                    QuestionId = context.Questions.First(q => q.ExamId == examClosed1.Id && q.Text == "¿Qué es un ViewModel en ASP.NET Core MVC?").Id,
                     SelectedOption = 1,
                     IsCorrect = true,
                     ComentarioAlumno = null
@@ -860,8 +860,8 @@ public static class DbInitializer
                 new ExamAnswer
                 {
                     ExamAttemptId = exam1Attempt1.Id,
-                    QuestionId = context.Questions.First(q => q.ExamId == examClosed1.Id && q.Text == "¿Cuál es la raíz cuadrada de 144?").Id,
-                    SelectedOption = 4,
+                    QuestionId = context.Questions.First(q => q.ExamId == examClosed1.Id && q.Text == "¿Qué middleware permite el uso de controladores y vistas en ASP.NET Core MVC?").Id,
+                    SelectedOption = 3,
                     IsCorrect = false,
                     ComentarioAlumno = "Creí que era 13"
                 }
@@ -884,7 +884,7 @@ public static class DbInitializer
                 new ExamAnswer
                 {
                     ExamAttemptId = exam1Attempt2.Id,
-                    QuestionId = context.Questions.First(q => q.ExamId == examClosed1.Id && q.Text == "¿Cuánto es 7 × 8?").Id,
+                    QuestionId = context.Questions.First(q => q.ExamId == examClosed1.Id && q.Text == "¿Qué atributo se usa para definir una acción que responde a peticiones HTTP GET en ASP.NET Core MVC?").Id,
                     SelectedOption = 1,
                     IsCorrect = false,
                     ComentarioAlumno = null
@@ -892,7 +892,7 @@ public static class DbInitializer
                 new ExamAnswer
                 {
                     ExamAttemptId = exam1Attempt2.Id,
-                    QuestionId = context.Questions.First(q => q.ExamId == examClosed1.Id && q.Text == "¿Cuál es el valor de π (pi) aproximado?").Id,
+                    QuestionId = context.Questions.First(q => q.ExamId == examClosed1.Id && q.Text == "¿Qué es un ViewModel en ASP.NET Core MVC?").Id,
                     SelectedOption = 2,
                     IsCorrect = false,
                     ComentarioAlumno = null
@@ -900,7 +900,7 @@ public static class DbInitializer
                 new ExamAnswer
                 {
                     ExamAttemptId = exam1Attempt2.Id,
-                    QuestionId = context.Questions.First(q => q.ExamId == examClosed1.Id && q.Text == "¿Cuál es la raíz cuadrada de 144?").Id,
+                    QuestionId = context.Questions.First(q => q.ExamId == examClosed1.Id && q.Text == "¿Qué middleware permite el uso de controladores y vistas en ASP.NET Core MVC?").Id,
                     SelectedOption = 2,
                     IsCorrect = false,
                     ComentarioAlumno = null
@@ -925,7 +925,7 @@ public static class DbInitializer
                 new ExamAnswer
                 {
                     ExamAttemptId = exam1Attempt3.Id,
-                    QuestionId = context.Questions.First(q => q.ExamId == examClosed1.Id && q.Text == "¿Cuánto es 7 × 8?").Id,
+                    QuestionId = context.Questions.First(q => q.ExamId == examClosed1.Id && q.Text == "¿Qué atributo se usa para definir una acción que responde a peticiones HTTP GET en ASP.NET Core MVC?").Id,
                     SelectedOption = 2,
                     IsCorrect = true,
                     ComentarioAlumno = null
@@ -933,7 +933,7 @@ public static class DbInitializer
                 new ExamAnswer
                 {
                     ExamAttemptId = exam1Attempt3.Id,
-                    QuestionId = context.Questions.First(q => q.ExamId == examClosed1.Id && q.Text == "¿Cuál es el valor de π (pi) aproximado?").Id,
+                    QuestionId = context.Questions.First(q => q.ExamId == examClosed1.Id && q.Text == "¿Qué es un ViewModel en ASP.NET Core MVC?").Id,
                     SelectedOption = 1,
                     IsCorrect = true,
                     ComentarioAlumno = null
@@ -941,7 +941,7 @@ public static class DbInitializer
                 new ExamAnswer
                 {
                     ExamAttemptId = exam1Attempt3.Id,
-                    QuestionId = context.Questions.First(q => q.ExamId == examClosed1.Id && q.Text == "¿Cuál es la raíz cuadrada de 144?").Id,
+                    QuestionId = context.Questions.First(q => q.ExamId == examClosed1.Id && q.Text == "¿Qué middleware permite el uso de controladores y vistas en ASP.NET Core MVC?").Id,
                     SelectedOption = 3,
                     IsCorrect = true,
                     ComentarioAlumno = null
