@@ -56,7 +56,10 @@ else
                                 <span class="text-muted">No evaluado</span>
                             }
                         </td>
-                        <td>@attempt.CompletedAt?.ToString("dd/MM/yyyy HH:mm")</td>
+                        @{
+                            var completadoUtc = attempt.CompletedAt?.ToString("o");
+                        }
+<td><span data-utc="@completadoUtc">@attempt.CompletedAt?.ToString("dd/MM/yyyy HH:mm")</span></td>
                         <td>
                             <a class="btn btn-sm btn-outline-primary" asp-action="TryDetail" asp-route-attemptId="@attempt.Id">
                                 Ver detalles

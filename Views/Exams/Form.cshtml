@@ -16,6 +16,7 @@
 <form asp-action="Save" method="post" enctype="multipart/form-data" class="col-lg-8">
     <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
     <input type="hidden" asp-for="Id" />
+    <input type="hidden" id="userTimeZone" name="userTimeZone" value="" />
 
     @* Campos: Título y Curso (desplegable) *@
     <div class="row">
@@ -223,5 +224,7 @@
                 }
             }
         });
+        // Rellenar la zona horaria del navegador para convertir fechas locales a UTC en el servidor.
+        document.getElementById('userTimeZone').value = Intl.DateTimeFormat().resolvedOptions().timeZone;
     </script>
 }
