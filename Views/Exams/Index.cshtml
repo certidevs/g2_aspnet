@@ -12,11 +12,11 @@
    abiertos (verde), pendientes de revisión (amarillo) y revisados (gris). *@
 
 <div class="d-flex justify-content-between align-items-center mb-3">
-    <h1 class="mb-0">Exámenes</h1>
-    @if (isStaff)
-    {
-        <a class="btn btn-success" asp-action="Create">Nuevo examen</a>
-    }
+   <h1 class="mb-0">Exámenes</h1>
+   @if (isStaff)
+   {
+       <a class="btn btn-success" asp-action="Create">Nuevo examen</a>
+   }
 </div>
 
 @if (!isStaff)
@@ -25,6 +25,9 @@
     <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
         @foreach (var exam in Model)
         {
+            var creadoUtc = exam.CreatedAt.ToString("o");
+                            var aperturaUtc = exam.FechaApertura?.ToString("o");
+                            var cierreUtc = exam.FechaCierre?.ToString("o");
             <div class="col">
                 <div class="card h-100 exam-card" data-exam-id="@exam.Id" style="cursor: pointer;">
                     <div class="card-body">
@@ -38,15 +41,15 @@
                     }
                         <h5 class="card-title">@exam.Title</h5>
                         <h6 class="card-subtitle mb-2 text-muted">@exam.Course?.Name</h6>
-                        <div class="mb-2"><strong>Fecha:</strong> @exam.CreatedAt.ToShortDateString()</div>
+                        <div class="mb-2"><strong>Fecha:</strong> <span data-utc="@creadoUtc">@exam.CreatedAt.ToShortDateString()</span></div>
                         <div class="mb-2"><strong>Activo:</strong> @(exam.IsActive ? "Sí" : "No")</div>
                         @if (exam.FechaApertura != null)
                         {
-                            <div class="mb-2"><strong>Apertura:</strong> @exam.FechaApertura?.ToString("dd/MM/yyyy HH:mm")</div>
+                            <div class="mb-2"><strong>Apertura:</strong> <span data-utc="@aperturaUtc">@exam.FechaApertura?.ToString("dd/MM/yyyy HH:mm")</span></div>
                         }
                         @if (exam.FechaCierre != null)
                         {
-                            <div class="mb-2"><strong>Cierre:</strong> @exam.FechaCierre?.ToString("dd/MM/yyyy HH:mm")</div>
+                            <div class="mb-2"><strong>Cierre:</strong> <span data-utc="@cierreUtc">@exam.FechaCierre?.ToString("dd/MM/yyyy HH:mm")</span></div>
                         }
                         <div class="mb-2"><strong>Intentos:</strong> @exam.MaxIntentos</div>
                     </div>
@@ -80,7 +83,9 @@ else
                 <div class="accordion-body">
                     <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
                         @foreach (var exam in ViewBag.ExamsActivos)
-                        {
+                        {            var creadoUtc = exam.CreatedAt.ToString("o");
+                var aperturaUtc = exam.FechaApertura?.ToString("o");
+                var cierreUtc = exam.FechaCierre?.ToString("o");
                             <div class="col">
                                 <div class="card h-100 exam-card" data-exam-id="@exam.Id" style="cursor: pointer;">
                                     <div class="card-body">
@@ -95,15 +100,15 @@ else
                                         <h5 class="card-title">@exam.Title</h5>
                                         <h6 class="card-subtitle mb-2 text-muted">@exam.Course?.Name</h6>
                                         <div class="mb-2"><strong>Profesor:</strong> @(exam.Teacher?.DisplayName ?? exam.Teacher?.UserName)</div>
-                                        <div class="mb-2"><strong>Fecha:</strong> @exam.CreatedAt.ToShortDateString()</div>
+                                        <div class="mb-2"><strong>Fecha:</strong> <span data-utc="@creadoUtc">@exam.CreatedAt.ToShortDateString()</span></div>
                                         <div class="mb-2"><strong>Activo:</strong> @(exam.IsActive ? "Sí" : "No")</div>
                                         @if (exam.FechaApertura != null)
                                         {
-                                            <div class="mb-2"><strong>Apertura:</strong> @exam.FechaApertura?.ToString("dd/MM/yyyy HH:mm")</div>
+                                            <div class="mb-2"><strong>Apertura:</strong> <span data-utc="@aperturaUtc">@exam.FechaApertura?.ToString("dd/MM/yyyy HH:mm")</span></div>
                                         }
                                         @if (exam.FechaCierre != null)
                                         {
-                                            <div class="mb-2"><strong>Cierre:</strong> @exam.FechaCierre?.ToString("dd/MM/yyyy HH:mm")</div>
+                                            <div class="mb-2"><strong>Cierre:</strong> <span data-utc="@cierreUtc">@exam.FechaCierre?.ToString("dd/MM/yyyy HH:mm")</span></div>
                                         }
                                         <div class="mb-2"><strong>Intentos:</strong> @exam.MaxIntentos</div>
                                     </div>
@@ -132,7 +137,9 @@ else
                 <div class="accordion-body">
                     <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
                         @foreach (var exam in ViewBag.ExamsPendientes)
-                        {
+                        {            var creadoUtc = exam.CreatedAt.ToString("o");
+                var aperturaUtc = exam.FechaApertura?.ToString("o");
+                var cierreUtc = exam.FechaCierre?.ToString("o");
                             <div class="col">
                                 <div class="card h-100 exam-card" data-exam-id="@exam.Id" style="cursor: pointer;">
                                     <div class="card-body">
@@ -147,15 +154,15 @@ else
                                         <h5 class="card-title">@exam.Title</h5>
                                         <h6 class="card-subtitle mb-2 text-muted">@exam.Course?.Name</h6>
                                         <div class="mb-2"><strong>Profesor:</strong> @(exam.Teacher?.DisplayName ?? exam.Teacher?.UserName)</div>
-                                        <div class="mb-2"><strong>Fecha:</strong> @exam.CreatedAt.ToShortDateString()</div>
+                                        <div class="mb-2"><strong>Fecha:</strong> <span data-utc="@creadoUtc">@exam.CreatedAt.ToShortDateString()</span></div>
                                         <div class="mb-2"><strong>Activo:</strong> @(exam.IsActive ? "Sí" : "No")</div>
                                         @if (exam.FechaApertura != null)
                                         {
-                                            <div class="mb-2"><strong>Apertura:</strong> @exam.FechaApertura?.ToString("dd/MM/yyyy HH:mm")</div>
+                                            <div class="mb-2"><strong>Apertura:</strong> <span data-utc="@aperturaUtc">@exam.FechaApertura?.ToString("dd/MM/yyyy HH:mm")</span></div>
                                         }
                                         @if (exam.FechaCierre != null)
                                         {
-                                            <div class="mb-2"><strong>Cierre:</strong> @exam.FechaCierre?.ToString("dd/MM/yyyy HH:mm")</div>
+                                            <div class="mb-2"><strong>Cierre:</strong> <span data-utc="@cierreUtc">@exam.FechaCierre?.ToString("dd/MM/yyyy HH:mm")</span></div>
                                         }
                                         <div class="mb-2"><strong>Intentos:</strong> @exam.MaxIntentos</div>
                                     </div>
@@ -184,7 +191,9 @@ else
                 <div class="accordion-body">
                     <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
                         @foreach (var exam in ViewBag.ExamsRevisados)
-                        {
+                        {            var creadoUtc = exam.CreatedAt.ToString("o");
+                var aperturaUtc = exam.FechaApertura?.ToString("o");
+                var cierreUtc = exam.FechaCierre?.ToString("o");
                             <div class="col">
                                 <div class="card h-100 exam-card" data-exam-id="@exam.Id" style="cursor: pointer;">
                                     <div class="card-body">
@@ -199,15 +208,15 @@ else
                                         <h5 class="card-title">@exam.Title</h5>
                                         <h6 class="card-subtitle mb-2 text-muted">@exam.Course?.Name</h6>
                                         <div class="mb-2"><strong>Profesor:</strong> @(exam.Teacher?.DisplayName ?? exam.Teacher?.UserName)</div>
-                                        <div class="mb-2"><strong>Fecha:</strong> @exam.CreatedAt.ToShortDateString()</div>
+                                        <div class="mb-2"><strong>Fecha:</strong> <span data-utc="@creadoUtc">@exam.CreatedAt.ToShortDateString()</span></div>
                                         <div class="mb-2"><strong>Activo:</strong> @(exam.IsActive ? "Sí" : "No")</div>
                                         @if (exam.FechaApertura != null)
                                         {
-                                            <div class="mb-2"><strong>Apertura:</strong> @exam.FechaApertura?.ToString("dd/MM/yyyy HH:mm")</div>
+                                            <div class="mb-2"><strong>Apertura:</strong> <span data-utc="@aperturaUtc">@exam.FechaApertura?.ToString("dd/MM/yyyy HH:mm")</span></div>
                                         }
                                         @if (exam.FechaCierre != null)
                                         {
-                                            <div class="mb-2"><strong>Cierre:</strong> @exam.FechaCierre?.ToString("dd/MM/yyyy HH:mm")</div>
+                                            <div class="mb-2"><strong>Cierre:</strong> <span data-utc="@cierreUtc">@exam.FechaCierre?.ToString("dd/MM/yyyy HH:mm")</span></div>
                                         }
                                         <div class="mb-2"><strong>Intentos:</strong> @exam.MaxIntentos</div>
                                     </div>

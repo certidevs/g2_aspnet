@@ -29,13 +29,14 @@
     <tbody>
         @foreach (var enrollment in Model)
         {
+            var enrolledAtUtc = enrollment.EnrolledAt.ToString("o");
             <tr>
                 @if (User.IsInRole(RoleNames.Admin))
                 {
                     <td>@(enrollment.Student?.DisplayName ?? enrollment.Student?.UserName)</td>
                 }
                 <td>@enrollment.Course?.Name</td>
-                <td>@enrollment.EnrolledAt</td>
+                <td><span data-utc="@enrolledAtUtc">@enrollment.EnrolledAt</span></td>
                 <td>@Html.DisplayFor(m => enrollment.Status)</td>
                 <td>
                     <a class="btn btn-sm btn-outline-secondary" asp-action="Details" asp-route-id="@enrollment.Id">Ver</a>

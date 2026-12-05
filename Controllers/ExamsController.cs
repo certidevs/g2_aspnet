@@ -354,7 +354,7 @@ public class ExamsController : Controller
     // accion="saveExam": valida y guarda el examen con todas sus preguntas en la base de datos.
     [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Teacher)]
     [HttpPost]
-    public IActionResult Save(Exam exam, Question pregunta, string accion, IFormFile? image)
+    public IActionResult Save(Exam exam, Question pregunta, string accion, IFormFile? image, string? userTimeZone)
     {
         if (accion == "saveQuestion")
         {
@@ -532,11 +532,11 @@ public class ExamsController : Controller
             exam.TeacherId = User.GetRequiredUserId();
             exam.CreatedAt = DateTime.UtcNow;
 
-            // Convertir fechas de apertura y cierre a UTC para consistencia
+            // Convertir fechas de apertura y cierre a UTC respetando la zona horaria del navegador
             if (exam.FechaApertura.HasValue)
-                exam.FechaApertura = exam.FechaApertura.Value.ToUniversalTime();
+                exam.FechaApertura = ConvertirAFechaUtc(exam.FechaApertura.Value, userTimeZone);
             if (exam.FechaCierre.HasValue)
-                exam.FechaCierre = exam.FechaCierre.Value.ToUniversalTime();
+                exam.FechaCierre = ConvertirAFechaUtc(exam.FechaCierre.Value, userTimeZone);
 
             // Guardar imagen si se subió, o recuperar la previa de TempData, o asignar placeholder aleatorio fijo
             if (image != null)
@@ -603,11 +603,11 @@ public class ExamsController : Controller
             existing.CourseId = exam.CourseId;
             existing.IsActive = exam.IsActive;
 
-            // Convertir fechas de apertura y cierre a UTC para consistencia
+            // Convertir fechas de apertura y cierre a UTC respetando la zona horaria del navegador
             if (exam.FechaApertura.HasValue)
-                existing.FechaApertura = exam.FechaApertura.Value.ToUniversalTime();
+                existing.FechaApertura = ConvertirAFechaUtc(exam.FechaApertura.Value, userTimeZone);
             if (exam.FechaCierre.HasValue)
-                existing.FechaCierre = exam.FechaCierre.Value.ToUniversalTime();
+                existing.FechaCierre = ConvertirAFechaUtc(exam.FechaCierre.Value, userTimeZone);
 
             // Guardar imagen si se subió, o mantener la actual
             if (image != null)
@@ -1077,5 +1077,27 @@ public class ExamsController : Controller
 
         TempData["Message"] = "Examen eliminado correctamente.";
         return RedirectToAction("Index");
+    }
+
+    // Convierte una DateTime leída como "local del navegador" (sin zona horaria) a UTC,
+    // usando la zona horaria enviada desde el cliente. Si no se proporciona o falla,
+    // cae de vuelta a ToUniversalTime() del servidor.
+    private DateTime? ConvertirAFechaUtc(DateTime fechaLocal, string? userTimeZone)
+    {
+        if (string.IsNullOrEmpty(userTimeZone))
+            return fechaLocal.ToUniversalTime();
+
+        try
+        {
+            var tz = TimeZoneInfo.FindSystemTimeZoneById(userTimeZone);
+            var unspecified = DateTime.SpecifyKind(fechaLocal, DateTimeKind.Unspecified);
+            var offset = tz.GetUtcOffset(unspecified);
+            return new DateTimeOffset(unspecified, offset).UtcDateTime;
+        }
+        catch
+        {
+            // Zona horaria no reconocida (ej. ID de IANA en Windows): usar hora local del servidor.
+            return fechaLocal.ToUniversalTime();
+        }
     }
 }
