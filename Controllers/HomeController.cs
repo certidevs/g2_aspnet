@@ -6,13 +6,14 @@ using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authorization; // [Authorize(Roles=...)]
-using Microsoft.AspNetCore.Identity; // GetRequiredUserId()
+using Microsoft.AspNetCore.Identity; // GetRequiredUserId(), UserManager<ApplicationUser>
 
 namespace G2AspNet.Controllers;
 
 /// <summary>Página de inicio: cifras de la plataforma y próximos cursos abiertos.</summary>
-public sealed class HomeController(ApplicationDbContext context) : Controller
+public sealed class HomeController(ApplicationDbContext context, UserManager<ApplicationUser> userManager) : Controller
 {
+    private readonly UserManager<ApplicationUser> _userManager = userManager;
     public async Task<IActionResult> Index()
     {
         // Si el usuario es un estudiante logueado, enviarlo directo a su panel de inicio.
@@ -45,6 +46,10 @@ public sealed class HomeController(ApplicationDbContext context) : Controller
     {
         var userId = User.GetRequiredUserId();
 
+        // Nombre amigable del usuario (DisplayName), no el username técnico.
+        var usuario = await _userManager.FindByIdAsync(userId);
+        var nombreUsuario = usuario?.DisplayName ?? "alumno";
+
         // Matrículas válidas del alumno (Pending, Active, etc.)
         var matriculasValidas = await context.Enrollments
             .Include(e => e.Course)
@@ -58,17 +63,18 @@ public sealed class HomeController(ApplicationDbContext context) : Controller
 
         var tieneMatriculas = cursosActivos.Any();
 
-        // Próxima lección: la más próxima en el tiempo entre los cursos activos del alumno.
-        Lesson? proximaLeccion = null;
+        // Próximas lecciones: hasta 3, las más próximas en el tiempo entre los cursos activos del alumno.
+        List<Lesson> proximasLecciones = new();
         if (tieneMatriculas)
         {
             var idsCursosActivos = cursosActivos.Select(c => c.Id).ToList();
-            proximaLeccion = await context.Lessons
+            proximasLecciones = await context.Lessons
                 .Include(l => l.Course)
                 .Include(l => l.Classroom)
                 .Where(l => idsCursosActivos.Contains(l.CourseId) && l.StartDate > DateTime.UtcNow)
                 .OrderBy(l => l.StartDate)
-                .FirstOrDefaultAsync();
+                .Take(3)
+                .ToListAsync();
         }
 
         // Cursos disponibles para matricularse: abiertos, que no hayan empezado y que el alumno no tenga ya.
@@ -85,7 +91,8 @@ public sealed class HomeController(ApplicationDbContext context) : Controller
 
         var model = new StudentHomeViewModel
         {
-            ProximaLeccion = proximaLeccion,
+            NombreUsuario = nombreUsuario,
+            ProximasLecciones = proximasLecciones,
             CursosActivos = cursosActivos,
             CursosDisponibles = cursosDisponibles,
             TieneMatriculas = tieneMatriculas

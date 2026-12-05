@@ -10,50 +10,105 @@
     <section class="aula-hero rounded-4 text-center text-white px-3 px-lg-5 py-5 mb-0">
         <div class="position-relative py-lg-4">
             <span class="aula-pill mb-3 d-inline-block"><i class="fa-solid fa-user-graduate me-1"></i> Tu panel de inicio</span>
-            <h1 class="display-4 fw-bold mb-3">Hola, @User.Identity?.Name</h1>
+            <h1 class="display-4 fw-bold mb-3">Hola, @Model.NombreUsuario</h1>
             <p class="lead mx-auto mb-4 aula-lead">
                 Aquí tienes lo más importante para empezar tu jornada formativa.
             </p>
         </div>
     </section>
 
-    <!-- Bloque A: Próxima lección -->
-    @if (Model.ProximaLeccion is not null)
+    <!-- Bloque A: Próximas lecciones (justo después del Hola) -->
+    @if (Model.ProximasLecciones.Any())
     {
         <section class="mb-5">
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <div>
-                    <p class="aula-eyebrow mb-1">Tu próxima clase</p>
-                    <h2 class="fw-bold mb-0">Próxima lección</h2>
+                    <p class="aula-eyebrow mb-1">Próximas clases</p>
+                    <h2 class="fw-bold mb-0">Tus lecciones próximas</h2>
                 </div>
-                <a class="btn btn-primary" asp-action="Details" asp-controller="Lessons" asp-route-id="@Model.ProximaLeccion.Id">
-                    Entrar a la lección <i class="fa-solid fa-arrow-right ms-2"></i>
+                <a class="btn btn-outline-primary" asp-action="Index" asp-controller="Lessons">
+                    Ver todas <i class="fa-solid fa-arrow-right ms-2"></i>
                 </a>
             </div>
-            <div class="card border-0 shadow-sm">
-                <div class="card-body">
-                    <div class="d-flex align-items-center gap-3">
-                        <div class="bg-light rounded-circle p-3">
-                            <i class="fa-regular fa-calendar fa-2x text-primary"></i>
-                        </div>
-                        <div class="flex-grow-1">
-                            <h3 class="h5 mb-1">@Model.ProximaLeccion.Name</h3>
-                            <p class="text-secondary mb-1">
-                                <strong>@Model.ProximaLeccion.Course?.Name</strong> ·
-                                <strong>@Model.ProximaLeccion.Classroom?.Name ?? "Sin aula asignada"</strong>
-                            </p>
-                            <p class="mb-0">
-                                <i class="fa-regular fa-clock me-2"></i>
-                                @Model.ProximaLeccion.StartDate.ToString("dddd dd/MM/yyyy HH:mm")
-                            </p>
+            <div class="row g-3">
+                @foreach (var leccion in Model.ProximasLecciones)
+                {
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 shadow-sm border-0">
+                            <div class="card-body d-flex flex-column">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <span class="badge bg-primary">Lección</span>
+                                    <span class="fw-bold text-primary">@leccion.StartDate.ToString("dd/MM/yyyy HH:mm")</span>
+                                </div>
+                                <h5 class="card-title mb-2">@leccion.Name</h5>
+                                <p class="text-secondary small flex-grow-1">
+                                    <strong>@leccion.Course?.Name</strong> ·
+                                    <strong>@leccion.Classroom?.Name ?? "Sin aula asignada"</strong>
+                                </p>
+                                <a class="btn btn-outline-primary mt-auto" asp-action="Details" asp-controller="Lessons" asp-route-id="@leccion.Id">
+                                    Entrar a la lección <i class="fa-solid fa-arrow-right ms-2"></i>
+                                </a>
+                            </div>
                         </div>
                     </div>
-                </div>
+                }
+            </div>
+        </section>
+    }
+    else
+    {
+        <section class="mb-5">
+            <div class="alert alert-info text-center">
+                <h4>No tienes clases programadas próximamente.</h4>
+                <p class="mb-0">Cuando se programen nuevas lecciones, aparecerán aquí.</p>
             </div>
         </section>
     }
 
-    <!-- Bloque B: Tus cursos activos -->
+    <!-- Bloque B: Cursos para matricularte (primero) -->
+    @if (Model.CursosDisponibles.Any())
+    {
+        <section class="mb-5">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <p class="aula-eyebrow mb-1">Matrícula abierta</p>
+                    <h2 class="fw-bold mb-0">Cursos disponibles</h2>
+                </div>
+                <a asp-action="Index" asp-controller="Courses" class="fw-semibold">Ver todos <i class="fa-solid fa-arrow-right ms-1"></i></a>
+            </div>
+            <div class="row g-4">
+                @foreach (var curso in Model.CursosDisponibles)
+                {
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 shadow-sm border-0">
+                            @if (!string.IsNullOrEmpty(curso.ImageFileName))
+                            {
+                                <img src="@Url.Content("~/uploads/courses/" + curso.ImageFileName)" alt="Foto del curso" class="card-img-top" style="height: 160px; object-fit: cover;" />
+                            }
+                            <div class="card-body d-flex flex-column">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <span class="badge aula-level">@curso.Level</span>
+                                    <span class="fw-bold aula-price">@curso.Price.ToString("0.##") €</span>
+                                </div>
+                                <h5 class="card-title mb-2">@curso.Name</h5>
+                                <p class="text-secondary small flex-grow-1">@curso.Description</p>
+                                <ul class="list-unstyled small text-secondary mb-3">
+                                    <li><i class="fa-regular fa-calendar fa-fw me-1"></i>Empieza el @curso.StartDate.ToString("dd/MM/yyyy")</li>
+                                    <li><i class="fa-solid fa-users fa-fw me-1"></i>@curso.MaxStudents plazas</li>
+                                </ul>
+                                <form asp-action="Enroll" asp-controller="Enrollments" method="post" class="d-inline">
+                                    <input type="hidden" name="courseId" value="@curso.Id" />
+                                    <button class="btn btn-success mt-auto" type="submit">Matricularme <i class="fa-solid fa-user-plus ms-2"></i></button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </section>
+    }
+
+    <!-- Bloque C: Tus cursos activos (después) -->
     @if (Model.TieneMatriculas)
     {
         <section class="mb-5">
@@ -94,50 +149,7 @@
         <section class="mb-5">
             <div class="alert alert-info text-center">
                 <h4>Todavía no te has matriculado en ningún curso.</h4>
-                <p class="mb-0">Echa un vistazo a los cursos disponibles más abajo y apúntate en un clic.</p>
-            </div>
-        </section>
-    }
-
-    <!-- Bloque C: Cursos para matricularte -->
-    @if (Model.CursosDisponibles.Any())
-    {
-        <section class="mb-5">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-                <div>
-                    <p class="aula-eyebrow mb-1">Matrícula abierta</p>
-                    <h2 class="fw-bold mb-0">Cursos disponibles</h2>
-                </div>
-                <a asp-action="Courses" asp-controller="Courses" class="fw-semibold">Ver todos <i class="fa-solid fa-arrow-right ms-1"></i></a>
-            </div>
-            <div class="row g-4">
-                @foreach (var curso in Model.CursosDisponibles)
-                {
-                    <div class="col-md-6 col-lg-4">
-                        <div class="card h-100 shadow-sm border-0">
-                            @if (!string.IsNullOrEmpty(curso.ImageFileName))
-                            {
-                                <img src="@Url.Content("~/uploads/courses/" + curso.ImageFileName)" alt="Foto del curso" class="card-img-top" style="height: 160px; object-fit: cover;" />
-                            }
-                            <div class="card-body d-flex flex-column">
-                                <div class="d-flex justify-content-between align-items-start mb-2">
-                                    <span class="badge aula-level">@curso.Level</span>
-                                    <span class="fw-bold aula-price">@curso.Price.ToString("0.##") €</span>
-                                </div>
-                                <h5 class="card-title mb-2">@curso.Name</h5>
-                                <p class="text-secondary small flex-grow-1">@curso.Description</p>
-                                <ul class="list-unstyled small text-secondary mb-3">
-                                    <li><i class="fa-regular fa-calendar fa-fw me-1"></i>Empieza el @curso.StartDate.ToString("dd/MM/yyyy")</li>
-                                    <li><i class="fa-solid fa-users fa-fw me-1"></i>@curso.MaxStudents plazas</li>
-                                </ul>
-                                <form asp-action="Enroll" asp-controller="Enrollments" method="post" class="d-inline">
-                                    <input type="hidden" name="courseId" value="@curso.Id" />
-                                    <button class="btn btn-success mt-auto" type="submit">Matricularme <i class="fa-solid fa-user-plus ms-2"></i></button>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
-                }
+                <p class="mb-0">Echa un vistazo a los cursos disponibles más arriba y apúntate en un clic.</p>
             </div>
         </section>
     }
