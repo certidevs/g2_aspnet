@@ -6,8 +6,13 @@ namespace G2AspNet.ViewModels.Home;
 public class StudentHomeViewModel
 {
     public string NombreUsuario { get; set; } = "alumno";
-    public List<Lesson> ProximasLecciones { get; set; } = new();
-    public List<Course> CursosActivos { get; set; } = new();
-    public List<Course> CursosDisponibles { get; set; } = new();
-    public bool TieneMatriculas { get; set; }
+        public List<Lesson> ProximasLecciones { get; set; } = new();
+        public List<Course> CursosActivos { get; set; } = new();
+        public List<Course> CursosDisponibles { get; set; } = new();
+        public bool TieneMatriculas { get; set; }
+        public int TotalExamenesDisponibles { get; set; }
+        public int TotalCursosMatriculados { get; set; }
+        public Lesson? ProximaLeccion { get; set; }
+        public double? PromedioNotas { get; set; }
+        public List<Exam> ExamenesAbiertos { get; set; } = new();
 }

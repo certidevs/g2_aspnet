@@ -68,12 +68,13 @@ public sealed class HomeController(ApplicationDbContext context, UserManager<App
             .ToList();
 
         var tieneMatriculas = cursosActivos.Any();
+        var idsCursosActivos = cursosActivos.Select(c => c.Id).ToList();
+        var ahora = DateTime.UtcNow;
 
         // Próximas lecciones: hasta 3, las más próximas en el tiempo entre los cursos activos del alumno.
         List<Lesson> proximasLecciones = new();
         if (tieneMatriculas)
         {
-            var idsCursosActivos = cursosActivos.Select(c => c.Id).ToList();
             proximasLecciones = await context.Lessons
                 .Include(l => l.Course)
                 .Include(l => l.Classroom)
@@ -95,16 +96,54 @@ public sealed class HomeController(ApplicationDbContext context, UserManager<App
             .Take(3)
             .ToListAsync();
 
+        var examenesDisponibles = await context.Exams
+            .Where(e => idsCursosActivos.Contains(e.CourseId)
+                 && (!e.FechaCierre.HasValue || e.FechaCierre.Value > ahora))
+            .ToListAsync();
+
+        int examenesDisponiblesCount = 0;
+        foreach (var ex in examenesDisponibles)
+        {
+            var intentosRealizados = await context.ExamAttempts
+                .CountAsync(a => a.ExamId == ex.Id && a.StudentId == userId && a.IsCompleted);
+            if (intentosRealizados < ex.MaxIntentos)
+                examenesDisponiblesCount++;
+        }
+
         var model = new StudentHomeViewModel
         {
             NombreUsuario = nombreUsuario,
             ProximasLecciones = proximasLecciones,
             CursosActivos = cursosActivos,
             CursosDisponibles = cursosDisponibles,
-            TieneMatriculas = tieneMatriculas
+            TieneMatriculas = tieneMatriculas,
+            TotalExamenesDisponibles = examenesDisponiblesCount,
+            TotalCursosMatriculados = cursosActivos.Count,
+            ProximaLeccion = proximasLecciones.FirstOrDefault(),
+            PromedioNotas = calcularPromedioNotas(userId),
+            ExamenesAbiertos = await context.Exams
+                .Where(e => idsCursosActivos.Contains(e.CourseId)
+                     && (!e.FechaCierre.HasValue || e.FechaCierre.Value > ahora))
+                .OrderBy(e => e.FechaCierre ?? DateTime.MaxValue)
+                .Take(3)
+                .ToListAsync()
         };
 
         return View(model);
+    }
+
+    private double? calcularPromedioNotas(string userId)
+    {
+        var notas = context.Grades
+            .Include(g => g.Enrollment)
+            .Where(g => g.Enrollment.StudentId == userId && g.Value.HasValue)
+            .Select(g => g.Value.Value)
+            .ToList();
+
+        if (notas.Count == 0)
+            return null;
+
+        return notas.Average();
     }
 
     // Panel de inicio rápido para profesores: próximas lecciones, exámenes pendientes de revisión y resumen.
