@@ -136,8 +136,8 @@ public sealed class HomeController(ApplicationDbContext context, UserManager<App
     {
         var notas = context.Grades
             .Include(g => g.Enrollment)
-            .Where(g => g.Enrollment.StudentId == userId && g.Value.HasValue)
-            .Select(g => g.Value.Value)
+            .Where(g => g.Enrollment != null && g.Enrollment.StudentId == userId && g.Value.HasValue)
+            .Select(g => g.Value!.Value)
             .ToList();
 
         if (notas.Count == 0)
@@ -178,7 +178,7 @@ public sealed class HomeController(ApplicationDbContext context, UserManager<App
                  && e.FechaCierre.HasValue
                  && e.FechaCierre.Value <= ahora
                  && !e.Validated)
-            .OrderBy(e => e.FechaCierre.Value)
+            .OrderBy(e => e.FechaCierre!.Value)
             .Take(3)
             .ToListAsync();
 
