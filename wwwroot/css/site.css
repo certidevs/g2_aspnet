@@ -185,6 +185,12 @@ h1, h2, h3, h4, h5, h6,
   margin-top: -3.5rem;
 }
 
+/* Resumen de dashboard solapado sobre el hero */
+.aula-summary-overlap {
+  position: relative;
+  margin-top: -3.5rem;
+}
+
 .aula-stat {
   border: 0;
   border-bottom: 4px solid var(--g2-gold);
