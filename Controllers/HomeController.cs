@@ -22,6 +22,12 @@ public sealed class HomeController(ApplicationDbContext context, UserManager<App
             return RedirectToAction(nameof(StudentDashboard));
         }
 
+        // Si el usuario es un profesor logueado, enviarlo directo a su panel de inicio.
+        if (User.Identity?.IsAuthenticated == true && User.IsInRole(RoleNames.Teacher))
+        {
+            return RedirectToAction(nameof(TeacherDashboard));
+        }
+
         ViewData["Academies"] = await context.Academies.CountAsync();
         ViewData["Courses"] = await context.Courses.CountAsync(c => c.Status == CourseStatus.Open || c.Status == CourseStatus.InProgress);
         ViewData["Enrollments"] = await context.Enrollments.CountAsync();
@@ -96,6 +102,64 @@ public sealed class HomeController(ApplicationDbContext context, UserManager<App
             CursosActivos = cursosActivos,
             CursosDisponibles = cursosDisponibles,
             TieneMatriculas = tieneMatriculas
+        };
+
+        return View(model);
+    }
+
+    // Panel de inicio rápido para profesores: próximas lecciones, exámenes pendientes de revisión y resumen.
+    [Authorize(Roles = RoleNames.Teacher)]
+    public async Task<IActionResult> TeacherDashboard()
+    {
+        var userId = User.GetRequiredUserId();
+
+        // Nombre amigable del usuario (DisplayName), no el username técnico.
+        var usuario = await _userManager.FindByIdAsync(userId);
+        var nombreUsuario = usuario?.DisplayName ?? "profesor";
+
+        // Cursos que imparte este profesor.
+        var cursosProfesor = await context.Courses
+            .Where(c => c.TeacherId == userId)
+            .ToListAsync();
+
+        var totalCursos = cursosProfesor.Count;
+        var idsCursos = cursosProfesor.Select(c => c.Id).ToList();
+
+        // Alumnos únicos matriculados en sus cursos (matrícula válida).
+        var totalAlumnos = await context.Enrollments
+            .Where(e => idsCursos.Contains(e.CourseId) && EnrollmentRules.PlaceTakingStatuses.Contains(e.Status))
+            .Select(e => e.StudentId)
+            .Distinct()
+            .CountAsync();
+
+        // Exámenes pendientes de revisión: cerrados (FechaCierre pasado) y no validados, del profesor.
+        var ahora = DateTime.UtcNow;
+        var examenesPendientes = await context.Exams
+            .Where(e => e.TeacherId == userId
+                 && e.FechaCierre.HasValue
+                 && e.FechaCierre.Value <= ahora
+                 && !e.Validated)
+            .OrderBy(e => e.FechaCierre.Value)
+            .Take(3)
+            .ToListAsync();
+
+        // Próximas lecciones: las más próximas en el tiempo entre sus cursos.
+        var proximasLecciones = await context.Lessons
+            .Include(l => l.Course)
+            .Include(l => l.Classroom)
+            .Where(l => idsCursos.Contains(l.CourseId) && l.StartDate > ahora)
+            .OrderBy(l => l.StartDate)
+            .Take(3)
+            .ToListAsync();
+
+        var model = new TeacherHomeViewModel
+        {
+            NombreUsuario = nombreUsuario,
+            TotalCursos = totalCursos,
+            TotalAlumnos = totalAlumnos,
+            TotalExamenesPendientes = examenesPendientes.Count,
+            ProximasLecciones = proximasLecciones,
+            ExamenesPendientes = examenesPendientes
         };
 
         return View(model);

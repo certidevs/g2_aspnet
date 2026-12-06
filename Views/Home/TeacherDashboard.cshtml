@@ -1,0 +1,168 @@
+@model G2AspNet.ViewModels.Home.TeacherHomeViewModel
+@using G2AspNet.Models
+@{
+    ViewData["Title"] = "Mi inicio";
+}
+
+<div class="aula-home">
+
+    <!-- Hero de bienvenida -->
+    <section class="aula-hero rounded-4 text-center text-white px-3 px-lg-5 py-5 mb-0">
+        <div class="position-relative py-lg-4">
+            <span class="aula-pill mb-3 d-inline-block"><i class="fa-solid fa-chalkboard-teacher me-1"></i> Tu panel de inicio</span>
+            <h1 class="display-4 fw-bold mb-3">Hola, @Model.NombreUsuario</h1>
+            <p class="lead mx-auto mb-4 aula-lead">
+                Aquí tienes lo más importante de tus cursos y lecciones.
+            </p>
+        </div>
+    </section>
+
+    <!-- Tarjetas de resumen -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="bg-primary bg-opacity-25 rounded-circle p-3">
+                            <i class="fa-solid fa-book-open fa-2x text-primary"></i>
+                        </div>
+                        <div>
+                            <h5 class="card-title mb-1">@Model.TotalCursos</h5>
+                            <p class="text-muted small mb-0">Cursos que impartes</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="bg-success bg-opacity-25 rounded-circle p-3">
+                            <i class="fa-solid fa-users fa-2x text-success"></i>
+                        </div>
+                        <div>
+                            <h5 class="card-title mb-1">@Model.TotalAlumnos</h5>
+                            <p class="text-muted small mb-0">Alumnos matriculados</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="bg-warning bg-opacity-25 rounded-circle p-3">
+                            <i class="fa-solid fa-file-circle-check fa-2x text-warning"></i>
+                        </div>
+                        <div>
+                            <h5 class="card-title mb-1">@Model.TotalExamenesPendientes</h5>
+                            <p class="text-muted small mb-0">Exámenes por revisar</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bloque A: Próximas lecciones (justo después del Hola) -->
+    @if (Model.ProximasLecciones.Any())
+    {
+        <section class="mb-5">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <p class="aula-eyebrow mb-1">Próximas clases</p>
+                    <h2 class="fw-bold mb-0">Tus lecciones próximas</h2>
+                </div>
+                <a class="btn btn-outline-primary" asp-action="Index" asp-controller="Lessons">
+                    Ver todas <i class="fa-solid fa-arrow-right ms-2"></i>
+                </a>
+            </div>
+            <div class="row g-3">
+                @foreach (var leccion in Model.ProximasLecciones)
+                {
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 shadow-sm border-0 card-accent-top">
+                            <div class="card-body d-flex flex-column">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <span class="badge bg-primary">Lección</span>
+                                    <span class="fw-bold text-primary">@leccion.StartDate.ToString("dd/MM/yyyy HH:mm")</span>
+                                </div>
+                                <h5 class="card-title mb-2">@leccion.Name</h5>
+                                <p class="text-secondary small flex-grow-1">
+                                    <strong>@leccion.Course?.Name</strong> ·
+                                    <strong>@(leccion.Classroom?.Name ?? "Sin aula asignada")</strong>
+                                </p>
+                                <a class="btn btn-outline-primary mt-auto" asp-action="Details" asp-controller="Lessons" asp-route-id="@leccion.Id">
+                                    Entrar a la lección <i class="fa-solid fa-arrow-right ms-2"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </section>
+    }
+    else
+    {
+        <section class="mb-5">
+            <div class="alert alert-info text-center">
+                <h4>No tienes clases programadas próximamente.</h4>
+                <p class="mb-0">Cuando se programen nuevas lecciones, aparecerán aquí.</p>
+            </div>
+        </section>
+    }
+
+    <!-- Bloque B: Exámenes por revisar (más antiguos primero) -->
+    @if (Model.ExamenesPendientes.Any())
+    {
+        <section class="mb-5">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <p class="aula-eyebrow mb-1">Exámenes pendientes</p>
+                    <h2 class="fw-bold mb-0">Exámenes por revisar</h2>
+                </div>
+                <a class="btn btn-outline-primary" asp-action="Index" asp-controller="Exams">
+                    Ver todas <i class="fa-solid fa-arrow-right ms-2"></i>
+                </a>
+            </div>
+            <div class="row g-4">
+                @foreach (var examen in Model.ExamenesPendientes)
+                {
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 shadow-sm border-0 card-accent-top">
+                            <div class="card-body d-flex flex-column">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <span class="badge bg-warning text-dark">Examen</span>
+                                    <span class="fw-bold text-warning">@examen.FechaCierre?.ToString("dd/MM/yyyy HH:mm")</span>
+                                </div>
+                                <h5 class="card-title mb-2">@examen.Title</h5>
+                                <p class="text-secondary small flex-grow-1">
+                                    <strong>@examen.Course?.Name</strong>
+                                </p>
+                                <a class="btn btn-outline-warning mt-auto" asp-action="Validate" asp-controller="Exams" asp-route-id="@examen.Id">
+                                    Revisar intentos <i class="fa-solid fa-arrow-right ms-2"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </section>
+    }
+    else
+    {
+        <section class="mb-5">
+            <div class="alert alert-success text-center">
+                <h4>No tienes exámenes pendientes de revisión.</h4>
+                <p class="mb-0">Todos los intentos han sido revisados o aún no hay exámenes cerrados.</p>
+            </div>
+        </section>
+    }
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
