@@ -52,7 +52,10 @@ else
                 <dt class="col-sm-3">Calificación</dt>
                 <dd class="col-sm-9">@Html.DisplayFor(m => m.GradeEnum)</dd>
                 <dt class="col-sm-3">Fecha</dt>
-                <dd class="col-sm-9">@Model.GradedAt?.ToString("dd/MM/yyyy")</dd>
+                @{
+                    var gradedAtUtc = Model.GradedAt?.ToString("o");
+                }
+<dd class="col-sm-9"><span data-utc="@gradedAtUtc">@Model.GradedAt?.ToString("dd/MM/yyyy")</span></dd>
                 <dt class="col-sm-3">Comentarios</dt>
                 <dd class="col-sm-9">@Model.Comments</dd>
             </dl>

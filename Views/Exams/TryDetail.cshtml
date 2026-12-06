@@ -21,7 +21,10 @@ else
         <strong>Examen:</strong> @exam.Title<br />
         <strong>Curso:</strong> @exam.Course?.Name<br />
         <strong>Alumno:</strong> @Model.Student?.UserName<br />
-        <strong>Fecha:</strong> @Model.CompletedAt?.ToString("dd/MM/yyyy HH:mm")
+        @{
+            var completadoUtc = Model.CompletedAt?.ToString("o");
+        }
+<strong>Fecha:</strong> <span data-utc="@completadoUtc">@Model.CompletedAt?.ToString("dd/MM/yyyy HH:mm")</span>
     </div>
 
     <div class="card mb-4">

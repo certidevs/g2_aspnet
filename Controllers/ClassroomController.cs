@@ -9,14 +9,38 @@ namespace G2AspNet.Controllers;
 
 public class ClassroomController(ApplicationDbContext context) : Controller
 {
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(string? city, ClassroomType? classroomType)
     {
-        var classroom = await context.Classrooms
-        .Include(c => c.Academy)
+        var classrooms = context.Classrooms
+            .Include(c => c.Academy)
+            .AsQueryable();
+
+        var cities = await context.Academies
+            .Select(a => a.City)
+            .Distinct()
+            .OrderBy(c => c)
+            .ToListAsync();
+
+        ViewBag.Cities = cities;
+        ViewBag.SelectedCity = city;
+        ViewBag.SelectedClassroomType = classroomType;
+
+        if (!string.IsNullOrEmpty(city))
+        {
+#pragma warning disable CS8602 // Dereference of a possibly null reference.
+            classrooms = classrooms.Where(c => c.Academy.City != null && c.Academy.City == city);
+#pragma warning restore CS8602 // Dereference of a possibly null reference.
+        }
+        if (classroomType.HasValue)
+        {
+            classrooms = classrooms.Where(c => c.ClassroomType == classroomType.Value);
+        }
+
+        var result = await classrooms
         .OrderBy(c => c.Name)
         .ToListAsync();
 
-        return View(classroom);
+        return View(result);
     }
 
     public async Task<IActionResult> Details(int id)
@@ -119,7 +143,7 @@ public class ClassroomController(ApplicationDbContext context) : Controller
     }
 
     // POST /Classroom/Delete/5: borra el aula.
-    
+
     [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Teacher)]
     [HttpPost]
     [ValidateAntiForgeryToken]

@@ -32,14 +32,19 @@ else
 <div class="mb-3">
     <strong>Curso:</strong> @Model.Course?.Name<br />
     <strong>Profesor:</strong> @(Model.Teacher?.DisplayName ?? Model.Teacher?.UserName)<br />
-    <strong>Fecha creación:</strong> @Model.CreatedAt.ToShortDateString()<br />
+    @{
+            var creadoUtc = Model.CreatedAt.ToString("o");
+            var aperturaUtc = Model.FechaApertura?.ToString("o");
+            var cierreUtc = Model.FechaCierre?.ToString("o");
+        }
+    <strong>Fecha creación:</strong> <span data-utc="@creadoUtc">@Model.CreatedAt.ToShortDateString()</span><br />
     @if (Model.FechaApertura.HasValue)
     {
-        <strong>Fecha apertura:</strong> @Model.FechaApertura.Value.ToString("dd/MM/yyyy HH:mm")<br />
+        <strong>Fecha apertura:</strong> <span data-utc="@aperturaUtc">@Model.FechaApertura.Value.ToString("dd/MM/yyyy HH:mm")</span><br />
     }
     @if (Model.FechaCierre.HasValue)
     {
-        <strong>Fecha cierre:</strong> @Model.FechaCierre.Value.ToString("dd/MM/yyyy HH:mm")<br />
+        <strong>Fecha cierre:</strong> <span data-utc="@cierreUtc">@Model.FechaCierre.Value.ToString("dd/MM/yyyy HH:mm")</span><br />
     }
     <strong>Máximos intentos:</strong> @Model.MaxIntentos<br />
     <strong>Estado:</strong> @(Model.IsActive ? "Activo" : "Inactivo") @(Model.Validated ? "(Validado)" : "")

@@ -11,6 +11,44 @@
     }
 </div>
 
+<form method="get" asp-action="Index" class="mb-3">
+    <div class="row g-3">
+
+        <div class="col-md-5">
+            <label for="city" class="form-label">Ciudad</label>
+            <select name="city" id="city" class="form-select">
+                <option value="">Todas las ciudades</option>
+
+                @foreach (var city in ViewBag.Cities)
+                {
+                    <option value="@city" selected="@(ViewBag.SelectedCity == city)">
+                        @city
+                    </option>
+                }
+            </select>
+        </div>
+
+        <div class="col-md-5">
+            <label for="classroomType" class="form-label">Modalidad</label>
+            <select name="classroomType" id="classroomType" class="form-select">
+                <option value="">Todas las modalidades</option>
+
+                @foreach (ClassroomType type in Enum.GetValues(typeof(ClassroomType)))
+                {
+                    <option value="@type" selected="@(ViewBag.SelectedClassroomType?.ToString() == type.ToString())">
+                        @Html.DisplayFor(m => type)
+                    </option>
+                }
+            </select>
+        </div>
+
+        <div class="col-md-2 d-flex align-items-end">
+            <button type="submit" class="btn btn-primary w-100">Filtrar</button>
+        </div>
+
+    </div>
+</form>
+
 @if (Model.Count == 0)
 {
     <div class="alert alert-info">Todavía no hay aulas.</div>
@@ -41,7 +79,8 @@ else
                         <td>
                             @if (classroom.Academy is not null)
                             {
-                                <a asp-controller="Academy" asp-action="Details" asp-route-id="@classroom.Academy.Id">@classroom.Academy.Name</a>
+                                <a asp-controller="Academy" asp-action="Details"
+                                   asp-route-id="@classroom.Academy.Id">@classroom.Academy.Name</a>
                             }
                         </td>
                         <td>@Html.DisplayFor(m => classroom.ClassroomType)</td>
@@ -60,13 +99,16 @@ else
                             <a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@classroom.Id">Ver</a>
                             @if (User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Teacher))
                             {
-                                <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@classroom.Id">Editar</a>
-                                <form asp-action="Delete" asp-route-id="@classroom.Id" method="post" class="d-inline" onsubmit="return confirm('¿Eliminar esta aula?');"><button class="btn btn-sm btn-outline-danger" type="submit">Eliminar</button></form>
-                            }
-                        </td>
-                    </tr>
-                }
-            </tbody>
-        </table>
-    </div>
-}
+                                <a class="btn btn-sm btn-outline-secondary" asp-action="Edit"
+                                   asp-route-id="@classroom.Id">Editar</a>
+                                <form asp-action="Delete" asp-route-id="@classroom.Id" method="post" class="d-inline"
+                                      onsubmit="return confirm('¿Eliminar esta aula?');"><button class="btn btn-sm btn-outline-danger"
+                                                                                               type="submit">Eliminar</button></form>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
