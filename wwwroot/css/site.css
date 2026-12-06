@@ -223,6 +223,11 @@ h1, h2, h3, h4, h5, h6,
   box-shadow: 0 .85rem 1.75rem rgba(29, 23, 89, .15);
 }
 
+/* Tarjeta con borde superior acentuado */
+.card-accent-top {
+  border-top: 4px solid var(--bs-primary) !important;
+}
+
 .aula-level {
   background-color: var(--bs-primary-bg-subtle);
   color: var(--bs-primary-text-emphasis);

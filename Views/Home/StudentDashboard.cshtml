@@ -34,7 +34,7 @@
                 @foreach (var leccion in Model.ProximasLecciones)
                 {
                     <div class="col-md-6 col-lg-4">
-                        <div class="card h-100 shadow-sm border-0">
+                        <div class="card h-100 shadow-sm border-0 card-accent-top">
                             <div class="card-body d-flex flex-column">
                                 <div class="d-flex justify-content-between align-items-start mb-2">
                                     <span class="badge bg-primary">Lección</span>
@@ -43,10 +43,10 @@
                                 <h5 class="card-title mb-2">@leccion.Name</h5>
                                 <p class="text-secondary small flex-grow-1">
                                     <strong>@leccion.Course?.Name</strong> ·
-                                    <strong>@leccion.Classroom?.Name ?? "Sin aula asignada"</strong>
+                                    <strong>@(leccion.Classroom?.Name ?? "Sin aula asignada")</strong>
                                 </p>
                                 <a class="btn btn-outline-primary mt-auto" asp-action="Details" asp-controller="Lessons" asp-route-id="@leccion.Id">
-                                    Entrar a la lección <i class="fa-solid fa-arrow-right ms-2"></i>
+                                    Ir a la lección <i class="fa-solid fa-arrow-right ms-2"></i>
                                 </a>
                             </div>
                         </div>
@@ -72,7 +72,7 @@
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <div>
                     <p class="aula-eyebrow mb-1">Matrícula abierta</p>
-                    <h2 class="fw-bold mb-0">Cursos disponibles</h2>
+                    <h2 class="fw-bold mb-0">Cursos que podrían interesarte</h2>
                 </div>
                 <a asp-action="Index" asp-controller="Courses" class="fw-semibold">Ver todos <i class="fa-solid fa-arrow-right ms-1"></i></a>
             </div>
@@ -80,7 +80,7 @@
                 @foreach (var curso in Model.CursosDisponibles)
                 {
                     <div class="col-md-6 col-lg-4">
-                        <div class="card h-100 shadow-sm border-0">
+                        <div class="card h-100 shadow-sm border-0 card-accent-top">
                             @if (!string.IsNullOrEmpty(curso.ImageFileName))
                             {
                                 <img src="@Url.Content("~/uploads/courses/" + curso.ImageFileName)" alt="Foto del curso" class="card-img-top" style="height: 160px; object-fit: cover;" />
@@ -122,7 +122,7 @@
                 @foreach (var curso in Model.CursosActivos)
                 {
                     <div class="col-md-6 col-lg-4">
-                        <div class="card h-100 shadow-sm border-0">
+                        <div class="card h-100 shadow-sm border-0 card-accent-top">
                             @if (!string.IsNullOrEmpty(curso.ImageFileName))
                             {
                                 <img src="@Url.Content("~/uploads/courses/" + curso.ImageFileName)" alt="Foto del curso" class="card-img-top" style="height: 160px; object-fit: cover;" />
@@ -130,12 +130,11 @@
                             <div class="card-body d-flex flex-column">
                                 <div class="d-flex justify-content-between align-items-start mb-2">
                                     <span class="badge aula-level">@curso.Level</span>
-                                    <span class="fw-bold aula-price">@curso.Price.ToString("0.##") €</span>
                                 </div>
                                 <h5 class="card-title mb-2">@curso.Name</h5>
                                 <p class="text-secondary small flex-grow-1">@curso.Description</p>
                                 <a class="btn btn-outline-primary mt-auto" asp-action="Details" asp-controller="Courses" asp-route-id="@curso.Id">
-                                    Ver curso <i class="fa-solid fa-arrow-right ms-2"></i>
+                                    Entrar al curso <i class="fa-solid fa-arrow-right ms-2"></i>
                                 </a>
                             </div>
                         </div>
