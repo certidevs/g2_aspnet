@@ -49,6 +49,13 @@ public static class DbInitializer
             displayName: "Alumno1",
             password: "Student123!",
             role: RoleNames.Student);
+        await EnsureUserAsync(
+            userManager,
+            username: "gestor",
+            email: "gestor@g2.local",
+            displayName: "Gestor",
+            password: "Gestor123!",
+            role: RoleNames.Gestor);
         // Segundo profesor y dos alumnos más, para repartir cursos, matrículas, notas y asistencias.
         await EnsureUserAsync(
             userManager,
