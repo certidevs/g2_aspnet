@@ -1,11 +1,8 @@
-@* EJEMPLO COMPLETO (issue #18): un único formulario para crear y para editar un centro.
-   - @model le dice a la vista qué clase recibe del controlador (Academy).
-   - Si Model.Id es 0 es un centro nuevo; si no, se está editando uno que ya existe. *@
 @model Academy
+@inject G2AspNet.Services.ImageStorage ImageStorage
 @{
     ViewData["Title"] = Model.Id == 0 ? "Nuevo centro" : "Editar centro";
 }
-@inject ImageStorage ImageStorage
 
 <h1>@ViewData["Title"]</h1>
 
@@ -17,6 +14,8 @@
 
     @* El Id va oculto: con él Save sabe si debe crear (0) o actualizar (distinto de 0). *@
     <input type="hidden" asp-for="Id" />
+    @* El nombre de la imagen viaja oculto para que no se pierda si hay error de validación *@
+    <input type="hidden" asp-for="ImageFileName" />
 
     @* asp-for enlaza cada campo con una propiedad del modelo (nombre, valor y validación),
        y asp-validation-for pinta debajo el mensaje de error de esa propiedad. *@
@@ -51,16 +50,33 @@
         <span class="text-danger" asp-validation-for="Phone"></span>
     </div>
 
-    @* Añadir archivos. *@
-    <div class="">
-            <input asp-for="Portrait" class="form-control" accept="image/jpeg,image/png,image/gif,image/webp" />
+    @* Campo: Foto del centro (opcional) *@
+    @if (!string.IsNullOrWhiteSpace(Model.ImageFileName))
+    {
+        <div class="mb-3">
+            <img class="exam-photo" src="@ImageStorage.GetUrl(Model.ImageFileName, G2AspNet.Services.ImageFolder.Academies)" alt="Foto del centro" />
+        </div>
+    }
+
+    <div class="mb-3">
+        <label class="form-label" for="image">Foto del centro (opcional)</label>
+        <input class="form-control" type="file" id="image" name="image" accept="image/jpeg,image/png,image/gif,image/webp" />
+        <div class="form-text">JPG, PNG, GIF o WEBP; máximo 5 MB.</div>
     </div>
 
-        <button class="btn btn-primary" type="submit">Guardar</button>
-        <a class="btn btn-outline-secondary" asp-action="Index">Cancelar</a>
+    @if (!string.IsNullOrWhiteSpace(Model.ImageFileName))
+    {
+        <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" id="removeImage" name="removeImage" value="true" />
+            <label class="form-check-label" for="removeImage">Quitar la foto actual</label>
+        </div>
+    }
+
+    <button class="btn btn-primary" type="submit">Guardar</button>
+    <a class="btn btn-outline-secondary" asp-action="Index">Cancelar</a>
 </form>
 
-    @* Estos scripts hacen que los errores salgan al instante en el navegador, antes de enviar el formulario. *@
-    @section Scripts {
-        <partial name="_ValidationScriptsPartial" />
-    }
+@* Estos scripts hacen que los errores salgan al instante en el navegador, antes de enviar el formulario. *@
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

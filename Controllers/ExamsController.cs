@@ -24,12 +24,17 @@ public class ExamsController : Controller
     }
 
     // Devuelve los exámenes visibles según el rol del usuario.
-    // Admin y Teacher ven todos; un alumno solo ve exámenes de cursos donde tenga matrícula válida (Pending o Active).
+    // El administrador ve todos; el docente solo los de sus cursos y el alumno los de su matrícula.
     private IQueryable<Exam> VisibleExams()
     {
         var query = context.Exams.Include(e => e.Course).Include(e => e.Teacher).AsQueryable();
         var isStaff = User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Teacher);
-        if (!isStaff)
+        if (User.IsInRole(RoleNames.Teacher) && !User.IsInRole(RoleNames.Admin))
+        {
+            var teacherId = User.GetRequiredUserId();
+            query = query.Where(e => e.Course!.TeacherId == teacherId);
+        }
+        else if (!isStaff)
         {
             var userId = User.GetRequiredUserId();
             query = query.Where(e => context.Enrollments.Any(en =>
@@ -38,6 +43,22 @@ public class ExamsController : Controller
                 EnrollmentRules.PlaceTakingStatuses.Contains(en.Status)));
         }
         return query;
+    }
+
+    /// <summary>Limita los cursos del formulario al ámbito del docente autenticado.</summary>
+    private IQueryable<Course> EditableCourses()
+    {
+        var userId = User.GetRequiredUserId();
+        return User.IsInRole(RoleNames.Admin)
+            ? context.Courses
+            : context.Courses.Where(c => c.TeacherId == userId);
+    }
+
+    /// <summary>Comprueba el curso real del examen antes de mostrar datos o aceptar cambios.</summary>
+    private bool CanManageExam(Exam? exam)
+    {
+        return exam != null && (User.IsInRole(RoleNames.Admin)
+            || ExamRules.EsDocenteDelCurso(context, exam.CourseId, User.GetRequiredUserId()));
     }
 
     // DTO Data Transfer Object, son datos planos.
@@ -157,6 +178,12 @@ public class ExamsController : Controller
             return NotFound();
         }
 
+        // El profesorado no puede acceder a exámenes de cursos ajenos mediante URL directa.
+        if (User.IsInRole(RoleNames.Teacher) && !CanManageExam(exam))
+        {
+            return Forbid();
+        }
+
         var isStaff = User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Teacher);
         if (!isStaff)
         {
@@ -192,6 +219,12 @@ public class ExamsController : Controller
         if (exam == null)
         {
             return NotFound();
+        }
+
+        // El profesorado no puede acceder a exámenes de cursos ajenos mediante URL directa.
+        if (User.IsInRole(RoleNames.Teacher) && !CanManageExam(exam))
+        {
+            return Forbid();
         }
 
         var isStaff = User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Teacher);
@@ -270,15 +303,18 @@ public class ExamsController : Controller
             preguntas = new List<Question>();
         }
 
+        // Un borrador antiguo no conserva permisos si el curso cambia de docente.
+        if ((exam.Id != 0 && !CanManageExam(context.Exams.AsNoTracking().FirstOrDefault(e => e.Id == exam.Id)))
+            || (exam.CourseId != 0 && !EditableCourses().Any(c => c.Id == exam.CourseId)))
+        {
+            return Forbid();
+        }
+
         ViewBag.Preguntas = preguntas;
         ViewBag.PreguntaActual = new Question { ExamId = exam.Id };
         ViewBag.EsPrimeraPregunta = preguntas.Count == 0;
 
-        ViewBag.Courses = new SelectList(
-            User.IsInRole(RoleNames.Admin)
-                ? context.Courses.OrderBy(c => c.Name).ToList()
-                : context.Courses.Where(c => c.TeacherId == User.GetRequiredUserId()).OrderBy(c => c.Name).ToList(),
-            "Id", "Name");
+        ViewBag.Courses = new SelectList(EditableCourses().OrderBy(c => c.Name).ToList(), "Id", "Name");
         ViewBag.AreQuestionNotSaved = AreQuestionNotSaved((Question)ViewBag.PreguntaActual!);
         return View("Form", exam);
     }
@@ -309,12 +345,12 @@ public class ExamsController : Controller
         }
 
         var isAdmin = User.IsInRole(RoleNames.Admin);
-        if (!isAdmin && exam.TeacherId != User.GetRequiredUserId())
+        if (!isAdmin && !CanManageExam(exam))
         {
             return Forbid();
         }
 
-        ViewBag.Courses = new SelectList(context.Courses.OrderBy(c => c.Name).ToList(), "Id", "Name");
+        ViewBag.Courses = new SelectList(EditableCourses().OrderBy(c => c.Name).ToList(), "Id", "Name");
         ViewBag.Preguntas = exam.Questions ?? new List<Question>();
         ViewBag.PreguntaActual = new Question { ExamId = exam.Id };
         ViewBag.EsPrimeraPregunta = (exam.Questions ?? new List<Question>()).Count == 0;
@@ -356,6 +392,16 @@ public class ExamsController : Controller
     [HttpPost]
     public IActionResult Save(Exam exam, Question pregunta, string accion, IFormFile? image, string? userTimeZone)
     {
+        // El identificador original y el curso de destino se validan antes de guardar borradores o imágenes.
+        if (exam.Id != 0 && !CanManageExam(context.Exams.AsNoTracking().FirstOrDefault(e => e.Id == exam.Id)))
+        {
+            return Forbid();
+        }
+        if (!User.IsInRole(RoleNames.Admin) && !EditableCourses().Any(c => c.Id == exam.CourseId))
+        {
+            return Forbid();
+        }
+
         if (accion == "saveQuestion")
         {
             // Recuperar la imagen ya guardada en TempData, si el POST no la trae (no hay input hidden)
@@ -393,7 +439,7 @@ public class ExamsController : Controller
                     ViewBag.PreguntaActual = pregunta ?? new Question { ExamId = exam.Id };
                     ViewBag.EsPrimeraPregunta = preguntas.Count == 0;
                     ViewBag.AreQuestionNotSaved = AreQuestionNotSaved(pregunta!);
-                    ViewBag.Courses = new SelectList(context.Courses.OrderBy(c => c.Name).ToList(), "Id", "Name");
+                    ViewBag.Courses = new SelectList(EditableCourses().OrderBy(c => c.Name).ToList(), "Id", "Name");
                     return View("Form", exam);
                 }
                 examenDto.ImageFileName = upload.FileName;
@@ -432,7 +478,7 @@ public class ExamsController : Controller
             ViewBag.PreguntaActual = new Question { ExamId = exam.Id };
             ViewBag.EsPrimeraPregunta = preguntasGuardadas.Count == 0;
             ViewBag.AreQuestionNotSaved = AreQuestionNotSaved(new Question { ExamId = exam.Id });
-            ViewBag.Courses = new SelectList(context.Courses.OrderBy(c => c.Name).ToList(), "Id", "Name");
+            ViewBag.Courses = new SelectList(EditableCourses().OrderBy(c => c.Name).ToList(), "Id", "Name");
             return View("Form", exam);
         }
 
@@ -476,7 +522,7 @@ public class ExamsController : Controller
             ViewBag.PreguntaActual = pregunta ?? new Question { ExamId = exam.Id };
             ViewBag.EsPrimeraPregunta = preguntas.Count == 0;
             ViewBag.AreQuestionNotSaved = AreQuestionNotSaved(pregunta!);
-            ViewBag.Courses = new SelectList(context.Courses.OrderBy(c => c.Name).ToList(), "Id", "Name");
+            ViewBag.Courses = new SelectList(EditableCourses().OrderBy(c => c.Name).ToList(), "Id", "Name");
             return View("Form", exam);
         }
 
@@ -518,8 +564,17 @@ public class ExamsController : Controller
             ViewBag.PreguntaActual = new Question { ExamId = exam.Id };
             ViewBag.EsPrimeraPregunta = true;
             ViewBag.AreQuestionNotSaved = AreQuestionNotSaved(new Question { ExamId = exam.Id });
-            ViewBag.Courses = new SelectList(context.Courses.OrderBy(c => c.Name).ToList(), "Id", "Name");
+            ViewBag.Courses = new SelectList(EditableCourses().OrderBy(c => c.Name).ToList(), "Id", "Name");
             return View("Form", exam);
+        }
+
+        // Los identificadores persistidos del borrador solo pueden pertenecer a este examen.
+        // Evita reutilizar un borrador de otro examen para modificar o trasladar sus preguntas.
+        var existingQuestionIds = preguntasDtosFinales.Where(q => q.Id > 0).Select(q => q.Id).Distinct().ToList();
+        if (existingQuestionIds.Any() && (exam.Id == 0
+            || context.Questions.Count(q => existingQuestionIds.Contains(q.Id) && q.ExamId == exam.Id) != existingQuestionIds.Count))
+        {
+            return Forbid();
         }
 
         if (exam.Id == 0)
@@ -554,7 +609,7 @@ public class ExamsController : Controller
                     ViewBag.PreguntaActual = pregunta ?? new Question { ExamId = exam.Id };
                     ViewBag.EsPrimeraPregunta = preguntas.Count == 0;
                     ViewBag.AreQuestionNotSaved = AreQuestionNotSaved(pregunta!);
-                    ViewBag.Courses = new SelectList(context.Courses.OrderBy(c => c.Name).ToList(), "Id", "Name");
+                    ViewBag.Courses = new SelectList(EditableCourses().OrderBy(c => c.Name).ToList(), "Id", "Name");
                     return View("Form", exam);
                 }
                 exam.ImageFileName = upload.FileName;
@@ -593,7 +648,7 @@ public class ExamsController : Controller
             }
 
             var isAdmin = User.IsInRole(RoleNames.Admin);
-            if (!isAdmin && existing.TeacherId != User.GetRequiredUserId())
+            if (!isAdmin && !CanManageExam(existing))
             {
                 return Forbid();
             }
@@ -625,7 +680,7 @@ public class ExamsController : Controller
                     ViewBag.PreguntaActual = pregunta ?? new Question { ExamId = exam.Id };
                     ViewBag.EsPrimeraPregunta = preguntas.Count == 0;
                     ViewBag.AreQuestionNotSaved = AreQuestionNotSaved(pregunta!);
-                    ViewBag.Courses = new SelectList(context.Courses.OrderBy(c => c.Name).ToList(), "Id", "Name");
+                    ViewBag.Courses = new SelectList(EditableCourses().OrderBy(c => c.Name).ToList(), "Id", "Name");
                     return View("Form", exam);
                 }
                 existing.ImageFileName = upload.FileName;
@@ -703,6 +758,12 @@ public class ExamsController : Controller
         }
 
         var userId = User.GetRequiredUserId();
+        // El profesorado no puede acceder a exámenes de cursos ajenos mediante URL directa.
+        if (User.IsInRole(RoleNames.Teacher) && !CanManageExam(exam))
+        {
+            return Forbid();
+        }
+
         var isStaff = User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Teacher);
 
         if (!isStaff)
@@ -814,6 +875,12 @@ public class ExamsController : Controller
         }
 
         var userId = User.GetRequiredUserId();
+        // La consulta de resultados también respeta el curso al que pertenece el intento.
+        if (User.IsInRole(RoleNames.Teacher) && !CanManageExam(attempt.Exam))
+        {
+            return Forbid();
+        }
+
         var isStaff = User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Teacher);
 
         if (!isStaff && attempt.StudentId != userId)
@@ -840,7 +907,7 @@ public class ExamsController : Controller
         }
 
         var isAdmin = User.IsInRole(RoleNames.Admin);
-        if (!isAdmin && exam.TeacherId != User.GetRequiredUserId())
+        if (!isAdmin && !CanManageExam(exam))
         {
             return Forbid();
         }
@@ -896,7 +963,7 @@ public class ExamsController : Controller
         }
 
         var isAdmin = User.IsInRole(RoleNames.Admin);
-        if (!isAdmin && attempt.Exam?.TeacherId != User.GetRequiredUserId())
+        if (!isAdmin && !CanManageExam(attempt.Exam))
         {
             return Forbid();
         }
@@ -919,7 +986,7 @@ public class ExamsController : Controller
         }
 
         var isAdmin = User.IsInRole(RoleNames.Admin);
-        if (!isAdmin && attempt.Exam?.TeacherId != User.GetRequiredUserId())
+        if (!isAdmin && !CanManageExam(attempt.Exam))
         {
             return Forbid();
         }
@@ -979,7 +1046,7 @@ public class ExamsController : Controller
         }
 
         var isAdmin = User.IsInRole(RoleNames.Admin);
-        if (!isAdmin && exam.TeacherId != User.GetRequiredUserId())
+        if (!isAdmin && !CanManageExam(exam))
         {
             return Forbid();
         }
@@ -1067,7 +1134,7 @@ public class ExamsController : Controller
         }
 
         var isAdmin = User.IsInRole(RoleNames.Admin);
-        if (!isAdmin && exam.TeacherId != User.GetRequiredUserId())
+        if (!isAdmin && !CanManageExam(exam))
         {
             return Forbid();
         }

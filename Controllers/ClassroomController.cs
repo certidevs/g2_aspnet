@@ -4,45 +4,24 @@ using Microsoft.AspNetCore.Mvc.Rendering; // SelectList (desplegables), lo usa e
 using Microsoft.EntityFrameworkCore;
 using G2AspNet.Data;
 using G2AspNet.Models;
+using G2AspNet.Utilities;
 
 namespace G2AspNet.Controllers;
 
 public class ClassroomController(ApplicationDbContext context) : Controller
 {
-    public async Task<IActionResult> Index(string? city, ClassroomType? classroomType)
+[Authorize]
+    public async Task<IActionResult> Index()
     {
-        var classrooms = context.Classrooms
-            .Include(c => c.Academy)
-            .AsQueryable();
-
-        var cities = await context.Academies
-            .Select(a => a.City)
-            .Distinct()
-            .OrderBy(c => c)
-            .ToListAsync();
-
-        ViewBag.Cities = cities;
-        ViewBag.SelectedCity = city;
-        ViewBag.SelectedClassroomType = classroomType;
-
-        if (!string.IsNullOrEmpty(city))
-        {
-#pragma warning disable CS8602 // Dereference of a possibly null reference.
-            classrooms = classrooms.Where(c => c.Academy.City != null && c.Academy.City == city);
-#pragma warning restore CS8602 // Dereference of a possibly null reference.
-        }
-        if (classroomType.HasValue)
-        {
-            classrooms = classrooms.Where(c => c.ClassroomType == classroomType.Value);
-        }
-
-        var result = await classrooms
+        var classroom = await context.Classrooms
+        .Include(c => c.Academy)
         .OrderBy(c => c.Name)
         .ToListAsync();
 
-        return View(result);
+        return View(classroom);
     }
 
+[Authorize]
     public async Task<IActionResult> Details(int id)
     {
         var classroom = await context.Classrooms
@@ -55,14 +34,19 @@ public class ClassroomController(ApplicationDbContext context) : Controller
             return NotFound();
         }
 
+        // El aula puede compartirse: no se muestran las lecciones de cursos ajenos.
+        if (!User.IsInRole(RoleNames.Admin) && !User.IsInRole(RoleNames.Gestor))
+        {
+            var userId = User.GetRequiredUserId();
+            var lessons = context.Lessons.Where(lesson => lesson.ClassroomId == id);
+            classroom.Lessons = await (User.IsInRole(RoleNames.Teacher)
+                ? lessons.Where(lesson => lesson.Course!.TeacherId == userId)
+                : lessons.Where(lesson => lesson.Course!.Enrollments.Any(enrollment => enrollment.StudentId == userId
+                    && EnrollmentRules.PlaceTakingStatuses.Contains(enrollment.Status))))
+                .AsNoTracking().ToListAsync();
+        }
         return View(classroom);
     }
-
-    // TODO (issue #19): Create, Edit, Save y Delete con su vista Form (issue #20).
-    // Tienes un ejemplo completo y funcionando en AcademyController (Create, Edit, Save y Delete).
-
-    // TODO (issue #19): Create, Edit, Save y Delete
-    // Pasos: 1) borra la línea «/* DESCOMENTA DESDE AQUÍ» y la línea «FIN DESCOMENTA */», 2) ajusta los campos de tu entidad, 3) descomenta Views/Classroom/Form.cshtml, 4) descomenta los botones de Index y Details.
 
     // Rellena el desplegable de centros del formulario: cada aula pertenece a un centro.
     private async Task LoadAcademies()
@@ -72,7 +56,7 @@ public class ClassroomController(ApplicationDbContext context) : Controller
     }
 
     // GET /Classroom/Create: muestra el formulario vacío (la misma vista Form sirve para crear y editar).
-    [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Teacher)]
+    [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Gestor + "," + RoleNames.Teacher)]
     public async Task<IActionResult> Create()
     {
         await LoadAcademies();
@@ -80,7 +64,7 @@ public class ClassroomController(ApplicationDbContext context) : Controller
     }
 
     // GET /Classroom/Edit/5: muestra el formulario relleno con los datos del aula.
-    [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Teacher)]
+    [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Gestor + "," + RoleNames.Teacher)]
     public async Task<IActionResult> Edit(int id)
     {
         var classroom = await context.Classrooms.FindAsync(id);
@@ -95,7 +79,7 @@ public class ClassroomController(ApplicationDbContext context) : Controller
     }
 
     // POST /Classroom/Save: crea (Id == 0) o actualiza (Id != 0) un aula.
-    [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Teacher)]
+    [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Gestor + "," + RoleNames.Teacher)]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Save(Classroom classroom)
@@ -144,7 +128,7 @@ public class ClassroomController(ApplicationDbContext context) : Controller
 
     // POST /Classroom/Delete/5: borra el aula.
 
-    [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Teacher)]
+    [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Gestor + "," + RoleNames.Teacher)]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Delete(int id)

@@ -1,8 +1,12 @@
 @model List<Academy>
+@inject G2AspNet.Services.ImageStorage ImageStorage
 @{
     ViewData["Title"] = "Centros";
     var search = ViewBag.Search as string;
     var city = ViewBag.City as string;
+    var academiesByCity = ViewBag.AcademiesByCity as IEnumerable<IGrouping<string, Academy>> ?? Enumerable.Empty<IGrouping<string, Academy>>();
+    var placeholderRnd = new Random();
+    var placeholderNum = placeholderRnd.Next(1, 4);
 }
 
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
@@ -21,7 +25,8 @@
     <div class="row g-2 align-items-end">
         <div class="col-md">
             <label for="Search" class="form-label">Buscar</label>
-            <input id="Search" name="search" value="@search" class="form-control" placeholder="Nombre del centro" />
+            <input id="Search" name="search" value="@search" class="form-control"
+                   placeholder="Nombre del centro" />
         </div>
         <div class="col-md-auto"><button class="btn btn-primary" type="submit">Buscar</button></div>
     </div>
@@ -43,62 +48,50 @@ else
 {
     <p class="text-secondary">Total: @Model.Count</p>
 
-    <div class="row row-cols-1 row-cols-lg-2 g-3">
-        @foreach (var academy in Model)
-        {
-            <div class="col">
-                <div class="card h-100 shadow-sm">
-                    <div class="card-header bg-warning text-white">
-                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
-                            <h5 class="mb-0">@academy.Name</h5>
-                            <div class="d-flex flex-wrap gap-2">
-                                <a class="btn btn-sm btn-primary" asp-action="Details"
-                                   asp-route-id="@academy.Id"> Ver </a>
-
+    @foreach (var group in academiesByCity)
+    {
+        <div class="mb-4">
+            <div class="d-flex align-items-center gap-2 mb-3">
+                <h3 class="h5 mb-0">@group.Key</h3>
+                <span class="badge bg-primary">@group.Count()</span>
+            </div>
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                @foreach (var academy in group)
+                {
+                    <div class="col">
+                        <div class="card h-100">
+                            <div class="card-body">
+                            @if (!string.IsNullOrWhiteSpace(academy.ImageFileName))
+                            {
+                            <img class="card-img-top" src="@ImageStorage.GetUrl(academy.ImageFileName, G2AspNet.Services.ImageFolder.Academies)" alt="Foto del centro" style="width: 100%; height: 150px; object-fit: cover; border-top-left-radius: 0.5rem; border-top-right-radius: 0.5rem;" />
+                            }
+                            else
+                            {
+                            <img class="card-img-top" src="/uploads/academies/placeholder@placeholderNum.jpg" alt="Placeholder del centro" style="width: 100%; height: 150px; object-fit: cover; border-top-left-radius: 0.5rem; border-top-right-radius: 0.5rem;" />
+                            }
+                                    <h5 class="card-title">@academy.Name</h5>
+                                <h6 class="card-subtitle mb-2 text-muted">@academy.City</h6>
+                                <p class="card-text text-secondary small">@academy.Address</p>
+                                @if (!string.IsNullOrWhiteSpace(academy.Phone))
+                                {
+                                    <p class="card-text small"><strong>Tel:</strong> @academy.Phone</p>
+                                }
+                            </div>
+                            <div class="card-footer bg-transparent d-flex flex-wrap gap-2">
+                                <a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@academy.Id">Ver</a>
                                 @if (User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Gestor))
                                 {
-                                    <a class="btn btn-sm btn-secondary" asp-action="Edit"
-                                       asp-route-id="@academy.Id"> Editar </a>
-
+                                    <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@academy.Id">Editar</a>
                                     <form asp-action="Delete" asp-route-id="@academy.Id" method="post" class="d-inline"
                                           onsubmit="return confirm('¿Eliminar este centro?');">
-                                        <button type="submit" class="btn btn-sm btn-danger"> Eliminar </button>
+                                        <button class="btn btn-sm btn-outline-danger" type="submit">Eliminar</button>
                                     </form>
                                 }
                             </div>
                         </div>
                     </div>
-
-                    <div class="card-body">
-                        @{
-                            var portraitFileName = string.IsNullOrEmpty(academy.PortraitFileName)
-                                ? Url.Content("~/images/centro-educativo.svg")
-                                : academy.PortraitFileName;
-                        }
-                        <div class="d-flex align-items-center">
-                            <div class="flex-grow-1 pe-3">
-                                <p class="card-text mb-2">
-                                    <strong>Ciudad:</strong>
-                                    <a asp-action="Index" asp-route-city="@academy.City" asp-route-search="@search">
-                                        @academy.City
-                                    </a>
-                                </p>
-                                <p class="card-text">
-                                    <strong>Dirección:</strong><br />@academy.Address
-                                </p>
-                                <p class="card-text">
-                                    <strong>Teléfono:</strong><br />@academy.Phone
-                                </p>
-                            </div>
-                            <div class="text-center">
-                                <img src="@portraitFileName" class="card-img-top" alt="@academy.Name"
-                                     style="width:120px; height:150px; object-fit:cover;"
-                                     onerror="this.src='/images/centro-educativo.svg';" />
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                }
             </div>
-        }
-    </div>
+        </div>
+    }
 }

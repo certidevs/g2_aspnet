@@ -39,50 +39,43 @@ public static class DbInitializer
             userManager,
             username: "user",
             email: "user@g2.local",
-            displayName: "Profesor1",
+            displayName: "Usuario de demo",
             password: "User123!",
             role: RoleNames.Teacher);
         await EnsureUserAsync(
             userManager,
             username: "student",
             email: "student@g2.local",
-            displayName: "Alumno1",
+            displayName: "Estudiante de demo",
             password: "Student123!",
             role: RoleNames.Student);
-        await EnsureUserAsync(
-            userManager,
-            username: "gestor",
-            email: "gestor@g2.local",
-            displayName: "Gestor",
-            password: "Gestor123!",
-            role: RoleNames.Gestor);
         // Segundo profesor y dos alumnos más, para repartir cursos, matrículas, notas y asistencias.
         await EnsureUserAsync(
             userManager,
             username: "teacher",
             email: "teacher@g2.local",
-            displayName: "Profesor2",
+            displayName: "Marta Ruiz",
             password: "Teacher123!",
             role: RoleNames.Teacher);
         await EnsureUserAsync(
             userManager,
             username: "student2",
             email: "student2@g2.local",
-            displayName: "Alumno2",
+            displayName: "Carlos Gómez",
             password: "Student123!",
             role: RoleNames.Student);
         await EnsureUserAsync(
             userManager,
             username: "student3",
             email: "student3@g2.local",
-            displayName: "Alumno3",
+            displayName: "Lucía Fernández",
             password: "Student123!",
             role: RoleNames.Student);
         await EnsureUserAsync(
             userManager,
             username: "gestor",
             email: "gestor@g2.local",
-            displayName: "Gestor",
+            displayName: "Melocoton",
             password: "Gestor123!",
             role: RoleNames.Gestor);
 
@@ -96,22 +89,22 @@ public static class DbInitializer
         if (!context.Academies.Any())
         {
             context.Academies.AddRange(
-                new Academy { Name = "Adecco School", Description = "Compañía especializada en recursos humanos y formación profesional.", Address = "Calle de la Innovación, 12", City = "Madrid", Phone = "+34 912 345 678" },
-                new Academy { Name = "España Educa", Description = "Centro dedicado a la formación online y presencial para estudiantes y profesionales.", Address = "Avenida del Conocimiento, 45", City = "Barcelona", Phone = "+34 934 567 890" },
-                new Academy { Name = "Instituto de Tecnología Aplicada", Description = "Centro de formación especializado en programación, redes y desarrollo de software.", Address = "Avenida de la Innovación, 42", City = "Madrid", Phone = "+34 912 345 678" },
-                new Academy { Name = "Tech Masters", Description = "Escuela enfocada en programación, desarrollo web y nuevas tecnologías.", Address = "Avenida de la Tecnología, 100", City = "Barcelona", Phone = "+34 934 567 890" },
-                new Academy { Name = "Business Academy", Description = "Formación especializada en gestión empresarial, finanzas y liderazgo.", Address = "Calle del Negocio, 25", City = "Valencia", Phone = "+34 963 123 456" },
-                new Academy { Name = "Digital Skills Hub", Description = "Centro de capacitación en marketing digital, SEO y analítica web.", Address = "Avenida de los Datos, 75", City = "Sevilla", Phone = "+34 954 987 654" },
-                new Academy { Name = "Creative Design Lab", Description = "Academia centrada en diseño gráfico, UX/UI e ilustración digital.", Address = "Calle del Diseño, 50", City = "Bilbao", Phone = "+34 944 111 222" },
-                new Academy { Name = "Future Coders", Description = "Programas formativos para desarrolladores junior y perfiles tecnológicos.", Address = "Avenida de la Tecnología, 150", City = "Málaga", Phone = "+34 952 345 678" },
-                new Academy { Name = "Global Languages", Description = "Escuela de idiomas con cursos de inglés, francés y alemán.", Address = "Calle del Idioma, 30", City = "Madrid", Phone = "+34 912 345 678" },
-                new Academy { Name = "Health Learning Center", Description = "Academia especializada en formación sanitaria y bienestar personal.", Address = "Avenida de la Salud, 20", City = "Zaragoza", Phone = "+34 976 123 456" },
-                new Academy { Name = "Industrial Training", Description = "Centro de formación técnica para sectores industriales y productivos.", Address = "Calle Industrial, 10", City = "Vigo", Phone = "+34 986 789 012" },
-                new Academy { Name = "Data Science Academy", Description = "Cursos avanzados de análisis de datos, IA y aprendizaje automático.", Address = "Avenida de los Datos, 80", City = "Barcelona", Phone = "+34 934 567 890" },
-                new Academy { Name = "Green Energy School", Description = "Formación en energías renovables, sostenibilidad y medio ambiente.", Address = "Calle de la Energía, 40", City = "Pamplona", Phone = "+34 948 567 890" },
-                new Academy { Name = "Hospitality Experts", Description = "Academia orientada al turismo, hostelería y atención al cliente.", Address = "Avenida del Turismo, 60", City = "Palma de Mallorca", Phone = "+34 971 234 567" },
-                new Academy { Name = "Cyber Security Hub", Description = "Centro especializado en ciberseguridad, redes y protección de sistemas.", Address = "Calle de la Seguridad, 25", City = "Alicante", Phone = "+34 965 432 109" },
-                new Academy { Name = "Innovation Academy", Description = "Escuela de innovación, emprendimiento y gestión de proyectos digitales.", Address = "Avenida de la Innovación, 100", City = "Granada", Phone = "+34 958 765 432" }
+                new Academy { Name = "Adecco School", Description = "Compañía especializada en recursos humanos y formación profesional.", Address = "Calle de la Innovación, 12", City = "Madrid", Phone = "+34 912 345 678", ImageFileName = "placeholder2.jpg" },
+                new Academy { Name = "España Educa", Description = "Centro dedicado a la formación online y presencial para estudiantes y profesionales.", Address = "Avenida del Conocimiento, 45", City = "Barcelona", Phone = "+34 934 567 890", ImageFileName = "placeholder3.jpg" },
+                new Academy { Name = "Instituto de Camuflaje", Description = "Academia experimental utilizada para pruebas y validaciones de la aplicación.", Address = "Calle del Camuflaje, 1", City = "Madrid", Phone = "+34 912 345 678", ImageFileName = "placeholder1.jpg" },
+                new Academy { Name = "Tech Masters", Description = "Escuela enfocada en programación, desarrollo web y nuevas tecnologías.", Address = "Avenida de la Tecnología, 100", City = "Barcelona", Phone = "+34 934 567 890", ImageFileName = "placeholder3.jpg" },
+                new Academy { Name = "Business Academy", Description = "Formación especializada en gestión empresarial, finanzas y liderazgo.", Address = "Calle del Negocio, 25", City = "Valencia", Phone = "+34 963 123 456", ImageFileName = "placeholder2.jpg" },
+                new Academy { Name = "Digital Skills Hub", Description = "Centro de capacitación en marketing digital, SEO y analítica web.", Address = "Avenida de los Datos, 75", City = "Sevilla", Phone = "+34 954 987 654", ImageFileName = "placeholder1.jpg" },
+                new Academy { Name = "Creative Design Lab", Description = "Academia centrada en diseño gráfico, UX/UI e ilustración digital.", Address = "Calle del Diseño, 50", City = "Bilbao", Phone = "+34 944 111 222", ImageFileName = "placeholder3.jpg" },
+                new Academy { Name = "Future Coders", Description = "Programas formativos para desarrolladores junior y perfiles tecnológicos.", Address = "Avenida de la Tecnología, 150", City = "Málaga", Phone = "+34 952 345 678", ImageFileName = "placeholder2.jpg" },
+                new Academy { Name = "Global Languages", Description = "Escuela de idiomas con cursos de inglés, francés y alemán.", Address = "Calle del Idioma, 30", City = "Madrid", Phone = "+34 912 345 678", ImageFileName = "placeholder1.jpg" },
+                new Academy { Name = "Health Learning Center", Description = "Academia especializada en formación sanitaria y bienestar personal.", Address = "Avenida de la Salud, 20", City = "Zaragoza", Phone = "+34 976 123 456", ImageFileName = "placeholder3.jpg" },
+                new Academy { Name = "Industrial Training", Description = "Centro de formación técnica para sectores industriales y productivos.", Address = "Calle Industrial, 10", City = "Vigo", Phone = "+34 986 789 012", ImageFileName = "placeholder2.jpg" },
+                new Academy { Name = "Data Science Academy", Description = "Cursos avanzados de análisis de datos, IA y aprendizaje automático.", Address = "Avenida de los Datos, 80", City = "Barcelona", Phone = "+34 934 567 890", ImageFileName = "placeholder1.jpg" },
+                new Academy { Name = "Green Energy School", Description = "Formación en energías renovables, sostenibilidad y medio ambiente.", Address = "Calle de la Energía, 40", City = "Pamplona", Phone = "+34 948 567 890", ImageFileName = "placeholder3.jpg" },
+                new Academy { Name = "Hospitality Experts", Description = "Academia orientada al turismo, hostelería y atención al cliente.", Address = "Avenida del Turismo, 60", City = "Palma de Mallorca", Phone = "+34 971 234 567", ImageFileName = "placeholder2.jpg" },
+                new Academy { Name = "Cyber Security Hub", Description = "Centro especializado en ciberseguridad, redes y protección de sistemas.", Address = "Calle de la Seguridad, 25", City = "Alicante", Phone = "+34 965 432 109", ImageFileName = "placeholder1.jpg" },
+                new Academy { Name = "Innovation Academy", Description = "Escuela de innovación, emprendimiento y gestión de proyectos digitales.", Address = "Avenida de la Innovación, 100", City = "Granada", Phone = "+34 958 765 432", ImageFileName = "placeholder3.jpg" }
             );
 
             context.SaveChanges();
@@ -121,7 +114,7 @@ public static class DbInitializer
         {
             var adeccoSchool = context.Academies.First(a => a.Name == "Adecco School");
             var espanaEduca = context.Academies.First(a => a.Name == "España Educa");
-            var institutoTecnologia = context.Academies.First(a => a.Name == "Instituto de Tecnología Aplicada");
+            var institutoCamuflaje = context.Academies.First(a => a.Name == "Instituto de Camuflaje");
             var techMasters = context.Academies.First(a => a.Name == "Tech Masters");
             var businessAcademy = context.Academies.First(a => a.Name == "Business Academy");
             var digitalSkillsHub = context.Academies.First(a => a.Name == "Digital Skills Hub");
@@ -147,10 +140,10 @@ public static class DbInitializer
                 new Classroom { Name = "Lengua Castellana", Capacity = 30, ClassroomType = ClassroomType.Physic, IsActive = true, Academy = espanaEduca },
                 new Classroom { Name = "Aula Virtual ESO", Capacity = 50, ClassroomType = ClassroomType.Online, MeetingUrl = "https://campus.espanaeduca.es/eso", IsActive = true, Academy = espanaEduca },
 
-                new Classroom { Name = "Aula de Programación", Capacity = 15, ClassroomType = ClassroomType.Physic, IsActive = true, Academy = institutoTecnologia },
-                new Classroom { Name = "Laboratorio de Redes", Capacity = 18, ClassroomType = ClassroomType.Physic, IsActive = true, Academy = institutoTecnologia },
-                new Classroom { Name = "Laboratorio de Sistemas", Capacity = 25, ClassroomType = ClassroomType.Physic, IsActive = true, Academy = institutoTecnologia },
-                new Classroom { Name = "Campus Virtual de Informática", Capacity = 30, ClassroomType = ClassroomType.Online, MeetingUrl = "https://meet.example.com/informatica", IsActive = true, Academy = institutoTecnologia },
+                new Classroom { Name = "Sigilo I", Capacity = 15, ClassroomType = ClassroomType.Physic, IsActive = true, Academy = institutoCamuflaje },
+                new Classroom { Name = "Camuflaje Urbano", Capacity = 18, ClassroomType = ClassroomType.Physic, IsActive = true, Academy = institutoCamuflaje },
+                new Classroom { Name = "Centro de Mando", Capacity = 25, ClassroomType = ClassroomType.Physic, IsActive = true, Academy = institutoCamuflaje },
+                new Classroom { Name = "Online Encubierto", Capacity = 30, ClassroomType = ClassroomType.Online, MeetingUrl = "https://camuflaje.edu/online", IsActive = true, Academy = institutoCamuflaje },
 
                 new Classroom { Name = "Programación Web", Capacity = 24, ClassroomType = ClassroomType.Physic, IsActive = true, Academy = techMasters },
                 new Classroom { Name = "Angular Lab", Capacity = 20, ClassroomType = ClassroomType.Physic, IsActive = true, Academy = techMasters },
@@ -209,7 +202,7 @@ public static class DbInitializer
             // usadas al crear las aulas pertenecen a un bloque distinto.
             var adeccoSchool = context.Academies.First(a => a.Name == "Adecco School");
             var espanaEduca = context.Academies.First(a => a.Name == "España Educa");
-            var institutoTecnologia = context.Academies.First(a => a.Name == "Instituto de Tecnología Aplicada");
+            var institutoCamuflaje = context.Academies.First(a => a.Name == "Instituto de Camuflaje");
             var techMasters = context.Academies.First(a => a.Name == "Tech Masters");
             var businessAcademy = context.Academies.First(a => a.Name == "Business Academy");
             var digitalSkillsHub = context.Academies.First(a => a.Name == "Digital Skills Hub");
@@ -227,7 +220,7 @@ public static class DbInitializer
             context.Courses.AddRange(
                 new Course { Name = "Primeros pasos en la gestión de personas", Description = "Fundamentos de selección, acogida y desarrollo profesional.", Level = CourseLevel.Beginner, Price = 180, StartDate = new DateOnly(2026, 11, 3), EndDate = new DateOnly(2026, 12, 1), MaxStudents = 25, Status = CourseStatus.Open, AcademyId = adeccoSchool.Id },
                 new Course { Name = "Historia de España en movimiento", Description = "Recorrido por los cambios sociales y culturales de la España contemporánea.", Level = CourseLevel.Intermediate, Price = 210, StartDate = new DateOnly(2026, 11, 5), EndDate = new DateOnly(2026, 12, 10), MaxStudents = 30, Status = CourseStatus.Open, AcademyId = espanaEduca.Id },
-                new Course { Name = "Programación con Python desde cero", Description = "Fundamentos de programación, estructuras de control y resolución de problemas con Python.", Level = CourseLevel.Beginner, Price = 240, StartDate = new DateOnly(2026, 11, 9), EndDate = new DateOnly(2026, 12, 14), MaxStudents = 15, Status = CourseStatus.Open, AcademyId = institutoTecnologia.Id },
+                new Course { Name = "Observación y sigilo operativo", Description = "Técnicas de observación, desplazamiento discreto y análisis del entorno.", Level = CourseLevel.Beginner, Price = 240, StartDate = new DateOnly(2026, 11, 9), EndDate = new DateOnly(2026, 12, 14), MaxStudents = 15, Status = CourseStatus.Open, AcademyId = institutoCamuflaje.Id },
                 new Course { Name = "Interfaces web con componentes modernos", Description = "Construcción de interfaces mantenibles con componentes reutilizables.", Level = CourseLevel.Intermediate, Price = 320, StartDate = new DateOnly(2026, 11, 10), EndDate = new DateOnly(2027, 1, 12), MaxStudents = 24, Status = CourseStatus.Open, AcademyId = techMasters.Id },
 
                 new Course { Name = "Finanzas para decisiones valientes", Description = "Presupuestos, tesorería y lectura de indicadores para pequeños negocios.", Level = CourseLevel.Beginner, Price = 220, StartDate = new DateOnly(2026, 11, 12), EndDate = new DateOnly(2026, 12, 17), MaxStudents = 25, Status = CourseStatus.Open, AcademyId = businessAcademy.Id },
@@ -247,7 +240,7 @@ public static class DbInitializer
 
                 new Course { Name = "Entrevistas que encuentran talento", Description = "Preparación de entrevistas estructuradas y evaluación responsable.", Level = CourseLevel.Advanced, Price = 260, StartDate = new DateOnly(2027, 1, 11), EndDate = new DateOnly(2027, 2, 8), MaxStudents = 20, Status = CourseStatus.Open, AcademyId = adeccoSchool.Id },
                 new Course { Name = "Matemáticas para resolver problemas", Description = "Estrategias prácticas para razonar, estimar y comprobar resultados.", Level = CourseLevel.Beginner, Price = 170, StartDate = new DateOnly(2027, 1, 12), EndDate = new DateOnly(2027, 2, 9), MaxStudents = 32, Status = CourseStatus.Open, AcademyId = espanaEduca.Id },
-                new Course { Name = "Redes y administración de sistemas", Description = "Configuración de redes, servicios básicos y administración de sistemas informáticos.", Level = CourseLevel.Intermediate, Price = 260, StartDate = new DateOnly(2027, 1, 13), EndDate = new DateOnly(2027, 2, 17), MaxStudents = 18, Status = CourseStatus.Open, AcademyId = institutoTecnologia.Id },
+                new Course { Name = "Camuflaje urbano y lectura del terreno", Description = "Prácticas de adaptación visual y orientación en entornos urbanos.", Level = CourseLevel.Intermediate, Price = 260, StartDate = new DateOnly(2027, 1, 13), EndDate = new DateOnly(2027, 2, 17), MaxStudents = 18, Status = CourseStatus.Open, AcademyId = institutoCamuflaje.Id },
                 new Course { Name = "Servicios web con .NET", Description = "Diseño de APIs y servicios robustos para aplicaciones conectadas.", Level = CourseLevel.Advanced, Price = 360, StartDate = new DateOnly(2027, 1, 18), EndDate = new DateOnly(2027, 3, 2), MaxStudents = 18, Status = CourseStatus.Open, AcademyId = techMasters.Id },
 
                 new Course { Name = "Liderazgo sereno en tiempos de cambio", Description = "Herramientas para coordinar equipos y tomar decisiones con claridad.", Level = CourseLevel.Intermediate, Price = 290, StartDate = new DateOnly(2027, 1, 20), EndDate = new DateOnly(2027, 2, 24), MaxStudents = 22, Status = CourseStatus.Open, AcademyId = businessAcademy.Id },
@@ -267,7 +260,7 @@ public static class DbInitializer
 
                 new Course { Name = "Nóminas y relaciones laborales", Description = "Conceptos esenciales para comprender la gestión laboral cotidiana.", Level = CourseLevel.Intermediate, Price = 240, StartDate = new DateOnly(2027, 3, 1), EndDate = new DateOnly(2027, 3, 29), MaxStudents = 25, Status = CourseStatus.Open, AcademyId = adeccoSchool.Id },
                 new Course { Name = "Lengua para comunicar mejor", Description = "Escritura, expresión oral y comprensión para contextos académicos.", Level = CourseLevel.Beginner, Price = 160, StartDate = new DateOnly(2027, 3, 3), EndDate = new DateOnly(2027, 3, 31), MaxStudents = 30, Status = CourseStatus.Open, AcademyId = espanaEduca.Id },
-                new Course { Name = "Desarrollo web con C# y .NET", Description = "Creación de aplicaciones web con ASP.NET Core, bases de datos y servicios web.", Level = CourseLevel.Advanced, Price = 320, StartDate = new DateOnly(2027, 3, 8), EndDate = new DateOnly(2027, 4, 12), MaxStudents = 25, Status = CourseStatus.Open, AcademyId = institutoTecnologia.Id },
+                new Course { Name = "Centro de mando y coordinación", Description = "Organización de equipos, comunicaciones y toma de decisiones bajo presión.", Level = CourseLevel.Advanced, Price = 320, StartDate = new DateOnly(2027, 3, 8), EndDate = new DateOnly(2027, 4, 12), MaxStudents = 25, Status = CourseStatus.Open, AcademyId = institutoCamuflaje.Id },
                 new Course { Name = "DevOps para equipos pequeños", Description = "Automatización, integración continua y entregas repetibles.", Level = CourseLevel.Advanced, Price = 370, StartDate = new DateOnly(2027, 3, 10), EndDate = new DateOnly(2027, 4, 21), MaxStudents = 30, Status = CourseStatus.Open, AcademyId = techMasters.Id },
 
                 new Course { Name = "Emprender con números claros", Description = "Modelo de negocio, costes y decisiones financieras para emprender.", Level = CourseLevel.Intermediate, Price = 270, StartDate = new DateOnly(2027, 3, 15), EndDate = new DateOnly(2027, 4, 19), MaxStudents = 25, Status = CourseStatus.Open, AcademyId = businessAcademy.Id },
@@ -303,69 +296,6 @@ public static class DbInitializer
             context.SaveChanges();
         }
 
-        // Cursos con fecha de presentacion y cursos de prueba relativos al arranque
-        var ahora = DateTime.UtcNow;
-
-        var techMastersDb = context.Academies.First(a => a.Name == "Tech Masters");
-        var adeccoSchoolDb = context.Academies.First(a => a.Name == "Adecco School");
-        var digitalSkillsHubDb = context.Academies.First(a => a.Name == "Digital Skills Hub");
-
-        var fisicaCourse = new Course
-        {
-            Name = "Física Avanzada para la Universidad",
-            Description = "Mecánica clásica, termodinámica y electromagnetismo para estudiantes de física.",
-            Level = CourseLevel.Advanced,
-            Price = 350,
-            StartDate = new DateOnly(2026, 11, 2),
-            EndDate = new DateOnly(2027, 3, 15),
-            MaxStudents = 20,
-            Status = CourseStatus.Open,
-            AcademyId = techMastersDb.Id,
-            TeacherId = teacher2.Id
-        };
-        var matesCourse = new Course
-        {
-            Name = "Matemáticas Avanzadas para la Universidad",
-            Description = "Cálculo multivariable, ecuaciones diferenciales y álgebra lineal.",
-            Level = CourseLevel.Advanced,
-            Price = 330,
-            StartDate = new DateOnly(2027, 2, 1),
-            EndDate = new DateOnly(2027, 4, 30),
-            MaxStudents = 18,
-            Status = CourseStatus.Open,
-            AcademyId = techMastersDb.Id,
-            TeacherId = teacher2.Id
-        };
-        var cursoPrueba1 = new Course
-        {
-            Name = "Curso de prueba 1",
-            Description = "Curso creado con fechas relativas al arranque (mes antes y mes después).",
-            Level = CourseLevel.Beginner,
-            Price = 100,
-            StartDate = DateOnly.FromDateTime(ahora.AddMonths(-1)),
-            EndDate = DateOnly.FromDateTime(ahora.AddMonths(1)),
-            MaxStudents = 25,
-            Status = CourseStatus.Open,
-            AcademyId = adeccoSchoolDb.Id,
-            TeacherId = teacher1.Id
-        };
-        var cursoPrueba2 = new Course
-        {
-            Name = "Curso de prueba 2",
-            Description = "Curso creado con fechas relativas al arranque (mes después y dos meses después).",
-            Level = CourseLevel.Beginner,
-            Price = 100,
-            StartDate = DateOnly.FromDateTime(ahora.AddMonths(1)),
-            EndDate = DateOnly.FromDateTime(ahora.AddMonths(2)),
-            MaxStudents = 25,
-            Status = CourseStatus.Open,
-            AcademyId = digitalSkillsHubDb.Id,
-            TeacherId = teacher2.Id
-        };
-
-        context.Courses.AddRange(fisicaCourse, matesCourse, cursoPrueba1, cursoPrueba2);
-        context.SaveChanges();
-
         // Cursos sobre los que se crean las lecciones, matrículas, notas y asistencias de demo.
         var excelCourse = context.Courses.First(c => c.Name == "Excel aplicado a recursos humanos");
         var sqlCourse = context.Courses.First(c => c.Name == "Fundamentos de SQL y bases de datos");
@@ -374,13 +304,6 @@ public static class DbInitializer
         var peopleCourse = context.Courses.First(c => c.Name == "Primeros pasos en la gestión de personas");
         var historyCourse = context.Courses.First(c => c.Name == "Historia de España en movimiento");
         var webCourse = context.Courses.First(c => c.Name == "Interfaces web con componentes modernos");
-        var pythonCourse = context.Courses.First(c => c.Name == "Programación con Python desde cero");
-        var networksCourse = context.Courses.First(c => c.Name == "Redes y administración de sistemas");
-        var dotnetWebCourse = context.Courses.First(c => c.Name == "Desarrollo web con C# y .NET");
-        var fisicaCourseDb = context.Courses.First(c => c.Name == "Física Avanzada para la Universidad");
-        var matesCourseDb = context.Courses.First(c => c.Name == "Matemáticas Avanzadas para la Universidad");
-        var cursoPrueba1Db = context.Courses.First(c => c.Name == "Curso de prueba 1");
-        var cursoPrueba2Db = context.Courses.First(c => c.Name == "Curso de prueba 2");
 
         if (!context.Lessons.Any())
         {
@@ -394,33 +317,8 @@ public static class DbInitializer
             var englishA1 = context.Classrooms.First(c => c.Name == "English A1");
             var historiaModerna = context.Classrooms.First(c => c.Name == "Historia Moderna");
             var aulaVirtualEso = context.Classrooms.First(c => c.Name == "Aula Virtual ESO");
-            var aulaProgramacion = context.Classrooms.First(c => c.Name == "Aula de Programación");
-            var laboratorioRedes = context.Classrooms.First(c => c.Name == "Laboratorio de Redes");
-            var laboratorioSistemas = context.Classrooms.First(c => c.Name == "Laboratorio de Sistemas");
-
-            // Zona horaria de España (UTC+1 en invierno) para convertir fechas fijas del 18/12 a UTC
-            var tzSpain = TimeZoneInfo.FindSystemTimeZoneById("Romance Standard Time");
-            var fechaLeccion18Local = new DateTime(2026, 12, 18, 19, 0, 0);
-            var fechaLeccion18Utc = TimeZoneInfo.ConvertTimeToUtc(fechaLeccion18Local, tzSpain);
-            var fechaLeccion19Local = new DateTime(2026, 12, 19, 15, 0, 0);
-            var fechaLeccion19Utc = TimeZoneInfo.ConvertTimeToUtc(fechaLeccion19Local, tzSpain);
 
             context.Lessons.AddRange(
-                // Programación con Python: fundamentos y práctica de resolución de problemas.
-                new Lesson { Name = "Variables y tipos de datos", Description = "Declaración de variables y uso de tipos numéricos, texto y booleanos.", StartDate = new DateTime(2026, 11, 9, 18, 0, 0), EndDate = new DateTime(2026, 11, 9, 20, 0, 0), CourseId = pythonCourse.Id, ClassroomId = aulaProgramacion.Id },
-                new Lesson { Name = "Condiciones y bucles", Description = "Control del flujo del programa con condicionales e iteraciones.", StartDate = new DateTime(2026, 11, 16, 18, 0, 0), EndDate = new DateTime(2026, 11, 16, 20, 0, 0), CourseId = pythonCourse.Id, ClassroomId = aulaProgramacion.Id },
-                new Lesson { Name = "Funciones y módulos", Description = "Organización del código en funciones y módulos reutilizables.", StartDate = new DateTime(2026, 11, 23, 18, 0, 0), EndDate = new DateTime(2026, 11, 23, 20, 0, 0), CourseId = pythonCourse.Id, ClassroomId = aulaProgramacion.Id },
-
-                // Redes y administración de sistemas.
-                new Lesson { Name = "Direcciones IP y subredes", Description = "Direccionamiento IPv4 y división de redes en subredes.", StartDate = new DateTime(2027, 1, 13, 18, 0, 0), EndDate = new DateTime(2027, 1, 13, 20, 0, 0), CourseId = networksCourse.Id, ClassroomId = laboratorioRedes.Id },
-                new Lesson { Name = "Enrutamiento y servicios de red", Description = "Principios de enrutamiento y configuración de servicios de red.", StartDate = new DateTime(2027, 1, 20, 18, 0, 0), EndDate = new DateTime(2027, 1, 20, 20, 0, 0), CourseId = networksCourse.Id, ClassroomId = laboratorioRedes.Id },
-                new Lesson { Name = "Usuarios y permisos en Linux", Description = "Gestión de usuarios, grupos y permisos básicos del sistema.", StartDate = new DateTime(2027, 1, 27, 18, 0, 0), EndDate = new DateTime(2027, 1, 27, 20, 0, 0), CourseId = networksCourse.Id, ClassroomId = laboratorioSistemas.Id },
-
-                // Desarrollo web con C# y .NET.
-                new Lesson { Name = "Fundamentos de ASP.NET Core", Description = "Estructura de una aplicación web y ciclo de vida de una petición.", StartDate = new DateTime(2027, 3, 8, 18, 0, 0), EndDate = new DateTime(2027, 3, 8, 20, 0, 0), CourseId = dotnetWebCourse.Id, ClassroomId = laboratorioSistemas.Id },
-                new Lesson { Name = "Rutas, controladores y vistas", Description = "Construcción de páginas web con controladores y vistas Razor.", StartDate = new DateTime(2027, 3, 15, 18, 0, 0), EndDate = new DateTime(2027, 3, 15, 20, 0, 0), CourseId = dotnetWebCourse.Id, ClassroomId = laboratorioSistemas.Id },
-                new Lesson { Name = "Acceso a datos con Entity Framework Core", Description = "Persistencia de datos y consultas con Entity Framework Core.", StartDate = new DateTime(2027, 3, 22, 18, 0, 0), EndDate = new DateTime(2027, 3, 22, 20, 0, 0), CourseId = dotnetWebCourse.Id, ClassroomId = laboratorioSistemas.Id },
-
                 // Excel aplicado a recursos humanos: curso finalizado, lunes de 18:00 a 20:00.
                 new Lesson { Name = "Fórmulas y funciones básicas", Description = "Sumas, promedios y funciones condicionales aplicadas a plantillas.", StartDate = new DateTime(2026, 9, 14, 18, 0, 0), EndDate = new DateTime(2026, 9, 14, 20, 0, 0), CourseId = excelCourse.Id, ClassroomId = primerAnio.Id },
                 new Lesson { Name = "Tablas dinámicas", Description = "Resumen de ausencias y costes por departamento.", StartDate = new DateTime(2026, 9, 21, 18, 0, 0), EndDate = new DateTime(2026, 9, 21, 20, 0, 0), CourseId = excelCourse.Id, ClassroomId = primerAnio.Id },
@@ -459,10 +357,7 @@ public static class DbInitializer
 
                 // Interfaces web con componentes modernos: empieza la semana que viene (martes de 10:00 a 12:00).
                 new Lesson { Name = "Componentes y plantillas", Description = "Qué es un componente y cómo se reutiliza.", StartDate = new DateTime(2026, 11, 10, 10, 0, 0), EndDate = new DateTime(2026, 11, 10, 12, 0, 0), CourseId = webCourse.Id, ClassroomId = angularLab.Id },
-                new Lesson { Name = "Estado y eventos", Description = "Cómo reacciona un componente a las acciones del usuario.", StartDate = new DateTime(2026, 11, 17, 10, 0, 0), EndDate = new DateTime(2026, 11, 17, 12, 0, 0), CourseId = webCourse.Id, ClassroomId = angularLab.Id },
-                new Lesson { Name = "Mecánica Clásica", Description = "Leyes de Newton, movimiento y fuerzas.", StartDate = fechaLeccion18Utc, EndDate = fechaLeccion18Utc.AddHours(2), CourseId = fisicaCourseDb.Id, ClassroomId = netAdvanced.Id },
-                new Lesson { Name = "Cálculo Multivariable", Description = "Integrales dobles, triples y campos vectores.", StartDate = fechaLeccion19Utc, EndDate = fechaLeccion19Utc.AddHours(2), CourseId = matesCourseDb.Id, ClassroomId = angularLab.Id },
-                new Lesson { Name = "Lección de prueba 1", Description = "Lección creada 3 horas después del arranque del servidor.", StartDate = ahora.AddHours(3), EndDate = ahora.AddHours(5), CourseId = cursoPrueba1Db.Id }
+                new Lesson { Name = "Estado y eventos", Description = "Cómo reacciona un componente a las acciones del usuario.", StartDate = new DateTime(2026, 11, 17, 10, 0, 0), EndDate = new DateTime(2026, 11, 17, 12, 0, 0), CourseId = webCourse.Id, ClassroomId = angularLab.Id }
             );
 
             context.SaveChanges();
@@ -494,22 +389,6 @@ public static class DbInitializer
                 new Enrollment { StudentId = student3.Id, CourseId = historyCourse.Id, EnrolledAt = new DateTime(2026, 11, 4, 8, 30, 0), IsPaid = false, Status = EnrollmentStatus.Pending },
 
                 new Enrollment { StudentId = student2.Id, CourseId = webCourse.Id, EnrolledAt = new DateTime(2026, 11, 4, 20, 0, 0), IsPaid = false, Status = EnrollmentStatus.Pending }
-            );
-
-            // Matrículas de los 3 alumnos al curso de Física Avanzada (para ver los exámenes)
-            var fisicaCourseForEnrollment = context.Courses.First(c => c.Name == "Física Avanzada para la Universidad");
-            context.Enrollments.AddRange(
-                new Enrollment { StudentId = student1.Id, CourseId = fisicaCourseForEnrollment.Id, EnrolledAt = new DateTime(2026, 11, 1, 10, 0, 0), IsPaid = true, Status = EnrollmentStatus.Active },
-                new Enrollment { StudentId = student2.Id, CourseId = fisicaCourseForEnrollment.Id, EnrolledAt = new DateTime(2026, 11, 2, 12, 0, 0), IsPaid = true, Status = EnrollmentStatus.Active },
-                new Enrollment { StudentId = student3.Id, CourseId = fisicaCourseForEnrollment.Id, EnrolledAt = new DateTime(2026, 11, 3, 9, 0, 0), IsPaid = true, Status = EnrollmentStatus.Active }
-            );
-
-            // Matrículas de los 3 alumnos al Curso de prueba 1 (para ver el examen de prueba)
-            var cursoPrueba1ForEnrollment = context.Courses.First(c => c.Name == "Curso de prueba 1");
-            context.Enrollments.AddRange(
-                new Enrollment { StudentId = student1.Id, CourseId = cursoPrueba1ForEnrollment.Id, EnrolledAt = new DateTime(2026, 11, 1, 11, 0, 0), IsPaid = true, Status = EnrollmentStatus.Active },
-                new Enrollment { StudentId = student2.Id, CourseId = cursoPrueba1ForEnrollment.Id, EnrolledAt = new DateTime(2026, 11, 2, 13, 0, 0), IsPaid = true, Status = EnrollmentStatus.Active },
-                new Enrollment { StudentId = student3.Id, CourseId = cursoPrueba1ForEnrollment.Id, EnrolledAt = new DateTime(2026, 11, 3, 10, 0, 0), IsPaid = true, Status = EnrollmentStatus.Active }
             );
 
             context.SaveChanges();
@@ -553,8 +432,8 @@ public static class DbInitializer
         {
             var exam1 = new Exam
             {
-                Title = "Examen de Gestión de Personas",
-                Description = "Examen sobre gestión de personas, selección, acogida y desarrollo profesional.",
+                Title = "Examen de Prueba 1",
+                Description = "Examen tipo test sobre conceptos básicos.",
                 CourseId = peopleCourse.Id,
                 TeacherId = teacher2.Id,
                 IsActive = true,
@@ -563,8 +442,8 @@ public static class DbInitializer
             };
             var exam2 = new Exam
             {
-                Title = "Examen de Historia de España",
-                Description = "Examen sobre historia de España desde la antigüedad hasta la actualidad.",
+                Title = "Examen de Prueba 2",
+                Description = "Segundo examen tipo test con preguntas variadas.",
                 CourseId = historyCourse.Id,
                 TeacherId = teacher2.Id,
                 IsActive = true,
@@ -575,82 +454,8 @@ public static class DbInitializer
             context.Exams.AddRange(exam1, exam2);
             context.SaveChanges();
 
-            // Examen para fecha de presentacion (fechas fijas del 18/12, hora España a UTC)
-            var ahoraExams = DateTime.UtcNow;
-            var tzSpainExams = TimeZoneInfo.FindSystemTimeZoneById("Romance Standard Time");
-            var fechaAperturaExamenLocal = new DateTime(2026, 12, 18, 1, 0, 0);
-            var fechaAperturaExamenUtc = TimeZoneInfo.ConvertTimeToUtc(fechaAperturaExamenLocal, tzSpainExams);
-            var fechaCierreExamenLocal = new DateTime(2026, 12, 19, 23, 59, 59);
-            var fechaCierreExamenUtc = TimeZoneInfo.ConvertTimeToUtc(fechaCierreExamenLocal, tzSpainExams);
-
-            var examenFisica = new Exam
-            {
-                Title = "Mecánica Cuántica - Examen",
-                Description = "Examen teórico de mecánica cuántica.",
-                CourseId = fisicaCourseDb.Id,
-                TeacherId = teacher2.Id,
-                IsActive = true,
-                CreatedAt = DateTime.UtcNow,
-                FechaApertura = fechaAperturaExamenUtc,
-                FechaCierre = fechaCierreExamenUtc,
-                MaxIntentos = 3,
-                ImageFileName = "placeholder3.jpg"
-            };
-
-            // Examen de prueba (fechas relativas al arranque: 3h antes y 3h después)
-            var examenPrueba = new Exam
-            {
-                Title = "Examen de prueba 1",
-                Description = "Examen creado con fechas relativas al arranque (3h antes y 3h después).",
-                CourseId = cursoPrueba1Db.Id,
-                TeacherId = teacher1.Id,
-                IsActive = true,
-                CreatedAt = DateTime.UtcNow,
-                FechaApertura = ahoraExams.AddHours(-3),
-                FechaCierre = ahoraExams.AddHours(3),
-                MaxIntentos = 3,
-                ImageFileName = "placeholder4.jpg"
-            };
-
-            context.Exams.AddRange(examenFisica, examenPrueba);
-            context.SaveChanges();
-
-            // Preguntas del examen tipo test
             context.Questions.AddRange(
-                new Question
-                {
-                    Text = "¿Cuál es la ecuación de Schrödinger dependiente del tiempo para una partícula sin espín en un potencial V(x)?",
-                    Option1 = "iℏ ∂ψ/∂t = -ℏ²/2m ∇²ψ + V(x)ψ",
-                    Option2 = "∂²ψ/∂x² + (2m/ℏ²)(E - V)ψ = 0",
-                    Option3 = "Δx Δp ≥ ℏ/2",
-                    Option4 = "H|ψ⟩ = E|ψ⟩",
-                    CorrectOption = 1,
-                    ExamId = examenFisica.Id
-                },
-                new Question
-                {
-                    Text = "¿Qué relación se cumple entre la incertidumbre en posición (Δx) y momento (Δp) según el principio de incertidumbre de Heisenberg?",
-                    Option1 = "Δx + Δp ≥ h",
-                    Option2 = "Δx Δp ≤ ℏ/2",
-                    Option3 = "Δx Δp = ℏ",
-                    Option4 = "Δx Δp ≥ ℏ/2",
-                    CorrectOption = 4,
-                    ExamId = examenFisica.Id
-                },
-                new Question
-                {
-                    Text = "¿Qué matrices representan el operador de espín para una partícula de espín 1/2?",
-                    Option1 = "Matrices de Gell-Mann",
-                    Option2 = "Matrices de Pauli",
-                    Option3 = "Matrices de Dirac",
-                    Option4 = "Matrices de Hamilton",
-                    CorrectOption = 2,
-                    ExamId = examenFisica.Id
-                }
-            );
-
-            // Preguntas del examen de prueba 1
-            context.Questions.AddRange(
+                // Preguntas del examen 1
                 new Question
                 {
                     Text = "¿Cuál es la capital de Francia?",
@@ -659,7 +464,7 @@ public static class DbInitializer
                     Option3 = "Berlín",
                     Option4 = "Roma",
                     CorrectOption = 2,
-                    ExamId = examenPrueba.Id
+                    ExamId = exam1.Id
                 },
                 new Question
                 {
@@ -669,7 +474,7 @@ public static class DbInitializer
                     Option3 = "5",
                     Option4 = "6",
                     CorrectOption = 2,
-                    ExamId = examenPrueba.Id
+                    ExamId = exam1.Id
                 },
                 new Question
                 {
@@ -679,73 +484,37 @@ public static class DbInitializer
                     Option3 = "Julio Cortázar",
                     Option4 = "Jorge Luis Borges",
                     CorrectOption = 1,
-                    ExamId = examenPrueba.Id
-                }
-            );
-
-            context.SaveChanges();
-
-            context.Questions.AddRange(
-                // Preguntas del examen 1
-                new Question
-                {
-                    Text = "¿Cuál es el objetivo principal de un proceso de selección de personal?",
-                    Option1 = "Contratar al candidato más barato",
-                    Option2 = "Encontrar al candidato más adecuado para el puesto y la empresa",
-                    Option3 = "Cubrir la vacante lo más rápido posible",
-                    Option4 = "Reducir el número de empleados",
-                    CorrectOption = 2,
                     ExamId = exam1.Id
                 },
+                // Preguntas del examen 2
                 new Question
                 {
-                    Text = "¿Qué es la acogida (onboarding) de un nuevo empleado?",
-                    Option1 = "Entregar el contrato de trabajo",
-                    Option2 = "El proceso de integración del nuevo empleado en la empresa y su puesto",
-                    Option3 = "Realizar la entrevista final",
-                    Option4 = "Darle el alta en la seguridad social",
-                    CorrectOption = 2,
-                    ExamId = exam1.Id
-                },
-                new Question
-                {
-                    Text = "¿Qué es un plan de desarrollo profesional?",
-                    Option1 = "Un calendario de vacaciones",
-                    Option2 = "Un documento que define los objetivos de carrera y formación de un empleado",
-                    Option3 = "Una lista de sanciones disciplinarias",
-                    Option4 = "Un cálculo de nómina",
-                    CorrectOption = 2,
-                    ExamId = exam1.Id
-                },
-                        // Preguntas del examen 2
-                new Question
-                {
-                    Text = "¿En qué año comenzó la Guerra Civil Española?",
-                    Option1 = "1931",
-                    Option2 = "1936",
-                    Option3 = "1939",
-                    Option4 = "1945",
+                    Text = "¿Qué planeta es conocido como el planeta rojo?",
+                    Option1 = "Tierra",
+                    Option2 = "Marte",
+                    Option3 = "Júpiter",
+                    Option4 = "Venus",
                     CorrectOption = 2,
                     ExamId = exam2.Id
                 },
                 new Question
                 {
-                    Text = "¿Quién fue el primer rey de la dinastía borbónica en España?",
-                    Option1 = "Carlos I",
-                    Option2 = "Felipe V",
-                    Option3 = "Fernando VI",
-                    Option4 = "Carlos III",
+                    Text = "¿En qué año llegó el hombre a la Luna?",
+                    Option1 = "1965",
+                    Option2 = "1969",
+                    Option3 = "1972",
+                    Option4 = "1959",
                     CorrectOption = 2,
                     ExamId = exam2.Id
                 },
                 new Question
                 {
-                    Text = "¿Qué evento marcó el inicio de la Reconquista?",
-                    Option1 = "La batalla de Covadonga",
-                    Option2 = "La toma de Granada",
-                    Option3 = "La batalla de las Navas de Tolosa",
-                    Option4 = "La conquista de Toledo",
-                    CorrectOption = 1,
+                    Text = "¿Cuál es el océano más grande del mundo?",
+                    Option1 = "Atlántico",
+                    Option2 = "Índico",
+                    Option3 = "Pacífico",
+                    Option4 = "Ártico",
+                    CorrectOption = 3,
                     ExamId = exam2.Id
                 }
             );
@@ -758,8 +527,8 @@ public static class DbInitializer
         {
             var examClosed1 = new Exam
             {
-                Title = "Examen Final de ASP.NET Core MVC",
-                Description = "Examen final del primer trimestre de ASP.NET Core MVC.",
+                Title = "Examen Final de Matemáticas",
+                Description = "Examen final del primer trimestre de matemáticas.",
                 CourseId = aspnetCourse.Id,
                 TeacherId = teacher2.Id,
                 IsActive = false,
@@ -786,35 +555,35 @@ public static class DbInitializer
             context.Exams.AddRange(examClosed1, examClosed2);
             context.SaveChanges();
 
-            // Preguntas del examen 1 (ASP.NET Core MVC)
+            // Preguntas del examen 1 (Matemáticas)
             context.Questions.AddRange(
                 new Question
                 {
-                    Text = "¿Qué atributo se usa para definir una acción que responde a peticiones HTTP GET en ASP.NET Core MVC?",
-                    Option1 = "[HttpPost]",
-                    Option2 = "[HttpGet]",
-                    Option3 = "[HttpPut]",
-                    Option4 = "[HttpDelete]",
+                    Text = "¿Cuánto es 7 × 8?",
+                    Option1 = "54",
+                    Option2 = "56",
+                    Option3 = "64",
+                    Option4 = "72",
                     CorrectOption = 2,
                     ExamId = examClosed1.Id
                 },
                 new Question
                 {
-                    Text = "¿Qué es un ViewModel en ASP.NET Core MVC?",
-                    Option1 = "Una clase que representa datos para la vista",
-                    Option2 = "Una clase que representa la base de datos",
-                    Option3 = "Una clase que representa el controlador",
-                    Option4 = "Una clase que representa la ruta",
+                    Text = "¿Cuál es el valor de π (pi) aproximado?",
+                    Option1 = "3.14",
+                    Option2 = "3.16",
+                    Option3 = "3.18",
+                    Option4 = "3.20",
                     CorrectOption = 1,
                     ExamId = examClosed1.Id
                 },
                 new Question
                 {
-                    Text = "¿Qué middleware permite el uso de controladores y vistas en ASP.NET Core MVC?",
-                    Option1 = "app.UseAuthentication()",
-                    Option2 = "app.UseAuthorization()",
-                    Option3 = "app.MapControllers()",
-                    Option4 = "app.MapRazorPages()",
+                    Text = "¿Cuál es la raíz cuadrada de 144?",
+                    Option1 = "10",
+                    Option2 = "11",
+                    Option3 = "12",
+                    Option4 = "13",
                     CorrectOption = 3,
                     ExamId = examClosed1.Id
                 });
@@ -872,7 +641,7 @@ public static class DbInitializer
                 new ExamAnswer
                 {
                     ExamAttemptId = exam1Attempt1.Id,
-                    QuestionId = context.Questions.First(q => q.ExamId == examClosed1.Id && q.Text == "¿Qué atributo se usa para definir una acción que responde a peticiones HTTP GET en ASP.NET Core MVC?").Id,
+                    QuestionId = context.Questions.First(q => q.ExamId == examClosed1.Id && q.Text == "¿Cuánto es 7 × 8?").Id,
                     SelectedOption = 2,
                     IsCorrect = true,
                     ComentarioAlumno = null
@@ -880,7 +649,7 @@ public static class DbInitializer
                 new ExamAnswer
                 {
                     ExamAttemptId = exam1Attempt1.Id,
-                    QuestionId = context.Questions.First(q => q.ExamId == examClosed1.Id && q.Text == "¿Qué es un ViewModel en ASP.NET Core MVC?").Id,
+                    QuestionId = context.Questions.First(q => q.ExamId == examClosed1.Id && q.Text == "¿Cuál es el valor de π (pi) aproximado?").Id,
                     SelectedOption = 1,
                     IsCorrect = true,
                     ComentarioAlumno = null
@@ -888,10 +657,10 @@ public static class DbInitializer
                 new ExamAnswer
                 {
                     ExamAttemptId = exam1Attempt1.Id,
-                    QuestionId = context.Questions.First(q => q.ExamId == examClosed1.Id && q.Text == "¿Qué middleware permite el uso de controladores y vistas en ASP.NET Core MVC?").Id,
+                    QuestionId = context.Questions.First(q => q.ExamId == examClosed1.Id && q.Text == "¿Cuál es la raíz cuadrada de 144?").Id,
                     SelectedOption = 4,
                     IsCorrect = false,
-                    ComentarioAlumno = "Confundí la configuración MVC con Razor Pages."
+                    ComentarioAlumno = "Creí que era 13"
                 }
             );
 
@@ -912,7 +681,7 @@ public static class DbInitializer
                 new ExamAnswer
                 {
                     ExamAttemptId = exam1Attempt2.Id,
-                    QuestionId = context.Questions.First(q => q.ExamId == examClosed1.Id && q.Text == "¿Qué atributo se usa para definir una acción que responde a peticiones HTTP GET en ASP.NET Core MVC?").Id,
+                    QuestionId = context.Questions.First(q => q.ExamId == examClosed1.Id && q.Text == "¿Cuánto es 7 × 8?").Id,
                     SelectedOption = 1,
                     IsCorrect = false,
                     ComentarioAlumno = null
@@ -920,15 +689,15 @@ public static class DbInitializer
                 new ExamAnswer
                 {
                     ExamAttemptId = exam1Attempt2.Id,
-                    QuestionId = context.Questions.First(q => q.ExamId == examClosed1.Id && q.Text == "¿Qué es un ViewModel en ASP.NET Core MVC?").Id,
-                    SelectedOption = 1,
-                    IsCorrect = true,
+                    QuestionId = context.Questions.First(q => q.ExamId == examClosed1.Id && q.Text == "¿Cuál es el valor de π (pi) aproximado?").Id,
+                    SelectedOption = 2,
+                    IsCorrect = false,
                     ComentarioAlumno = null
                 },
                 new ExamAnswer
                 {
                     ExamAttemptId = exam1Attempt2.Id,
-                    QuestionId = context.Questions.First(q => q.ExamId == examClosed1.Id && q.Text == "¿Qué middleware permite el uso de controladores y vistas en ASP.NET Core MVC?").Id,
+                    QuestionId = context.Questions.First(q => q.ExamId == examClosed1.Id && q.Text == "¿Cuál es la raíz cuadrada de 144?").Id,
                     SelectedOption = 2,
                     IsCorrect = false,
                     ComentarioAlumno = null
@@ -953,7 +722,7 @@ public static class DbInitializer
                 new ExamAnswer
                 {
                     ExamAttemptId = exam1Attempt3.Id,
-                    QuestionId = context.Questions.First(q => q.ExamId == examClosed1.Id && q.Text == "¿Qué atributo se usa para definir una acción que responde a peticiones HTTP GET en ASP.NET Core MVC?").Id,
+                    QuestionId = context.Questions.First(q => q.ExamId == examClosed1.Id && q.Text == "¿Cuánto es 7 × 8?").Id,
                     SelectedOption = 2,
                     IsCorrect = true,
                     ComentarioAlumno = null
@@ -961,7 +730,7 @@ public static class DbInitializer
                 new ExamAnswer
                 {
                     ExamAttemptId = exam1Attempt3.Id,
-                    QuestionId = context.Questions.First(q => q.ExamId == examClosed1.Id && q.Text == "¿Qué es un ViewModel en ASP.NET Core MVC?").Id,
+                    QuestionId = context.Questions.First(q => q.ExamId == examClosed1.Id && q.Text == "¿Cuál es el valor de π (pi) aproximado?").Id,
                     SelectedOption = 1,
                     IsCorrect = true,
                     ComentarioAlumno = null
@@ -969,7 +738,7 @@ public static class DbInitializer
                 new ExamAnswer
                 {
                     ExamAttemptId = exam1Attempt3.Id,
-                    QuestionId = context.Questions.First(q => q.ExamId == examClosed1.Id && q.Text == "¿Qué middleware permite el uso de controladores y vistas en ASP.NET Core MVC?").Id,
+                    QuestionId = context.Questions.First(q => q.ExamId == examClosed1.Id && q.Text == "¿Cuál es la raíz cuadrada de 144?").Id,
                     SelectedOption = 3,
                     IsCorrect = true,
                     ComentarioAlumno = null
