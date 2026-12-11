@@ -4,9 +4,21 @@
 }
 
 <div class="row justify-content-center">
-    <div class="col-md-8 col-lg-5">
-        <div class="card shadow-sm">
-            <div class="card-body p-4">
+    <div class="col-lg-10 col-xl-9">
+        <div class="card shadow-sm uiux-auth">
+            <div class="row g-0">
+            <div class="col-md-5 uiux-auth-brand">
+                <img src="~/images/brand/logo-mark.svg" alt="" width="56" height="56" class="mb-4" />
+                <h2 class="h3 mb-3">Te damos la bienvenida al campus</h2>
+                <p class="mb-4">Centros de formación, cursos, exámenes y notas en un solo lugar.</p>
+                <ul class="list-unstyled mb-0 small">
+                    <li><i class="fa-solid fa-building-columns"></i> Centros y aulas de toda España</li>
+                    <li><i class="fa-solid fa-book-open"></i> Cursos por niveles y matrículas</li>
+                    <li><i class="fa-solid fa-graduation-cap"></i> Exámenes, notas y asistencias</li>
+                </ul>
+            </div>
+            <div class="col-md-7">
+            <div class="card-body p-4 p-lg-5">
                 <h1 class="h3 mb-3">Iniciar sesión</h1>
                 @if (Model.ShowLoggedOutMessage)
                 {
@@ -21,7 +33,7 @@
                         <span asp-validation-for="Username" class="text-danger"></span>
                     </div>
                     <div class="mb-3">
-                        <label asp-for="Password" class="form-label"></label>
+                        <label asp-for="Password" class="form-label">Contraseña</label>
                         <input asp-for="Password" class="form-control" autocomplete="current-password" />
                         <span asp-validation-for="Password" class="text-danger"></span>
                     </div>
@@ -32,6 +44,8 @@
                     <button class="btn btn-primary w-100" type="submit">Entrar</button>
                 </form>
                 <p class="small text-secondary mt-3 mb-0">¿No tienes cuenta? <a asp-action="Register">Regístrate</a>.</p>
+            </div>
+            </div>
             </div>
         </div>
     </div>

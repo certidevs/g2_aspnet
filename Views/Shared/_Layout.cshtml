@@ -42,13 +42,15 @@
     <link rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Nunito+Sans:wght@400;600;700;800&display=swap" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/uiux.css" asp-append-version="true" />
+    <link rel="icon" type="image/svg+xml" href="~/images/brand/favicon.svg" />
 </head>
 
 <body class="d-flex flex-column min-vh-100 @(User.Identity?.IsAuthenticated == true && User.IsInRole(RoleNames.Student) ? "role-student" : "") @(User.Identity?.IsAuthenticated == true && User.IsInRole(RoleNames.Teacher) ? "role-teacher" : "")">
     <header class="border-bottom">
-        <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <nav class="navbar navbar-expand-lg uiux-navbar">
             <div class="container">
-                <a class="navbar-brand fw-semibold" asp-controller="Home" asp-action="Index">AcademyNET</a>
+                <a class="navbar-brand fw-semibold uiux-brand" asp-controller="Home" asp-action="Index"><img src="~/images/brand/logo-mark.svg" alt="" width="36" height="36" /><span>Academy<span class="uiux-brand-net">NET</span></span></a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
                         aria-controls="mainNav" aria-expanded="false" aria-label="Mostrar navegación">
                     <span class="navbar-toggler-icon"></span>
@@ -63,14 +65,14 @@
                                                             asp-action="Index">@(User.IsInRole(RoleNames.Teacher) ? "Mis cursos" : "Cursos")</a></li>
                                 @if (User.IsInRole(RoleNames.Teacher))
                                 {
-                                    <li><a class="dropdown-item" asp-controller="Students" asp-action="Index">Mis alumnos</a></li>
+                                    <li class="nav-item"><a class='@NavClass("Students")' asp-controller="Students" asp-action="Index">Mis alumnos</a></li>
                                 }
                                     @if (User.Identity?.IsAuthenticated == true)
                                     {
                                         <li class="nav-item"><a class='@NavClass("Enrollments")' asp-controller="Enrollments"
                                                                     asp-action="Index">Mis matrículas</a></li>
                                             <li class="nav-item"><a class='@NavClass("Exams")' asp-controller="Exams"
-                                                                        asp-action="Index">Examenes</a></li>
+                                                                        asp-action="Index">Exámenes</a></li>
                                                 <li class="nav-item"><a class='@NavClass("Grades")' asp-controller="Grades"
                                                                             asp-action="Index">Notas</a></li>
                                                     <li class="nav-item dropdown">
@@ -147,7 +149,7 @@
                                                     </nav>
                                                 </header>
 
-                                                <main class="container py-4 flex-grow-1">
+                                                <main class="container py-4 flex-grow-1" data-section="@activeController">
                                                     @if (TempData["Message"] is string message)
                                                     {
                                                         <div class="alert alert-success alert-dismissible fade show" role="alert">
@@ -165,8 +167,21 @@
                                                     @RenderBody()
                                                 </main>
 
-                                                <footer class="border-top py-3 text-secondary">
-                                                    <div class="container">AcademyNET · Curso ASP.NET Core · .NET 10 · EF Core · SQLite</div>
+                                                <footer class="uiux-footer">
+                                                    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+                                                        <div class="d-flex align-items-center gap-3">
+                                                            <img src="~/images/brand/logo-mark.svg" alt="" width="40" height="40" />
+                                                            <div>
+                                                                <div class="uiux-footer-brand">Academy<span class="uiux-brand-net">NET</span></div>
+                                                                <div class="small">Centros, cursos, exámenes y notas en un mismo campus.</div>
+                                                            </div>
+                                                        </div>
+                                                        <nav class="uiux-footer-links small" aria-label="Enlaces del pie">
+                                                            <a asp-controller="Academy" asp-action="Index">Centros</a>
+                                                            <a asp-controller="Courses" asp-action="Index">Cursos</a>
+                                                            <span>© @DateTime.Now.Year AcademyNET · Grupo 2 · ASP.NET Core</span>
+                                                        </nav>
+                                                    </div>
                                                 </footer>
 
                                                 <script src="~/lib/jquery/dist/jquery.min.js"></script>
