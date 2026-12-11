@@ -5,12 +5,13 @@
 @{
     ViewData["Title"] = Model.Id == 0 ? "Nuevo centro" : "Editar centro";
 }
+@inject ImageStorage ImageStorage
 
 <h1>@ViewData["Title"]</h1>
 
 @* asp-action="Save" envía el formulario por POST a AcademyController.Save.
    El tag helper del form añade solo el token antifalsificación que Save comprueba. *@
-<form asp-action="Save" method="post" class="col-lg-8">
+<form asp-action="Save" method="post" enctype="multipart/form-data" class="col-lg-8">
     @* Muestra los errores que no pertenecen a un campo concreto. *@
     <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
 
@@ -50,11 +51,16 @@
         <span class="text-danger" asp-validation-for="Phone"></span>
     </div>
 
-    <button class="btn btn-primary" type="submit">Guardar</button>
-    <a class="btn btn-outline-secondary" asp-action="Index">Cancelar</a>
+    @* Añadir archivos. *@
+    <div class="">
+            <input asp-for="Portrait" class="form-control" accept="image/jpeg,image/png,image/gif,image/webp" />
+    </div>
+
+        <button class="btn btn-primary" type="submit">Guardar</button>
+        <a class="btn btn-outline-secondary" asp-action="Index">Cancelar</a>
 </form>
 
-@* Estos scripts hacen que los errores salgan al instante en el navegador, antes de enviar el formulario. *@
-@section Scripts {
-    <partial name="_ValidationScriptsPartial" />
-}
+    @* Estos scripts hacen que los errores salgan al instante en el navegador, antes de enviar el formulario. *@
+    @section Scripts {
+        <partial name="_ValidationScriptsPartial" />
+    }

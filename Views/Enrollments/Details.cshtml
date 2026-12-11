@@ -20,7 +20,10 @@
                 }
             </dd>
             <dt class="col-sm-3">Fecha de matrícula</dt>
-            <dd class="col-sm-9">@Model.EnrolledAt.ToString("dd/MM/yyyy HH:mm")</dd>
+            @{
+                var enrolledAtUtc = Model.EnrolledAt.ToString("o");
+            }
+<dd class="col-sm-9"><span data-utc="@enrolledAtUtc">@Model.EnrolledAt.ToString("dd/MM/yyyy HH:mm")</span></dd>
             <dt class="col-sm-3">Estado</dt>
             <dd class="col-sm-9">@Html.DisplayFor(m => m.Status)</dd>
             <dt class="col-sm-3">Pagada</dt>

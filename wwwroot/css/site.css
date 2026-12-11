@@ -13,42 +13,44 @@ h1, h2, h3, h4, h5, h6,
 }
 
 /* ==========================================================================
-   G2 · Academia — paleta índigo y dorado
+   G2 · Academia — paleta verde bosque y ámbar
    Bootstrap lleva el estilo base; aquí solo se sobrescriben sus variables.
    ========================================================================== */
 :root {
-  --g2-indigo: #4338A8;
-  --g2-indigo-deep: #2E2680;
-  --g2-indigo-night: #1D1759;
-  --g2-indigo-soft: #EEEBFF;
-  --g2-gold: #F5B700;
-  --g2-gold-deep: #C99700;
+  --g2-green-forest: #1b5e20;
+  --g2-green-forest-deep: #0d3d10;
+  --g2-green-teal: #00897b;
+  --g2-green-medium: #43a047;
+  --g2-green-soft: #E8F5E9;
 
-  --bs-primary: var(--g2-indigo);
-  --bs-primary-rgb: 67, 56, 168;
-  --bs-primary-text-emphasis: #2E2680;
-  --bs-primary-bg-subtle: var(--g2-indigo-soft);
-  --bs-primary-border-subtle: #C7C0F2;
-  --bs-warning: var(--g2-gold);
-  --bs-warning-rgb: 245, 183, 0;
-  --bs-link-color: var(--g2-indigo);
-  --bs-link-color-rgb: 67, 56, 168;
-  --bs-link-hover-color: var(--g2-indigo-deep);
-  --bs-link-hover-color-rgb: 46, 38, 128;
-  --bs-focus-ring-color: rgba(67, 56, 168, .3);
+  --g2-amber: #ffb300;
+  --g2-amber-deep: #e0a700;
+
+  --bs-primary: var(--g2-green-forest);
+  --bs-primary-rgb: 27, 94, 32;
+  --bs-primary-text-emphasis: #0d3d10;
+  --bs-primary-bg-subtle: var(--g2-green-soft);
+  --bs-primary-border-subtle: #C8E6C9;
+  --bs-warning: var(--g2-amber);
+  --bs-warning-rgb: 255, 179, 0;
+  --bs-link-color: var(--g2-green-forest);
+  --bs-link-color-rgb: 27, 94, 32;
+  --bs-link-hover-color: var(--g2-green-forest-deep);
+  --bs-link-hover-color-rgb: 13, 61, 16;
+  --bs-focus-ring-color: rgba(27, 94, 32, .3);
 }
 
 [data-bs-theme="dark"] {
-  --bs-primary: #8C82F0;
-  --bs-primary-rgb: 140, 130, 240;
-  --bs-primary-text-emphasis: #BDB6F7;
-  --bs-primary-bg-subtle: #1B173F;
-  --bs-primary-border-subtle: #3A3290;
-  --bs-link-color: #A39BF5;
-  --bs-link-color-rgb: 163, 155, 245;
-  --bs-link-hover-color: #C7C0F2;
-  --bs-link-hover-color-rgb: 199, 192, 242;
-  --g2-indigo-soft: #1B173F;
+  --bs-primary: #43a047;
+  --bs-primary-rgb: 67, 160, 71;
+  --bs-primary-text-emphasis: #A5D6A7;
+  --bs-primary-bg-subtle: #1B3120;
+  --bs-primary-border-subtle: #2E5B30;
+  --bs-link-color: #81C784;
+  --bs-link-color-rgb: 129, 199, 132;
+  --bs-link-hover-color: #C8E6C9;
+  --bs-link-hover-color-rgb: 200, 230, 201;
+  --g2-green-soft: #1B3120;
 }
 
 .avatar {
@@ -69,54 +71,54 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .btn-primary {
-  --bs-btn-bg: #4338A8;
-  --bs-btn-border-color: #4338A8;
-  --bs-btn-hover-bg: #2E2680;
-  --bs-btn-hover-border-color: #2E2680;
-  --bs-btn-active-bg: #1D1759;
-  --bs-btn-active-border-color: #1D1759;
-  --bs-btn-disabled-bg: #4338A8;
-  --bs-btn-disabled-border-color: #4338A8;
+  --bs-btn-bg: #1b5e20;
+  --bs-btn-border-color: #1b5e20;
+  --bs-btn-hover-bg: #0d3d10;
+  --bs-btn-hover-border-color: #0d3d10;
+  --bs-btn-active-bg: #0b370e;
+  --bs-btn-active-border-color: #0b370e;
+  --bs-btn-disabled-bg: #1b5e20;
+  --bs-btn-disabled-border-color: #1b5e20;
 }
 
 .btn-outline-primary {
-  --bs-btn-color: #4338A8;
-  --bs-btn-border-color: #4338A8;
-  --bs-btn-hover-bg: #4338A8;
-  --bs-btn-hover-border-color: #4338A8;
-  --bs-btn-active-bg: #2E2680;
-  --bs-btn-active-border-color: #2E2680;
+  --bs-btn-color: #1b5e20;
+  --bs-btn-border-color: #1b5e20;
+  --bs-btn-hover-bg: #1b5e20;
+  --bs-btn-hover-border-color: #1b5e20;
+  --bs-btn-active-bg: #0d3d10;
+  --bs-btn-active-border-color: #0d3d10;
 }
 
 [data-bs-theme="dark"] .btn-primary {
-  --bs-btn-bg: #6F63E0;
-  --bs-btn-border-color: #6F63E0;
-  --bs-btn-hover-bg: #8C82F0;
-  --bs-btn-hover-border-color: #8C82F0;
+  --bs-btn-bg: #43a047;
+  --bs-btn-border-color: #43a047;
+  --bs-btn-hover-bg: #66bb6a;
+  --bs-btn-hover-border-color: #66bb6a;
 }
 
 [data-bs-theme="dark"] .btn-outline-primary {
-  --bs-btn-color: #A39BF5;
-  --bs-btn-border-color: #8C82F0;
-  --bs-btn-hover-bg: #6F63E0;
-  --bs-btn-hover-border-color: #6F63E0;
+  --bs-btn-color: #81C784;
+  --bs-btn-border-color: #43a047;
+  --bs-btn-hover-bg: #43a047;
+  --bs-btn-hover-border-color: #43a047;
 }
 
 .btn-warning {
-  --bs-btn-color: #1D1759;
-  --bs-btn-bg: #F5B700;
-  --bs-btn-border-color: #F5B700;
-  --bs-btn-hover-color: #1D1759;
-  --bs-btn-hover-bg: #FFCB2E;
-  --bs-btn-hover-border-color: #FFCB2E;
-  --bs-btn-active-color: #1D1759;
-  --bs-btn-active-bg: #E0A700;
-  --bs-btn-active-border-color: #E0A700;
+  --bs-btn-color: #0d3d10;
+  --bs-btn-bg: #ffb300;
+  --bs-btn-border-color: #ffb300;
+  --bs-btn-hover-color: #0d3d10;
+  --bs-btn-hover-bg: #ffc107;
+  --bs-btn-hover-border-color: #ffc107;
+  --bs-btn-active-color: #0b370e;
+  --bs-btn-active-bg: #e0a700;
+  --bs-btn-active-border-color: #e0a700;
   font-weight: 700;
 }
 
 .navbar {
-  border-bottom: 3px solid var(--g2-gold);
+  border-bottom: 3px solid var(--g2-amber);
 }
 
 .navbar-brand {
@@ -131,9 +133,9 @@ h1, h2, h3, h4, h5, h6,
   overflow: hidden;
   padding-bottom: 6rem !important;
   background:
-    radial-gradient(circle at 15% 20%, rgba(245, 183, 0, .22), transparent 40%),
-    radial-gradient(circle at 85% 80%, rgba(140, 130, 240, .35), transparent 45%),
-    linear-gradient(135deg, var(--g2-indigo-night), var(--g2-indigo));
+    radial-gradient(circle at 15% 20%, rgba(255, 179, 0, .22), transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(67, 160, 71, .35), transparent 45%),
+    linear-gradient(135deg, var(--g2-green-forest-deep), var(--g2-green-forest));
 }
 
 .aula-lead {
@@ -142,7 +144,7 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .aula-gold {
-  color: var(--g2-gold);
+  color: var(--g2-amber);
 }
 
 .aula-pill {
@@ -155,7 +157,7 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .aula-pill .fa-star {
-  color: var(--g2-gold);
+  color: var(--g2-amber);
 }
 
 /* Iconos decorativos flotantes */
@@ -185,10 +187,64 @@ h1, h2, h3, h4, h5, h6,
   margin-top: -3.5rem;
 }
 
+/* Resumen de dashboard solapado sobre el hero */
+.aula-summary-overlap {
+  position: relative;
+  margin-top: -3.5rem;
+}
+
+/* Héroes diferenciados por rol */
+.aula-hero-teacher {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255, 179, 0, .22), transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(67, 160, 71, .35), transparent 45%),
+    linear-gradient(135deg, var(--g2-green-forest-deep), var(--g2-green-forest));
+}
+
+.aula-hero-student {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255, 179, 0, .22), transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(0, 137, 123, .35), transparent 45%),
+    linear-gradient(135deg, #00695c, var(--g2-green-teal));
+}
+
+/* Sobrescritura de colores primarios cuando el usuario logueado es estudiante */
+.role-student {
+  --bs-primary: #00897b;
+  --bs-primary-rgb: 0, 137, 123;
+  --bs-primary-text-emphasis: #004d40;
+  --bs-primary-bg-subtle: #E0F2F1;
+  --bs-primary-border-subtle: #B2DFDB;
+  --bs-link-color: #00897b;
+  --bs-link-hover-color: #00695c;
+  --bs-link-hover-color-rgb: 0, 105, 92;
+  --bs-focus-ring-color: rgba(0, 137, 123, .3);
+}
+
+.role-student .btn-primary {
+  --bs-btn-bg: #00897b;
+  --bs-btn-border-color: #00897b;
+  --bs-btn-hover-bg: #00695c;
+  --bs-btn-hover-border-color: #00695c;
+  --bs-btn-active-bg: #004d40;
+  --bs-btn-active-border-color: #004d40;
+  --bs-btn-disabled-bg: #00897b;
+  --bs-btn-disabled-border-color: #00897b;
+}
+
+.role-student .btn-outline-primary {
+  --bs-btn-color: #00897b;
+  --bs-btn-border-color: #00897b;
+  --bs-btn-hover-bg: #00897b;
+  --bs-btn-hover-border-color: #00897b;
+  --bs-btn-active-bg: #00695c;
+  --bs-btn-active-border-color: #00695c;
+}
+
 .aula-stat {
   border: 0;
-  border-bottom: 4px solid var(--g2-gold);
-  box-shadow: 0 .75rem 1.5rem rgba(29, 23, 89, .15);
+  border-bottom: 4px solid var(--g2-amber);
+  box-shadow: 0 .75rem 1.5rem rgba(27, 94, 32, .15);
 }
 
 .aula-stat-icon {
@@ -220,7 +276,12 @@ h1, h2, h3, h4, h5, h6,
 
 .aula-course:hover {
   transform: translateY(-4px);
-  box-shadow: 0 .85rem 1.75rem rgba(29, 23, 89, .15);
+  box-shadow: 0 .85rem 1.75rem rgba(27, 94, 32, .15);
+}
+
+/* Tarjeta con borde superior acentuado */
+.card-accent-top {
+  border-top: 4px solid var(--bs-primary) !important;
 }
 
 .aula-level {
@@ -247,8 +308,8 @@ h1, h2, h3, h4, h5, h6,
   width: 2.75rem;
   height: 2.75rem;
   border-radius: .75rem;
-  background-color: var(--g2-indigo);
-  color: var(--g2-gold);
+  background-color: var(--bs-primary);
+  color: var(--g2-amber);
   font-size: 1.1rem;
 }
 
@@ -261,12 +322,12 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .aula-level-card > i {
-  color: var(--g2-gold-deep);
+  color: var(--g2-amber-deep);
   font-size: 2rem;
 }
 
 .aula-level-card:hover {
-  border-color: var(--g2-gold);
+  border-color: var(--g2-amber);
   border-style: solid;
   background-color: var(--bs-primary-bg-subtle);
 }

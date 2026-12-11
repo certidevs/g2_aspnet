@@ -44,7 +44,7 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 
-<body class="d-flex flex-column min-vh-100">
+<body class="d-flex flex-column min-vh-100 @(User.Identity?.IsAuthenticated == true && User.IsInRole(RoleNames.Student) ? "role-student" : "") @(User.Identity?.IsAuthenticated == true && User.IsInRole(RoleNames.Teacher) ? "role-teacher" : "")">
     <header class="border-bottom">
         <nav class="navbar navbar-expand-lg bg-body-tertiary">
             <div class="container">

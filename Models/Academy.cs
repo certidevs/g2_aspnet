@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace G2AspNet.Models;
 
@@ -19,8 +20,10 @@ public class Academy
     public string City { get; set; } = string.Empty;
     [Phone(ErrorMessage = "Por favor ingrese un número de teléfono válido.")]
     public string? Phone { get; set; }
-    //public string? Location { get; set; }
 
     public List<Classroom> Classrooms { get; set; } = [];
     public List<Course> Courses { get; set; } = [];
+    [NotMapped]
+    public IFormFile? Portrait { get; set; }
+    public string? PortraitFileName { get; set; }
 }
