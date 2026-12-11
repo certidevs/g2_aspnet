@@ -1,0 +1,27 @@
+@model G2AspNet.ViewModels.Students.StudentNameViewModel
+@{ ViewData["Title"] = "Editar nombre del alumno"; }
+
+<h1 class="h2">Editar nombre del alumno</h1>
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <form asp-action="Edit" method="post">
+                    <input type="hidden" asp-for="Id" />
+                    <div class="mb-3">
+                        <label asp-for="DisplayName" class="form-label"></label>
+                        <input asp-for="DisplayName" class="form-control" />
+                        <span asp-validation-for="DisplayName" class="text-danger"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Guardar nombre</button>
+                    <a asp-action="Index" class="btn btn-outline-secondary ms-2">Volver</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

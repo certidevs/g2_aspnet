@@ -73,6 +73,11 @@
                                                                         asp-action="Index">Examenes</a></li>
                                                 <li class="nav-item"><a class='@NavClass("Grades")' asp-controller="Grades"
                                                                             asp-action="Index">Notas</a></li>
+                                    @if (User.IsInRole(RoleNames.Teacher))
+                                    {
+                                        <li class="nav-item"><a class='@NavClass("Students")' asp-controller="Students"
+                                                                    asp-action="Index">Mis alumnos</a></li>
+                                    }
                                                     <li class="nav-item dropdown">
                                                         <a class='@(inMoreMenu ? "nav-link dropdown-toggle active" : "nav-link dropdown-toggle")'
                                                            href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Más</a>
