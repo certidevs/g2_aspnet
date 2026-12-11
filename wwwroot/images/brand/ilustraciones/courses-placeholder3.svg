@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600">
+  <defs>
+    <linearGradient id="g6" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0f2f1"/><stop offset="1" stop-color="#b2dfdb"/></linearGradient>
+    <pattern id="p6" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2.2" fill="rgba(27,94,32,.09)"/></pattern>
+  </defs>
+  <rect width="1200" height="600" fill="url(#g6)"/>
+  <rect width="1200" height="600" fill="url(#p6)"/>
+  <circle cx="1040" cy="110" r="190" fill="#ffb300" opacity=".22"/>
+  <circle cx="140" cy="520" r="230" fill="#00897b" opacity=".18"/><g transform="translate(600 300) scale(.84) translate(-600 -300)">
+  <ellipse cx="600" cy="480" rx="300" ry="22" fill="#b2dfdb"/>
+  <circle cx="600" cy="300" r="150" fill="#00897b"/>
+  <path d="M520 190c30 30 10 60 40 80s70 0 70 40-40 40-30 80M700 200c-30 20-60 10-70 40s30 40 60 40 50 40 30 80" stroke="#81c784" stroke-width="26" fill="none" stroke-linecap="round" opacity=".9"/>
+  <ellipse cx="600" cy="300" rx="150" ry="150" fill="none" stroke="#0d3d10" stroke-width="8"/>
+  <path d="M600 450v30M540 486h120" stroke="#0d3d10" stroke-width="10" stroke-linecap="round"/>
+  <g><rect x="300" y="150" width="190" height="96" rx="22" fill="#ffffff"/><path d="M360 246l-10 34 40-34z" fill="#ffffff"/>
+  <text x="395" y="212" text-anchor="middle" font-family="Georgia, serif" font-size="44" font-weight="700" fill="#1b5e20">¡Hola!</text></g>
+  <g><rect x="720" y="210" width="190" height="96" rx="22" fill="#ffb300"/><path d="M850 306l10 34-40-34z" fill="#ffb300"/>
+  <text x="815" y="272" text-anchor="middle" font-family="Georgia, serif" font-size="44" font-weight="700" fill="#0d3d10">Aa</text></g></g></svg>

@@ -40,17 +40,20 @@ else
                     {
                         <img src="@Url.Content("~/uploads/courses/" + item.Course.ImageFileName)" alt="Foto del curso" class="card-img-top" style="height: 180px; object-fit: cover;" />
                     }
+                    else
+                    {
+                        <div class="uiux-cover" data-level="@item.Course.Level" aria-hidden="true"><i class="fa-solid fa-book-open"></i></div>
+                    }
                     <div class="card-body">
                         <h5 class="card-title">@item.Course.Name</h5>
                         <h6 class="card-subtitle mb-2 text-muted">@item.Course.Description</h6>
-                        <div class="mb-2">
-                            <strong>Nivel:</strong> @item.Course.Level<br />
-                            <strong>Precio:</strong> @item.Course.Price.ToString("C", System.Globalization.CultureInfo.GetCultureInfo("es-ES"))<br />
-                            <strong>Estado:</strong> @item.Course.Status
+                        <div class="d-flex flex-wrap gap-2 mb-3">
+                            <span class="badge aula-level"><i class="fa-solid fa-signal me-1"></i>@Html.DisplayFor(m => item.Course.Level)</span>
+                            <span class="badge uiux-status" data-status="@item.Course.Status">@Html.DisplayFor(m => item.Course.Status)</span>
                         </div>
-                        <div class="mb-2">
-                            <strong>Empieza:</strong> @item.Course.StartDate.ToString("dd/MM/yyyy")<br />
-                            <strong>Termina:</strong> @item.Course.EndDate.ToString("dd/MM/yyyy")
+                        <div class="d-flex flex-wrap justify-content-between align-items-end gap-2">
+                            <span class="small text-secondary"><i class="fa-regular fa-calendar me-1"></i>@item.Course.StartDate.ToString("dd/MM/yyyy") – @item.Course.EndDate.ToString("dd/MM/yyyy")</span>
+                            <span class="aula-price fw-bold fs-5">@item.Course.Price.ToString("C", System.Globalization.CultureInfo.GetCultureInfo("es-ES"))</span>
                         </div>
                     </div>
                     <div class="card-footer bg-transparent d-flex flex-wrap gap-2">
