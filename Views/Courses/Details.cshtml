@@ -19,6 +19,12 @@
         <a class="btn btn-primary" asp-action="Edit" asp-route-id="@Model.Id">Editar</a>
     </div>
 </div>
+@if (!string.IsNullOrEmpty(Model.ImageFileName))
+{
+    <div class="text-center mb-3">
+        <img src="@Url.Content("~/uploads/courses/" + Model.ImageFileName)" alt="Foto del curso" class="img-fluid" style="max-height: 250px; object-fit: cover; border-radius: 8px;" />
+    </div>
+}
 }
 @if (User.Identity?.IsAuthenticated != true)
 {

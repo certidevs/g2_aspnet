@@ -129,7 +129,10 @@ public class AcademyController(ApplicationDbContext context, ImageStorage images
             return View("Form", academy);
         }
 
-        if (academy.Id == 0)
+
+        var existing = await context.Academies.FindAsync(academy.Id);
+
+        if (existing == null)
         {
             // Guardar imagen si se subió, o asignar placeholder aleatorio fijo solo si no hay imagen ya
             if (image != null)
@@ -152,7 +155,6 @@ public class AcademyController(ApplicationDbContext context, ImageStorage images
         else
         {
             // Buscamos la fila real y copiamos los campos del formulario.
-            var existing = await context.Academies.FindAsync(academy.Id);
 
             if (existing == null)
             {

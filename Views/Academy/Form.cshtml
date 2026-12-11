@@ -3,6 +3,7 @@
 @{
     ViewData["Title"] = Model.Id == 0 ? "Nuevo centro" : "Editar centro";
 }
+@inject ImageStorage ImageStorage
 
 <h1>@ViewData["Title"]</h1>
 
@@ -76,7 +77,7 @@
     <a class="btn btn-outline-secondary" asp-action="Index">Cancelar</a>
 </form>
 
-@* Estos scripts hacen que los errores salgan al instante en el navegador, antes de enviar el formulario. *@
-@section Scripts {
-    <partial name="_ValidationScriptsPartial" />
-}
+    @* Estos scripts hacen que los errores salgan al instante en el navegador, antes de enviar el formulario. *@
+    @section Scripts {
+        <partial name="_ValidationScriptsPartial" />
+    }
