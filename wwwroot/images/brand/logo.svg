@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 64" width="300" height="64" role="img" aria-label="AcademyNET">
+  <g>
+  <rect width="64" height="64" rx="15" fill="#ffb300"/>
+  <path d="M10 42.5c7.5-3.2 15-2.6 22 2 7-4.6 14.5-5.2 22-2V55c-7.5-3.2-15-2.6-22 2-7-4.6-14.5-5.2-22-2z" fill="#1b5e20"/>
+  <path d="M32 44.5V57" stroke="#ffb300" stroke-width="2" stroke-linecap="round"/>
+  <path d="M32 9 55 18.5 32 28 9 18.5z" fill="#0d3d10"/>
+  <path d="M19 23v7.5c0 3.6 26 3.6 26 0V23l-13 5.4z" fill="#0d3d10"/>
+  <path d="M51 20v10" stroke="#0d3d10" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="51" cy="31.5" r="2.6" fill="#0d3d10"/>
+</g>
+  <text x="78" y="43" font-family="Merriweather, Georgia, serif" font-size="30" font-weight="900" fill="#1b5e20">Academy<tspan fill="#e0a700">NET</tspan></text>
+</svg>

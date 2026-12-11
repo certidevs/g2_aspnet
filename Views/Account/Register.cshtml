@@ -4,9 +4,21 @@
 }
 
 <div class="row justify-content-center">
-    <div class="col-md-9 col-lg-6">
-        <div class="card shadow-sm">
-            <div class="card-body p-4">
+    <div class="col-lg-11 col-xl-10">
+        <div class="card shadow-sm uiux-auth">
+            <div class="row g-0">
+            <div class="col-md-5 uiux-auth-brand">
+                <img src="~/images/brand/logo-mark.svg" alt="" width="56" height="56" class="mb-4" />
+                <h2 class="h3 mb-3">Únete a AcademyNET</h2>
+                <p class="mb-4">Centros de formación, cursos, exámenes y notas en un solo lugar.</p>
+                <ul class="list-unstyled mb-0 small">
+                    <li><i class="fa-solid fa-building-columns"></i> Centros y aulas de toda España</li>
+                    <li><i class="fa-solid fa-book-open"></i> Cursos por niveles y matrículas</li>
+                    <li><i class="fa-solid fa-graduation-cap"></i> Exámenes, notas y asistencias</li>
+                </ul>
+            </div>
+            <div class="col-md-7">
+            <div class="card-body p-4 p-lg-5">
                 <h1 class="h3 mb-3">Crear cuenta</h1>
                 <form method="post">
                     <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
@@ -27,7 +39,7 @@
                     </div>
                     <div class="row g-3">
                         <div class="col-md-6">
-                            <label asp-for="Password" class="form-label"></label>
+                            <label asp-for="Password" class="form-label">Contraseña</label>
                             <input asp-for="Password" class="form-control" autocomplete="new-password" />
                             <span asp-validation-for="Password" class="text-danger"></span>
                         </div>
@@ -40,6 +52,8 @@
                     <button class="btn btn-primary mt-4" type="submit">Crear cuenta</button>
                 </form>
                 <p class="small text-secondary mt-3 mb-0">¿Ya tienes cuenta? <a asp-action="Login">Inicia sesión</a>.</p>
+            </div>
+            </div>
             </div>
         </div>
     </div>
