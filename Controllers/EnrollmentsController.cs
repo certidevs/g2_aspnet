@@ -68,7 +68,7 @@ public class EnrollmentsController : Controller
         return RedirectToAction("Details", new { id = enrollment.Id });
     }
 
-    [Authorize]
+    [Authorize(Roles = RoleNames.Student)]
     [HttpPost]
     public IActionResult Pay(int id)
     {
@@ -92,7 +92,7 @@ public class EnrollmentsController : Controller
         return RedirectToAction("Details", new { id });
     }
 
-    [Authorize]
+    [Authorize(Roles = RoleNames.Student)]
     [HttpPost]
     public IActionResult Drop(int id)
     {
@@ -152,7 +152,7 @@ public class EnrollmentsController : Controller
         return query;
     }
 
-    [Authorize]
+    [Authorize(Roles = RoleNames.Student)]
     public IActionResult Index()
     {
         var enrollments = VisibleEnrollments()
@@ -166,7 +166,7 @@ public class EnrollmentsController : Controller
 
     // Detalle de una matrícula con su alumno, su curso, sus notas y sus asistencias.
     // De momento es público: la seguridad (quién puede ver qué matrícula) se verá más adelante.
-    [Authorize]
+    [Authorize(Roles = RoleNames.Student)]
     [HttpGet]
     public IActionResult Details(int id)
     {
@@ -191,7 +191,7 @@ public class EnrollmentsController : Controller
         return View(enrollment);
     }
 
-    [Authorize]
+    [Authorize(Roles = RoleNames.Student)]
     [HttpGet]
     public IActionResult Create()
     {
@@ -199,7 +199,7 @@ public class EnrollmentsController : Controller
         return View("Form", new Enrollment());
     }
 
-    [Authorize]
+    [Authorize(Roles = RoleNames.Student)]
     [HttpGet]
     public IActionResult Edit(int id)
     {
@@ -218,7 +218,7 @@ public class EnrollmentsController : Controller
         return View("Form", enrollment);
     }
 
-    [Authorize]
+    [Authorize(Roles = RoleNames.Student)]
     [HttpPost]
     public IActionResult Save(Enrollment enrollment)
     {
@@ -272,7 +272,7 @@ public class EnrollmentsController : Controller
         return RedirectToAction("Index");
     }
 
-    [Authorize]
+    [Authorize(Roles = RoleNames.Student)]
     [HttpPost]
     public IActionResult Delete(int id)
     {
