@@ -25,13 +25,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@(ViewData["Title"] is null ? "AcademyNET" : $"{ViewData["Title"]} · AcademyNET")</title>
     <script>
-            (() => {
-                const savedTheme = localStorage.getItem("g2-theme");
-                const theme = savedTheme === "dark" || savedTheme === "light"
-                    ? savedTheme
-                    : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-                document.documentElement.setAttribute("data-bs-theme", theme);
-            })();
+        (() => {
+            const savedTheme = localStorage.getItem("g2-theme");
+            const theme = savedTheme === "dark" || savedTheme === "light"
+                ? savedTheme
+                : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+            document.documentElement.setAttribute("data-bs-theme", theme);
+        })();
     </script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
@@ -44,7 +44,8 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 
-<body class="d-flex flex-column min-vh-100 @(User.Identity?.IsAuthenticated == true && User.IsInRole(RoleNames.Student) ? "role-student" : "") @(User.Identity?.IsAuthenticated == true && User.IsInRole(RoleNames.Teacher) ? "role-teacher" : "")">
+<body
+    class="d-flex flex-column min-vh-100 @(User.Identity?.IsAuthenticated == true && User.IsInRole(RoleNames.Student) ? "role-student" : "") @(User.Identity?.IsAuthenticated == true && User.IsInRole(RoleNames.Teacher) ? "role-teacher" : "")">
     <header class="border-bottom">
         <nav class="navbar navbar-expand-lg bg-body-tertiary">
             <div class="container">
@@ -61,11 +62,13 @@
                                                         asp-action="Index">Centros</a></li>
                                 <li class="nav-item"><a class='@NavClass("Courses")' asp-controller="Courses"
                                                             asp-action="Index">Cursos</a></li>
-                                    @if (User.IsInRole(RoleNames.Student))
+                                    @if (User.Identity?.IsAuthenticated == true)
                                     {
-                                        <li class="nav-item"><a class='@NavClass("Enrollments")' asp-controller="Enrollments"
-                                                                    asp-action="Index">Mis matrículas</a></li>
-                                    }
+                                        @if (User.IsInRole(RoleNames.Student))
+                                        {
+                                            <li class="nav-item"><a class='@NavClass("Enrollments")' asp-controller="Enrollments"
+                                                                        asp-action="Index">Mis matrículas</a></li>
+                                            }
                                             <li class="nav-item"><a class='@NavClass("Exams")' asp-controller="Exams"
                                                                         asp-action="Index">Examenes</a></li>
                                                 <li class="nav-item"><a class='@NavClass("Grades")' asp-controller="Grades"
@@ -85,7 +88,7 @@
                                                                 }
                                                             </ul>
                                                         </li>
-                                                    }
+                                    }
                                                     @if (User.IsInRole(RoleNames.Admin))
                                                     {
                                                         <li class="nav-item"><a class='@NavClass("Users")' asp-controller="Users"
