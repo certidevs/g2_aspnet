@@ -34,7 +34,7 @@
                 <a class="btn btn-warning btn-lg px-4" asp-controller="Courses" asp-action="Index">
                     <i class="fa-solid fa-magnifying-glass me-2"></i>Explorar cursos
                 </a>
-                @if (User.Identity?.IsAuthenticated == true)
+                @if (User.IsInRole(RoleNames.Student))
                 {
                     <a class="btn btn-outline-light btn-lg px-4" asp-controller="Enrollments" asp-action="Index">
                         <i class="fa-solid fa-id-card me-2"></i>Mis matrículas
