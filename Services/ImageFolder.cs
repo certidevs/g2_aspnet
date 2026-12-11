@@ -5,6 +5,5 @@ public enum ImageFolder
 {
     Avatars,
     Exams,
-    Academies,
-    Courses
+    Academies
 }

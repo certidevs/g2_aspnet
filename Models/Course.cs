@@ -20,7 +20,6 @@ public class Course : IValidatableObject
     public int MaxStudents { get; set; }
     public CourseStatus Status { get; set; }
 
-    [Range(1, int.MaxValue, ErrorMessage = "Selecciona una academia válida.")]
     public int AcademyId { get; set; }
     public Academy? Academy { get; set; }
 

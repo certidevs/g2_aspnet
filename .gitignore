@@ -31,7 +31,7 @@ coverage/
 appsettings.Local.json
 secrets.json
 
-# Imagenes subidas localmente y placeholders compartidos
+# Avatares subidos localmente
 #wwwroot/uploads/*
 !wwwroot/uploads/avatars/
 wwwroot/uploads/avatars/*
@@ -43,18 +43,6 @@ wwwroot/uploads/exams/*
 !wwwroot/uploads/exams/placeholder3.jpg
 !wwwroot/uploads/exams/placeholder4.jpg
 !wwwroot/uploads/exams/.gitkeep
-
-wwwroot/uploads/academies/*
-!wwwroot/uploads/academies/placeholder1.jpg
-!wwwroot/uploads/academies/placeholder2.jpg
-!wwwroot/uploads/academies/placeholder3.jpg
-!wwwroot/uploads/academies/.gitkeep
-
-wwwroot/uploads/courses/*
-!wwwroot/uploads/courses/placeholder1.jpg
-!wwwroot/uploads/courses/placeholder2.jpg
-!wwwroot/uploads/courses/placeholder3.jpg
-!wwwroot/uploads/courses/.gitkeep
 
 # Logs and local environment files
 *.log

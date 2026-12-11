@@ -19,23 +19,6 @@ public class AttendancesController : Controller
         this.context = context;
     }
 
-    /// <summary>Comprueba el ámbito docente de una asistencia y la coherencia entre lección y matrícula.</summary>
-    private bool CanManageAttendance(Attendance attendance)
-    {
-        var userId = User.GetRequiredUserId();
-        var isAdmin = User.IsInRole(RoleNames.Admin);
-        return context.Lessons.Any(l => l.Id == attendance.LessonId
-            && (isAdmin || l.Course!.TeacherId == userId)
-            && context.Enrollments.Any(e => e.Id == attendance.EnrollmentId && e.CourseId == l.CourseId));
-    }
-
-    /// <summary>Recupera una asistencia existente sin permitir saltar a un curso ajeno.</summary>
-    private bool CanManageExisting(int id)
-    {
-        var attendance = context.Attendances.AsNoTracking().FirstOrDefault(a => a.Id == id);
-        return attendance != null && CanManageAttendance(attendance);
-    }
-
     /**
     * Lista las asistencias visibles para el usuario autenticado.
     * El personal ve todas y el estudiante solo las suyas.
@@ -52,13 +35,7 @@ public class AttendancesController : Controller
 
         var isStaff = User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Teacher);
 
-        if (User.IsInRole(RoleNames.Teacher) && !User.IsInRole(RoleNames.Admin))
-        {
-            var userId = User.GetRequiredUserId();
-            query = query.Where(a => a.Lesson!.Course!.TeacherId == userId
-                && a.Enrollment!.CourseId == a.Lesson.CourseId);
-        }
-        else if (!isStaff)
+        if (!isStaff)
         {
             var userId = User.GetRequiredUserId();
 
@@ -103,10 +80,6 @@ public class AttendancesController : Controller
         }
 
         var isStaff = User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Teacher);
-        if (User.IsInRole(RoleNames.Teacher) && !CanManageAttendance(attendance))
-        {
-            return Forbid();
-        }
         if ((!isStaff) && attendance.Enrollment?.StudentId != User.GetRequiredUserId())
         {
             return NotFound();
@@ -120,7 +93,6 @@ public class AttendancesController : Controller
     [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Teacher)]
     public IActionResult Edit(int id)
     {
-        if (!CanManageExisting(id)) return Forbid();
         var attendance = context.Attendances.Find(id);
         if (attendance == null)
         {
@@ -135,7 +107,6 @@ public class AttendancesController : Controller
     [ValidateAntiForgeryToken]
     public IActionResult Delete(int id)
     {
-        if (!CanManageExisting(id)) return Forbid();
         var attendance = context.Attendances.Find(id);
         if (attendance == null)
         {
@@ -160,8 +131,6 @@ public class AttendancesController : Controller
             Status = AttendanceStatus.Present
         };
 
-        if ((lessonId != 0 || enrollmentId != 0) && !CanManageAttendance(attendance)) return Forbid();
-
         LoadDropdowns(attendance);
         TempData["Message"] = "Creando nueva asistencia para la lección y matrícula seleccionadas.";
         return View("Form", attendance);
@@ -172,7 +141,6 @@ public class AttendancesController : Controller
     [ValidateAntiForgeryToken]
     public IActionResult Create(Attendance attendance)
     {
-        if (attendance.Id != 0 || !CanManageAttendance(attendance)) return Forbid();
         CheckNotDuplicated(attendance);
 
         if (!ModelState.IsValid)
@@ -196,7 +164,6 @@ public class AttendancesController : Controller
     [ValidateAntiForgeryToken]
     public IActionResult Save(Attendance attendance)
     {
-        if (!CanManageExisting(attendance.Id) || !CanManageAttendance(attendance)) return Forbid();
         CheckNotDuplicated(attendance);
         if (!ModelState.IsValid)
         {
@@ -232,11 +199,8 @@ public class AttendancesController : Controller
     // Rellena los dos desplegables del formulario: la lección y la matrícula (alumno + curso).
     private void LoadDropdowns(Attendance attendance)
     {
-        var userId = User.GetRequiredUserId();
-        var isAdmin = User.IsInRole(RoleNames.Admin);
         var lessons = context.Lessons
             .Include(l => l.Course)
-            .Where(l => isAdmin || l.Course!.TeacherId == userId)
             .OrderBy(l => l.StartDate)
             .ToList()
             .Select(l => new { l.Id, Text = $"{l.Course?.Name} · {l.Name} ({l.StartDate:dd/MM/yyyy})" });
@@ -245,7 +209,6 @@ public class AttendancesController : Controller
         var enrollments = context.Enrollments
             .Include(e => e.Student)
             .Include(e => e.Course)
-            .Where(e => isAdmin || e.Course!.TeacherId == userId)
             .OrderBy(e => e.Id)
             .ToList()
             .Select(e => new { e.Id, Text = $"{e.Student?.DisplayName ?? e.Student?.UserName} · {e.Course?.Name}" });

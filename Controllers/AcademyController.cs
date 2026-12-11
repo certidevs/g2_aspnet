@@ -4,13 +4,11 @@ using Microsoft.EntityFrameworkCore;
 using G2AspNet.Data;
 using G2AspNet.Models;
 using G2AspNet.Services;
-using G2AspNet.Utilities;
 
 namespace G2AspNet.Controllers;
 
 public class AcademyController(ApplicationDbContext context, ImageStorage images) : Controller
 {
-    private readonly ImageStorage images = images;
     public async Task<IActionResult> Index(string? search, string? city)
     {
         var query = context.Academies.AsQueryable();
@@ -28,42 +26,21 @@ public class AcademyController(ApplicationDbContext context, ImageStorage images
         ViewBag.City = city;
 
         var academies = await query.OrderBy(a => a.Name).ToListAsync();
-        ViewBag.AcademiesByCity = academies.GroupBy(a => a.City).OrderBy(g => g.Key).ToList();
         return View(academies);
     }
 
     public async Task<IActionResult> Details(int id)
     {
-        var academy = await context.Academies.AsNoTracking().FirstOrDefaultAsync(a => a.Id == id);
+        var academy = await context.Academies
+        .Include(a => a.Courses)
+        .Include(a => a.Classrooms)
+        .FirstOrDefaultAsync(a => a.Id == id);
         
         if (academy == null)
         {
             return NotFound();
         }
 
-        // Se cargan las relaciones por separado para no filtrar cursos ajenos por el centro.
-        var courses = context.Courses.AsNoTracking().Where(course => course.AcademyId == id);
-        var classrooms = context.Classrooms.AsNoTracking().Where(classroom => classroom.AcademyId == id);
-        if (User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Gestor))
-        {
-            academy.Courses = await courses.ToListAsync();
-            academy.Classrooms = await classrooms.ToListAsync();
-        }
-        else if (User.IsInRole(RoleNames.Teacher))
-        {
-            var userId = User.GetRequiredUserId();
-            academy.Courses = await courses.Where(course => course.TeacherId == userId).ToListAsync();
-            academy.Classrooms = await classrooms.ToListAsync();
-        }
-        else
-        {
-            // Se conserva el catálogo previo para los demás perfiles; las aulas requieren una sesión.
-            academy.Courses = await courses.ToListAsync();
-            if (User.Identity?.IsAuthenticated == true)
-            {
-                academy.Classrooms = await classrooms.ToListAsync();
-            }
-        }
         return View(academy);
     }
 
@@ -81,13 +58,7 @@ public class AcademyController(ApplicationDbContext context, ImageStorage images
     [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Gestor)]
     public IActionResult Create()
     {
-        var academy = new Academy();
-        var tempImage = TempData["AcademyImageFileName"] as string;
-        if (!string.IsNullOrWhiteSpace(tempImage))
-        {
-            academy.ImageFileName = tempImage;
-        }
-        return View("Form", academy);
+        return View("Form", new Academy());
     }
 
     // GET /Academy/Edit/5: muestra el mismo formulario, pero relleno con los datos del centro.
@@ -110,118 +81,73 @@ public class AcademyController(ApplicationDbContext context, ImageStorage images
     [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Gestor)]
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Save(Academy academy, IFormFile? image, bool removeImage)
+    public async Task<IActionResult> Save(Academy academy)
     {
-        // Si se subió una imagen nueva, guardarla inmediatamente para no perderla si hay error de validación
-        if (image != null)
+        Academy? existing = null;
+        if (academy.Id != 0)
         {
-            var upload = images.Save(image, ImageFolder.Academies);
-            if (!upload.Succeeded)
-            {
-                ModelState.AddModelError(string.Empty, upload.Error!);
-                TempData["AcademyImageFileName"] = upload.FileName;
-                academy.ImageFileName = upload.FileName;
-                return View("Form", academy);
-            }
-            academy.ImageFileName = upload.FileName;
-            TempData["AcademyImageFileName"] = upload.FileName;
-        }
-        // Si no subió nada nueva pero hay una imagen guardada en TempData de un intento previo fallido, recuperarla
-        else if (string.IsNullOrWhiteSpace(academy.ImageFileName))
-        {
-            var tempImage = TempData["AcademyImageFileName"] as string;
-            if (!string.IsNullOrWhiteSpace(tempImage))
-            {
-                academy.ImageFileName = tempImage;
-            }
-            else if (academy.Id > 0)
-            {
-                // En edición, recuperar la imagen actual de la base de datos
-                var existingImage = context.Academies.AsNoTracking().Where(a => a.Id == academy.Id).Select(a => a.ImageFileName).FirstOrDefault();
-                if (!string.IsNullOrWhiteSpace(existingImage))
-                {
-                    academy.ImageFileName = existingImage;
-                }
-            }
-        }
-
-        if (!ModelState.IsValid)
-        {
-            return View("Form", academy);
-        }
-
-        if (academy.Id == 0)
-        {
-            // Guardar imagen si se subió, o asignar placeholder aleatorio fijo solo si no hay imagen ya
-            if (image != null)
-            {
-                var upload = images.Save(image, ImageFolder.Academies);
-                if (!upload.Succeeded)
-                {
-                    ModelState.AddModelError(string.Empty, upload.Error!);
-                    return View("Form", academy);
-                }
-                academy.ImageFileName = upload.FileName;
-            }
-            else if (string.IsNullOrWhiteSpace(academy.ImageFileName))
-            {
-                academy.ImageFileName = $"placeholder{new Random().Next(1, 4)}.jpg";
-            }
-
-            context.Academies.Add(academy);
-        }
-        else
-        {
-            // Buscamos la fila real y copiamos los campos del formulario.
-            var existing = await context.Academies.FindAsync(academy.Id);
-
+            existing = await context.Academies.FindAsync(academy.Id);
             if (existing == null)
             {
                 return NotFound();
             }
 
+            academy.PortraitFileName = existing.PortraitFileName;
+        }
+
+        // ModelState.IsValid es false si algún campo incumple los atributos del modelo ([Required], [StringLength]...).
+        // En ese caso volvemos al formulario con los datos escritos y los mensajes de error junto a cada campo.
+        if (!ModelState.IsValid)
+        {
+            return View("Form", academy);
+        }
+
+        string? newPortraitFileName = null;
+        if (academy.Portrait is not null)
+        {
+            var upload = images.Save(academy.Portrait, ImageFolder.Academies);
+            if (!upload.Succeeded)
+            {
+                ModelState.AddModelError(string.Empty, upload.Error!);
+                return View("Form", academy);
+            }
+
+            newPortraitFileName = upload.FileName!;
+            academy.PortraitFileName = newPortraitFileName;
+        }
+
+        var oldPortraitFileName = existing?.PortraitFileName;
+        if (existing == null)
+        {
+            context.Academies.Add(academy);
+        }
+        else
+        {
             existing.Name = academy.Name;
             existing.Description = academy.Description;
             existing.Address = academy.Address;
             existing.City = academy.City;
             existing.Phone = academy.Phone;
-
-            // Guardar imagen si se subió, o quitarla, o mantener la actual
-            if (image != null)
-            {
-                var upload = images.Save(image, ImageFolder.Academies);
-                if (!upload.Succeeded)
-                {
-                    ModelState.AddModelError(string.Empty, upload.Error!);
-                    return View("Form", academy);
-                }
-                existing.ImageFileName = upload.FileName;
-            }
-            else if (removeImage)
-            {
-                existing.ImageFileName = null;
-            }
-            else
-            {
-                existing.ImageFileName = context.Academies.AsNoTracking().Where(a => a.Id == academy.Id).Select(a => a.ImageFileName).FirstOrDefault();
-            }
-
-            context.Academies.Update(existing);
+            existing.PortraitFileName = academy.PortraitFileName;
         }
 
-        await context.SaveChangesAsync();
-
-        // Limpiar TempData de la imagen si se guardó correctamente
-        TempData.Remove("AcademyImageFileName");
-
-        // Borrar imagen antigua si se reemplazó con una nueva en edición
-        if (academy.Id > 0 && image != null)
+        try
         {
-            var oldImage = context.Academies.AsNoTracking().Where(a => a.Id == academy.Id).Select(a => a.ImageFileName).FirstOrDefault();
-            if (oldImage != null && oldImage != academy.ImageFileName)
+            await context.SaveChangesAsync();
+        }
+        catch (DbUpdateException)
+        {
+            if (newPortraitFileName is not null)
             {
-                images.Delete(oldImage, ImageFolder.Academies);
+                images.Delete(newPortraitFileName, ImageFolder.Academies);
             }
+
+            throw;
+        }
+
+        if (newPortraitFileName is not null && oldPortraitFileName is not null)
+        {
+            images.Delete(oldPortraitFileName, ImageFolder.Academies);
         }
 
         // TempData sobrevive a UNA redirección: _Layout.cshtml lo enseña como mensaje verde en la lista.
@@ -230,7 +156,7 @@ public class AcademyController(ApplicationDbContext context, ImageStorage images
     }
 
     // POST /Academy/Delete/5: borra el centro, salvo que tenga aulas o cursos.
-    [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Gestor)]
+    [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Gestor)]    
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Delete(int id)
@@ -257,12 +183,7 @@ public class AcademyController(ApplicationDbContext context, ImageStorage images
 
         context.Academies.Remove(academy);
         await context.SaveChangesAsync();
-
-        // Borrar imagen de disco si existía
-        if (!string.IsNullOrWhiteSpace(academy.ImageFileName))
-        {
-            images.Delete(academy.ImageFileName, ImageFolder.Academies);
-        }
+        images.Delete(academy.PortraitFileName, ImageFolder.Academies);
 
         TempData["Message"] = $"Centro «{academy.Name}» eliminado.";
         return RedirectToAction(nameof(Index));

@@ -200,8 +200,7 @@ public sealed class ImageStorage
         ImageFolder.Avatars => "avatars",
         ImageFolder.Exams => "exams",
         ImageFolder.Academies => "academies",
-        ImageFolder.Courses => "courses",
-        _ => "avatars"
+        _ => throw new ArgumentOutOfRangeException(nameof(folder), folder, "Carpeta de imágenes no compatible.")
     };
 
     private void TryDelete(string path)

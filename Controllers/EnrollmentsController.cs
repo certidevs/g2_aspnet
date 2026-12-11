@@ -72,10 +72,7 @@ public class EnrollmentsController : Controller
     [HttpPost]
     public IActionResult Pay(int id)
     {
-        // El pago y la baja corresponden al titular de la matrícula o al administrador.
-        var userId = User.GetRequiredUserId();
-        var isAdmin = User.IsInRole(RoleNames.Admin);
-        var enrollment = VisibleEnrollments().FirstOrDefault(e => e.Id == id && (isAdmin || e.StudentId == userId));
+        var enrollment = VisibleEnrollments().FirstOrDefault(e => e.Id == id);
         if (enrollment == null)
         {
             return NotFound();
@@ -99,10 +96,7 @@ public class EnrollmentsController : Controller
     [HttpPost]
     public IActionResult Drop(int id)
     {
-        // El pago y la baja corresponden al titular de la matrícula o al administrador.
-        var userId = User.GetRequiredUserId();
-        var isAdmin = User.IsInRole(RoleNames.Admin);
-        var enrollment = VisibleEnrollments().FirstOrDefault(e => e.Id == id && (isAdmin || e.StudentId == userId));
+        var enrollment = VisibleEnrollments().FirstOrDefault(e => e.Id == id);
         if (enrollment == null)
         {
             return NotFound();
@@ -124,29 +118,30 @@ public class EnrollmentsController : Controller
 
     private void LoadCourses()
     {
-        var courses = context.Courses.AsQueryable();
-        if (User.IsInRole(RoleNames.Teacher))
+        ViewBag.Courses = new SelectList(context.Courses.OrderBy(c => c.Name).ToList(), "Id", "Name");
+    }
+
+    /* [Authorize]
+    public IActionResult Index()
+    {
+        var query = context.Enrollments
+            .Include(e => e.Course)
+            .Include(e => e.Student)
+            .AsQueryable();
+
+        if (!User.IsInRole(RoleNames.Admin))
         {
-            courses = courses.Where(c => c.TeacherId == User.GetRequiredUserId());
+            var userId = User.GetRequiredUserId();
+            query = query.Where(e => e.StudentId == userId);
         }
 
-        ViewBag.Courses = new SelectList(courses.OrderBy(c => c.Name).ToList(), "Id", "Name");
-    }
+        var enrollments = query.OrderByDescending(e => e.EnrolledAt).ToList();
+        return View(enrollments);
+    } */
 
     private IQueryable<Enrollment> VisibleEnrollments()
     {
         var query = context.Enrollments.AsQueryable();
-
-        if (User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Gestor))
-        {
-            return query;
-        }
-
-        if (User.IsInRole(RoleNames.Teacher))
-        {
-            var teacherId = User.GetRequiredUserId();
-            return query.Where(e => e.Course != null && e.Course.TeacherId == teacherId);
-        }
 
         if (!User.IsInRole(RoleNames.Admin))
         {
@@ -187,8 +182,8 @@ public class EnrollmentsController : Controller
             return NotFound();
         }
 
-        var visible = VisibleEnrollments().Any(e => e.Id == id);
-        if (!visible)
+        var isStaff = User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Teacher);
+        if (!isStaff && enrollment.StudentId != User.GetRequiredUserId())
         {
             return Forbid();
         }
@@ -214,7 +209,7 @@ public class EnrollmentsController : Controller
             return NotFound();
         }
 
-        if (!VisibleEnrollments().Any(e => e.Id == id))
+        if (enrollment.StudentId != User.GetRequiredUserId() && !User.IsInRole(RoleNames.Admin))
         {
             return Forbid();
         }
@@ -225,7 +220,7 @@ public class EnrollmentsController : Controller
 
     [Authorize]
     [HttpPost]
-    public IActionResult Save([Bind("Id,CourseId,IsPaid")] Enrollment enrollment)
+    public IActionResult Save(Enrollment enrollment)
     {
         ModelState.Remove(nameof(Enrollment.StudentId));
 
@@ -237,11 +232,6 @@ public class EnrollmentsController : Controller
 
         if (enrollment.Id == 0)
         {
-            if (User.IsInRole(RoleNames.Teacher))
-            {
-                return Forbid();
-            }
-
             enrollment.StudentId = User.GetRequiredUserId();
             enrollment.EnrolledAt = DateTime.UtcNow;
             enrollment.IsPaid = false;
@@ -256,18 +246,10 @@ public class EnrollmentsController : Controller
                 return NotFound();
             }
 
-            var isAdmin = User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Gestor);
-            if (!VisibleEnrollments().Any(e => e.Id == enrollment.Id))
+            var isAdmin = User.IsInRole(RoleNames.Admin);
+            if (existing.StudentId != User.GetRequiredUserId() && !isAdmin)
             {
                 return Forbid();
-            }
-
-            if (User.IsInRole(RoleNames.Teacher)
-                && !context.Courses.Any(c => c.Id == enrollment.CourseId && c.TeacherId == User.GetRequiredUserId()))
-            {
-                ModelState.AddModelError(nameof(Enrollment.CourseId), "Solo puedes usar cursos que tengas asignados.");
-                LoadCourses();
-                return View("Form", enrollment);
             }
 
             if (existing.IsPaid)
@@ -300,7 +282,7 @@ public class EnrollmentsController : Controller
             return NotFound();
         }
 
-        if (!VisibleEnrollments().Any(e => e.Id == id))
+        if (enrollment.StudentId != User.GetRequiredUserId() && !User.IsInRole(RoleNames.Admin))
         {
             return Forbid();
         }

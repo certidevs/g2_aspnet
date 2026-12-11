@@ -16,13 +16,6 @@ public class QuestionsController : Controller
         this.context = context;
     }
 
-    /// <summary>Autoriza la gestión según el docente del curso real del examen.</summary>
-    private bool CanManageExam(Exam? exam)
-    {
-        return exam != null && (User.IsInRole(RoleNames.Admin)
-            || ExamRules.EsDocenteDelCurso(context, exam.CourseId, User.GetRequiredUserId()));
-    }
-
     // Formulario para crear una pregunta dentro de un examen.
     [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Teacher)]
     [HttpGet]
@@ -34,7 +27,8 @@ public class QuestionsController : Controller
             return NotFound();
         }
 
-        if (!CanManageExam(exam))
+        var isAdmin = User.IsInRole(RoleNames.Admin);
+        if (!isAdmin && exam.TeacherId != User.GetRequiredUserId())
         {
             return Forbid();
         }
@@ -54,7 +48,8 @@ public class QuestionsController : Controller
             return NotFound();
         }
 
-        if (!CanManageExam(question.Exam))
+        var isAdmin = User.IsInRole(RoleNames.Admin);
+        if (!isAdmin && question.Exam?.TeacherId != User.GetRequiredUserId())
         {
             return Forbid();
         }
@@ -68,15 +63,6 @@ public class QuestionsController : Controller
     public IActionResult Save(Question question)
     {
         var exam = context.Exams.Find(question.ExamId);
-        // El examen de destino se comprueba también en las altas, antes de validar el formulario.
-        if (exam != null && !CanManageExam(exam)) return Forbid();
-        var original = question.Id == 0 ? null : context.Questions
-            .Include(q => q.Exam).FirstOrDefault(q => q.Id == question.Id);
-        if (question.Id != 0)
-        {
-            if (original == null) return NotFound();
-            if (!CanManageExam(original.Exam) || original.ExamId != question.ExamId) return Forbid();
-        }
         if (exam == null)
         {
             ModelState.AddModelError(nameof(Question.ExamId), "El examen no existe.");
@@ -93,13 +79,14 @@ public class QuestionsController : Controller
         }
         else
         {
-            var existing = original;
+            var existing = context.Questions.Find(question.Id);
             if (existing == null)
             {
                 return NotFound();
             }
 
-            if (!CanManageExam(existing.Exam))
+            var isAdmin = User.IsInRole(RoleNames.Admin);
+            if (!isAdmin && existing.Exam?.TeacherId != User.GetRequiredUserId())
             {
                 return Forbid();
             }
@@ -125,11 +112,6 @@ public class QuestionsController : Controller
     public IActionResult SaveQuestion(Question question)
     {
         var exam = context.Exams.Find(question.ExamId);
-        if (exam != null && !CanManageExam(exam)) return Forbid();
-        var original = context.Questions.Include(q => q.Exam).FirstOrDefault(q => q.Id == question.Id);
-        if (original == null) return NotFound();
-        // La edición de texto no permite trasladar una pregunta a otro examen mediante el POST.
-        if (!CanManageExam(original.Exam) || original.ExamId != question.ExamId) return Forbid();
         if (exam == null)
         {
             ModelState.AddModelError(nameof(Question.ExamId), "El examen no existe.");
@@ -140,13 +122,14 @@ public class QuestionsController : Controller
             return RedirectToAction("Details", "Exams", new { id = question.ExamId });
         }
 
-        var existing = original;
+        var existing = context.Questions.Find(question.Id);
         if (existing == null)
         {
             return NotFound();
         }
 
-        if (!CanManageExam(existing.Exam))
+        var isAdmin = User.IsInRole(RoleNames.Admin);
+        if (!isAdmin && existing.Exam?.TeacherId != User.GetRequiredUserId())
         {
             return Forbid();
         }
@@ -176,7 +159,8 @@ public class QuestionsController : Controller
         }
 
         var examId = question.ExamId;
-        if (!CanManageExam(question.Exam))
+        var isAdmin = User.IsInRole(RoleNames.Admin);
+        if (!isAdmin && question.Exam?.TeacherId != User.GetRequiredUserId())
         {
             return Forbid();
         }

@@ -1,16 +1,17 @@
 @model G2AspNet.ViewModels.Courses.CourseIndexViewModel
 @{
-    ViewData["Title"] = "Cursos";
+    ViewData["Title"] = "Courses";
     var isStaff = User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Gestor);
 }
 
+
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
     <div>
-        <h1 class="h2 mb-1">@(User.IsInRole(RoleNames.Teacher) && !isStaff ? "Mis cursos" : "Todos los cursos")</h1>
+        <h1 class="h2 mb-1">Cursos</h1>
     </div>
     @if (isStaff)
     {
-        <a class="btn btn-success" asp-action="Create">Nuevo curso</a>
+        <a class="btn btn-primary" asp-action="Create">Nuevo curso</a>
     }
 </div>
 
@@ -31,58 +32,53 @@
 }
 else
 {
-    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-        @foreach (var item in Model.Courses)
-        {
-            <div class="col">
-                <div class="card h-100 grade-card" data-grade-id="@item.Course.Id" style="cursor: pointer;">
-                    @if (!string.IsNullOrEmpty(item.Course.ImageFileName))
+    <div class="table-responsive border rounded">
+        <table class="table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Curso</th>
+                    <th>Descripción</th>
+                    <th>Nivel</th>
+                    <th>Precio</th>
+                    <th>Estado</th>
+                    <th>Empieza</th>
+                    <th>Termina</th>
+                    @if (isStaff)
                     {
-                        <img src="@Url.Content("~/uploads/courses/" + item.Course.ImageFileName)" alt="Foto del curso" class="card-img-top" style="height: 180px; object-fit: cover;" />
+                        <th>Acciones</th>
                     }
-                    <div class="card-body">
-                        <h5 class="card-title">@item.Course.Name</h5>
-                        <h6 class="card-subtitle mb-2 text-muted">@item.Course.Description</h6>
-                        <div class="mb-2">
-                            <strong>Nivel:</strong> @item.Course.Level<br />
-                            <strong>Precio:</strong> @item.Course.Price.ToString("C", System.Globalization.CultureInfo.GetCultureInfo("es-ES"))<br />
-                            <strong>Estado:</strong> @item.Course.Status
-                        </div>
-                        <div class="mb-2">
-                            <strong>Empieza:</strong> @item.Course.StartDate.ToString("dd/MM/yyyy")<br />
-                            <strong>Termina:</strong> @item.Course.EndDate.ToString("dd/MM/yyyy")
-                        </div>
-                    </div>
-                    <div class="card-footer bg-transparent d-flex flex-wrap gap-2">
-                        @if (User.IsInRole(RoleNames.Teacher) && !isStaff)
-                        {
-                            <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@item.Course.Id">Editar</a>
-                        }
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Courses)
+                {
+                    <tr>
+                        <td>
+                            <div class="fw-semibold">
+                                <a asp-controller="Courses" asp-action="Details" asp-route-id="@item.Course.Id">
+                                    @item.Course.Name
+                                </a>
+                            </div>
+                        </td>
+                        <td>@item.Course.Description</td>
+                        <td>@item.Course.Level</td>
+                        <td>@item.Course.Price.ToString("C", System.Globalization.CultureInfo.GetCultureInfo("es-ES"))</td>
+                        <td>@item.Course.Status</td>
+                        <td><span class="badge text-bg-secondary">@item.Course.StartDate.ToString("dd/MM/yyyy")</span></td>
+                        <td><span class="badge text-bg-secondary">@item.Course.EndDate.ToString("dd/MM/yyyy")</span></td>
                         @if (isStaff)
                         {
-                            <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@item.Course.Id">Editar</a>
-                            <form asp-action="Delete" asp-route-id="@item.Course.Id" method="post" class="d-inline"
-                                  onsubmit="return confirm('¿Borrar este curso?'); event.stopPropagation();">
-                                <button class="btn btn-sm btn-outline-danger" type="submit">Borrar</button>
-                            </form>
+                            <td><a class="btn btn-sm btn-outline-primary" asp-action="Edit"
+                                       asp-route-id="@item.Course.Id">Editar</a>
+                                <form asp-action="Delete" asp-route-id="@item.Course.Id" method="post" class="d-inline"
+                                      onsubmit="return confirm('¿Borrar este curso?');">
+                                    <button class="btn btn-sm btn-outline-danger" type="submit">Borrar</button>
+                                </form>
+                            </td>
                         }
-                    </div>
-                </div>
-            </div>
-        }
-    </div>
-}
-
-@section Scripts {
-    <script>
-        document.querySelectorAll('.grade-card').forEach(function (card) {
-            card.addEventListener('click', function (e) {
-                if (e.target.closest('form, a, button')) {
-                    return;
+                    </tr>
                 }
-                var id = this.getAttribute('data-grade-id');
-                window.location.href = '/Courses/Details?id=' + id;
-            });
-        });
-    </script>
+            </tbody>
+        </table>
+    </div>
 }

@@ -21,7 +21,7 @@ public class GradesController : Controller
     }
 
     // Devuelve las notas visibles según el rol del usuario.
-    // El administrador ve todas; el docente solo las de sus cursos y el alumno las suyas.
+    // Admin y Teacher ven todas; un alumno solo ve sus propias notas.
     private IQueryable<Grade> VisibleGrades()
     {
         var query = context.Grades
@@ -30,12 +30,7 @@ public class GradesController : Controller
             .AsQueryable();
 
         var isStaff = User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Teacher);
-        if (User.IsInRole(RoleNames.Teacher) && !User.IsInRole(RoleNames.Admin))
-        {
-            var teacherId = User.GetRequiredUserId();
-            query = query.Where(g => g.Enrollment!.Course!.TeacherId == teacherId);
-        }
-        else if (!isStaff)
+        if (!isStaff)
         {
             var userId = User.GetRequiredUserId();
             query = query.Where(g => g.Enrollment!.StudentId == userId);
@@ -75,7 +70,9 @@ public class GradesController : Controller
     [HttpGet]
     public IActionResult Details(int id)
     {
-        var grade = VisibleGrades()
+        var grade = context.Grades
+            .Include(g => g.Enrollment).ThenInclude(e => e!.Student)
+            .Include(g => g.Enrollment).ThenInclude(e => e!.Course)
             .FirstOrDefault(g => g.Id == id);
 
         if (grade == null)
@@ -158,25 +155,6 @@ public class GradesController : Controller
     [HttpPost]
     public IActionResult Save(Grade grade, IFormFile? image, bool removeImage)
     {
-        // Se comprueban tanto la nota original como la matrícula enviada antes de procesar archivos.
-        var teacherId = User.GetRequiredUserId();
-        if (!User.IsInRole(RoleNames.Admin))
-        {
-            if (!context.Enrollments.Any(e => e.Id == grade.EnrollmentId && e.Course!.TeacherId == teacherId)
-                || (grade.Id != 0 && !VisibleGrades().Any(g => g.Id == grade.Id)))
-            {
-                return Forbid();
-            }
-        }
-
-        // Un intento vinculado debe corresponder al mismo alumno y al mismo curso de la matrícula.
-        if (grade.ExamAttemptId.HasValue && !context.ExamAttempts.Any(a => a.Id == grade.ExamAttemptId
-            && context.Enrollments.Any(e => e.Id == grade.EnrollmentId
-                && e.StudentId == a.StudentId && e.CourseId == a.Exam!.CourseId)))
-        {
-            return Forbid();
-        }
-
         // La matrícula tiene que existir: si no, la base de datos rechaza la clave foránea (error 500).
         if (!context.Enrollments.Any(e => e.Id == grade.EnrollmentId))
         {
@@ -300,12 +278,6 @@ public class GradesController : Controller
             return NotFound();
         }
 
-        if (!User.IsInRole(RoleNames.Admin)
-            && (attempt.Exam == null || !GradeRules.EsDocenteDelCurso(context, attempt.Exam.CourseId, User.GetRequiredUserId())))
-        {
-            return Forbid();
-        }
-
         ViewBag.ExamAttempt = attempt;
         ViewBag.ExamAttemptId = attemptId;
         return View();
@@ -325,12 +297,6 @@ public class GradesController : Controller
             return NotFound();
         }
 
-        if (!User.IsInRole(RoleNames.Admin)
-            && (attempt.Exam == null || !GradeRules.EsDocenteDelCurso(context, attempt.Exam.CourseId, User.GetRequiredUserId())))
-        {
-            return Forbid();
-        }
-
         if (!attempt.Validado)
         {
             TempData["Error"] = "Este intento aún no ha sido validado por el profesor.";
@@ -340,7 +306,7 @@ public class GradesController : Controller
         // Buscar la matrícula del alumno en el curso del examen (estado activo o pendiente)
         var enrollment = context.Enrollments
             .FirstOrDefault(e => e.StudentId == attempt.StudentId
-                && e.CourseId == attempt.Exam!.CourseId
+                && e.CourseId == attempt.ExamId
                 && EnrollmentRules.PlaceTakingStatuses.Contains(e.Status));
 
         if (enrollment == null)
