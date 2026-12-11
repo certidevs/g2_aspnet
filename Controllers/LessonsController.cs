@@ -47,7 +47,7 @@ public class LessonsController : Controller
         else if (User.IsInRole(RoleNames.Teacher) && !User.IsInRole(RoleNames.Admin))
         {
             // Un profesor solo ve lecciones de sus propios cursos
-            query = query.Where(l => l.Course.TeacherId == userId);
+            query = query.Where(l => l.Course!.TeacherId == userId);
         }
 
         var lessons = await query.OrderBy(l => l.StartDate).ToListAsync();
@@ -58,7 +58,7 @@ public class LessonsController : Controller
             .OrderBy(g => g.Key)
             .Select(g => new CourseLessonViewModel
             {
-                Course = g.First().Course,
+                Course = g.First().Course!,
                 Days = g
                     .GroupBy(l => l.StartDate.Date)
                     .OrderBy(d => d.Key)
@@ -93,13 +93,13 @@ public class LessonsController : Controller
         // Un profesor solo puede ver lecciones de sus propios cursos
         if (User.IsInRole(RoleNames.Teacher) && !User.IsInRole(RoleNames.Admin))
         {
-            if (lesson.Course.TeacherId != userId)
+            if (lesson.Course!.TeacherId != userId)
             {
                 return Forbid();
             }
         }
 
-        var isTeacher = lesson.Course.TeacherId == userId;
+        var isTeacher = lesson.Course!.TeacherId == userId;
         ViewBag.IsTeacher = isTeacher;
         ViewBag.CurrentStudentId = userId;
 
@@ -157,7 +157,7 @@ public class LessonsController : Controller
         // Un profesor solo puede editar lecciones de sus propios cursos
         if (User.IsInRole(RoleNames.Teacher) && !User.IsInRole(RoleNames.Admin))
         {
-            if (lesson.Course.TeacherId != userId)
+            if (lesson.Course!.TeacherId != userId)
             {
                 return Forbid();
             }
@@ -261,7 +261,7 @@ public class LessonsController : Controller
         // Un profesor solo puede eliminar lecciones de sus propios cursos
         if (User.IsInRole(RoleNames.Teacher) && !User.IsInRole(RoleNames.Admin))
         {
-            if (lesson.Course.TeacherId != userId)
+            if (lesson.Course!.TeacherId != userId)
             {
                 return Forbid();
             }
