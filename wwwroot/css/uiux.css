@@ -355,7 +355,7 @@ main .card-footer {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 140px;
+  height: 181px;
   border-bottom: 4px solid var(--g2-amber);
   background:
     radial-gradient(circle at 85% 15%, rgba(255, 179, 0, .35), transparent 40%),
@@ -363,6 +363,10 @@ main .card-footer {
     linear-gradient(135deg, #0d3d10, #1b5e20);
   color: rgba(255, 255, 255, .9);
   font-size: 3rem;
+}
+
+.uiux-cover-sm {
+  height: 161px;
 }
 
 .uiux-cover::after {
