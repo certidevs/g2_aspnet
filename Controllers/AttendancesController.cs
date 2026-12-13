@@ -20,9 +20,11 @@ public class AttendancesController : Controller
     }
 
     /**
-    * Lista las asistencias visibles para el usuario autenticado.
-    * El personal ve todas y el estudiante solo las suyas.
-    */
+     * Lista las asistencias visibles para el usuario autenticado.
+     * El personal ve todas y el estudiante solo las suyas.
+     * Para profesores: acordeón por curso con alumnos.
+     * Para alumnos: acordeón por curso con sus propias asistencias.
+     */
     [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Teacher + "," + RoleNames.Student)]
     public IActionResult Index(string? search)
     {
@@ -33,12 +35,11 @@ public class AttendancesController : Controller
             .Include(attendance => attendance.Enrollment).ThenInclude(enrollment => enrollment!.Course)
             .AsQueryable();
 
-        var isStaff = User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Teacher);
+        var isStaff = User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Teacher) || User.IsInRole(RoleNames.Gestor);
+        var userId = User.GetRequiredUserId();
 
         if (!isStaff)
         {
-            var userId = User.GetRequiredUserId();
-
             query = query.Where(attendance =>
                 attendance.Enrollment!.StudentId == userId);
         }
@@ -51,12 +52,73 @@ public class AttendancesController : Controller
                 || attendance.Enrollment!.Student!.DisplayName!.Contains(search));
         }
 
+        var attendances = query.OrderBy(a => a.Id).ToList();
+
+        // Agrupamos según el rol para evitar crear ViewModels nuevos.
+        if (!isStaff)
+        {
+            // Alumno: agrupamos por curso, con contadores y detalle de lecciones.
+            var studentCourses = attendances
+                .GroupBy(a => new { a.Enrollment!.Course!.Id, a.Enrollment!.Course!.Name })
+                .Select(g => new
+                {
+                    CourseId = g.Key.Id,
+                    CourseName = g.Key.Name,
+                    PresentCount = g.Count(a => a.Status == AttendanceStatus.Present),
+                    AbsentCount = g.Count(a => a.Status == AttendanceStatus.Absent),
+                    LateCount = g.Count(a => a.Status == AttendanceStatus.Late),
+                    ExcusedCount = g.Count(a => a.Status == AttendanceStatus.Excused),
+                    Lessons = g.Select(a => new
+                    {
+                        LessonId = a.Lesson!.Id,
+                        LessonName = a.Lesson!.Name,
+                        StartDate = a.Lesson!.StartDate,
+                        Status = a.Status
+                    }).OrderBy(l => l.StartDate).ToList()
+                })
+                .OrderBy(c => c.CourseName)
+                .ToList();
+
+            ViewBag.StudentCourses = studentCourses;
+        }
+        else
+        {
+            // Profesor/Gestor/Admin: acordeón por curso, dentro alumnos.
+            // El profesor solo ve sus propios cursos (Course.TeacherId == userId).
+            var queryTeacher = attendances.AsQueryable();
+            if (User.IsInRole(RoleNames.Teacher) && !User.IsInRole(RoleNames.Admin) && !User.IsInRole(RoleNames.Gestor))
+            {
+                queryTeacher = queryTeacher.Where(a => a.Enrollment!.Course!.TeacherId == userId);
+            }
+
+            var teacherCourses = queryTeacher
+                .GroupBy(a => new { a.Enrollment!.Course!.Id, a.Enrollment!.Course!.Name })
+                .Select(g => new
+                {
+                    CourseId = g.Key.Id,
+                    CourseName = g.Key.Name,
+                    Students = g.GroupBy(a => new { a.Enrollment!.Student!.Id, a.Enrollment!.Student!.DisplayName })
+                        .Select(s => new
+                        {
+                            EnrollmentId = s.First().Enrollment!.Id,
+                            StudentName = s.Key.DisplayName ?? s.First().Enrollment!.Student!.UserName,
+                            PresentCount = s.Count(a => a.Status == AttendanceStatus.Present),
+                            AbsentCount = s.Count(a => a.Status == AttendanceStatus.Absent),
+                            LateCount = s.Count(a => a.Status == AttendanceStatus.Late),
+                            ExcusedCount = s.Count(a => a.Status == AttendanceStatus.Excused),
+                            Total = s.Count()
+                        }).OrderBy(s => s.StudentName).ToList()
+                })
+                .OrderBy(c => c.CourseName)
+                .ToList();
+
+            ViewBag.TeacherCourses = teacherCourses;
+        }
+
         var model = new AttendanceIndexViewModel
         {
             Search = search,
-            Attendances = query
-                .OrderBy(attendance => attendance.Id)
-                .ToList()
+            Attendances = attendances
                 .Select(attendance => new AttendanceListItemViewModel { Attendance = attendance })
                 .ToList()
         };
@@ -64,31 +126,55 @@ public class AttendancesController : Controller
         return View(model);
     }
 
-    // Detalle de una asistencia: a qué lección, de qué alumno y de qué curso.
-    [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Teacher + "," + RoleNames.Student)]
-    public IActionResult Details(int id)
+    // Detalle de un alumno: muestra todas las lecciones del curso con el estado de asistencia de ese alumno.
+    // Solo accesible para profesor (dueño del curso), admin y gestor.
+    [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Teacher + "," + RoleNames.Gestor)]
+    public async Task<IActionResult> Details(int enrollmentId)
     {
-        var attendance = context.Attendances
-            .Include(a => a.Lesson).ThenInclude(l => l!.Course)
-            .Include(a => a.Enrollment).ThenInclude(e => e!.Student)
-            .Include(a => a.Enrollment).ThenInclude(e => e!.Course)
-            .FirstOrDefault(a => a.Id == id);
+        var userId = User.GetRequiredUserId();
 
-        if (attendance == null)
-        {
+        var enrollment = await context.Enrollments
+            .Include(e => e.Student)
+            .Include(e => e.Course)
+            .FirstOrDefaultAsync(e => e.Id == enrollmentId);
+
+        if (enrollment == null)
             return NotFound();
+
+        // Si es profesor (no admin/gestor), verificar que es dueño del curso
+        if (User.IsInRole(RoleNames.Teacher) && !User.IsInRole(RoleNames.Admin) && !User.IsInRole(RoleNames.Gestor))
+        {
+            if (enrollment.Course!.TeacherId != userId)
+                return Forbid();
         }
 
-        var isStaff = User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Teacher);
-        if ((!isStaff) && attendance.Enrollment?.StudentId != User.GetRequiredUserId())
-        {
-            return NotFound();
-        }
+        // Todas las lecciones del curso ordenadas por fecha
+        var lessons = await context.Lessons
+            .Where(l => l.CourseId == enrollment.CourseId)
+            .OrderBy(l => l.StartDate)
+            .ToListAsync();
 
-        return View(attendance);
+        // Para cada lección, buscar si existe asistencia de este alumno
+        var lessonStatuses = lessons.Select(l => new
+        {
+            LessonId = l.Id,
+            LessonName = l.Name,
+            StartDate = l.StartDate,
+            Status = context.Attendances
+                .Where(a => a.LessonId == l.Id && a.EnrollmentId == enrollmentId)
+                .Select(a => (AttendanceStatus?)a.Status)
+                .FirstOrDefault()
+        }).ToList();
+
+        ViewBag.StudentName = enrollment.Student?.DisplayName ?? enrollment.Student?.UserName;
+        ViewBag.CourseName = enrollment.Course?.Name ?? string.Empty;
+        ViewBag.EnrollmentId = enrollmentId;
+        ViewBag.LessonStatuses = lessonStatuses;
+
+        return View();
     }
 
-    // Método Edit
+    // Formulario para editar una asistencia existente.
     [HttpGet]
     [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Teacher)]
     public IActionResult Edit(int id)
@@ -102,6 +188,7 @@ public class AttendancesController : Controller
         return View("Form", attendance);
     }
 
+    // Elimina una asistencia por su identificador.
     [HttpPost]
     [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Teacher)]
     [ValidateAntiForgeryToken]
@@ -120,6 +207,7 @@ public class AttendancesController : Controller
         return RedirectToAction("Index", "Attendances", new { id = attendance.Id });
     }
 
+    // Muestra el formulario para crear una nueva asistencia en una lección y matrícula dadas.
     [HttpGet]
     [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Teacher)]
     public IActionResult Create(int lessonId, int enrollmentId)
@@ -136,6 +224,7 @@ public class AttendancesController : Controller
         return View("Form", attendance);
     }
 
+    // Guarda una nueva asistencia creada desde el formulario.
     [HttpPost]
     [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Teacher)]
     [ValidateAntiForgeryToken]
@@ -159,6 +248,7 @@ public class AttendancesController : Controller
         return View("Form", attendance);
     }
 
+    // Guarda los cambios de una asistencia editada desde el formulario.
     [HttpPost]
     [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Teacher)]
     [ValidateAntiForgeryToken]

@@ -1,74 +1,156 @@
 @model G2AspNet.ViewModels.Attendances.AttendanceIndexViewModel
+@using G2AspNet.Models
 @{
     ViewData["Title"] = "Asistencias";
-    var isStaff = User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Teacher);
+    var isStaff = User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Teacher) || User.IsInRole(RoleNames.Gestor);
+
+    string GetBadgeClass(AttendanceStatus? s) => s switch
+    {
+        AttendanceStatus.Present => "bg-success",
+        AttendanceStatus.Absent => "bg-danger",
+        AttendanceStatus.Late => "bg-g2-amber",
+        AttendanceStatus.Excused => "bg-info",
+        _ => "bg-secondary text-dark"
+    };
+
+    string GetStatusName(AttendanceStatus? s) => s switch
+    {
+        AttendanceStatus.Present => "Presente",
+        AttendanceStatus.Absent => "Ausente",
+        AttendanceStatus.Late => "Tarde",
+        AttendanceStatus.Excused => "Justificado",
+        _ => "Sin registrar"
+    };
 }
 
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
-    <div>
-        <h1 class="h2 mb-1">Asistencias</h1>
-        <p class="text-secondary mb-0">Presencia de cada alumno en cada lección.</p>
-    </div>
-    @if (isStaff)
-    {
-        <a class="btn btn-primary" asp-action="Create">Nueva asistencia</a>
-    }
-</div>
+<h2 class="h3 mb-4">Asistencias</h2>
 
-<form method="get" class="card card-body mb-4">
-    <div class="row g-2 align-items-end">
-        <div class="col-md">
-            <label for="Search" class="form-label">Buscar</label>
-            <input id="Search" name="search" value="@Model.Search" class="form-control"
-                   placeholder="Lección, curso o alumno" />
-        </div>
-        <div class="col-md-auto"><button class="btn btn-primary" type="submit">Buscar</button></div>
-    </div>
-</form>
-
-@if (Model.Attendances.Count == 0)
+@if (isStaff)
 {
-    <div class="alert alert-info">No hay asistencias que coincidan con la búsqueda.</div>
+    <!-- Profesor/Gestor/Admin: acordeón por curso con alumnos -->
+    var teacherCourses = ViewBag.TeacherCourses as IEnumerable<dynamic> ?? Enumerable.Empty<dynamic>();
+    if (!teacherCourses.Any())
+    {
+        <div class="alert alert-info">No hay asistencias registradas en tus cursos.</div>
+    }
+    else
+    {
+        <div class="accordion" id="accordionAsistencias">
+            @for (int i = 0; i < teacherCourses.Count(); i++)
+            {
+                var c = (dynamic)teacherCourses.ElementAt(i);
+                var estudiantes = (IEnumerable<dynamic>)c.Students;
+                <div class="accordion-item border-0 shadow-sm mb-2">
+                    <h2 class="accordion-header" id="headingCurso@i">
+                        <button class="accordion-button collapsed border-0" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#collapseCurso@i" aria-expanded="false"
+                                aria-controls="collapseCurso@i">
+                            <div class="d-flex justify-content-between align-items-center w-100">
+                                <div>
+                                    <i class="fa-solid fa-book me-2"></i>
+                                    <strong>@c.CourseName</strong>
+                                </div>
+                            </div>
+                        </button>
+                    </h2>
+                    <div id="collapseCurso@i" class="accordion-collapse collapse" aria-labelledby="headingCurso@i" data-bs-parent="#accordionAsistencias">
+                        <div class="accordion-body">
+                            <div class="table-responsive">
+                                <table class="table align-middle table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Alumno</th>
+                                            <th class="text-center">Presentes</th>
+                                            <th class="text-center">Ausentes</th>
+                                            <th class="text-center">Tardes</th>
+                                            <th class="text-center">Justificadas</th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var alumno in estudiantes)
+                                        {
+                                            <tr>
+                                                <td>@alumno.StudentName</td>
+                                                <td class="text-center"><span class="badge bg-success">@alumno.PresentCount</span></td>
+                                                <td class="text-center"><span class="badge bg-danger">@alumno.AbsentCount</span></td>
+                                                <td class="text-center"><span class="badge bg-g2-amber">@alumno.LateCount</span></td>
+                                                <td class="text-center"><span class="badge bg-info">@alumno.ExcusedCount</span></td>
+                                                <td class="text-end">
+                                                    <a asp-action="Details" asp-route-enrollmentId="@alumno.EnrollmentId"
+                                                       class="btn btn-sm btn-outline-primary">Ver detalle</a>
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
 }
 else
 {
-    <div class="table-responsive border rounded">
-        <table class="table align-middle mb-0">
-            <thead>
-                <tr>
-                    <th>Lección</th>
-                    <th>Curso</th>
-                    <th>Alumno</th>
-                    <th>Fecha</th>
-                    <th>Asistencia</th>
-                    <th></th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var item in Model.Attendances)
-                {
-                    var attendance = item.Attendance;
-                    <tr>
-                        <td class="fw-semibold">@attendance.Lesson?.Name</td>
-                        <td>@attendance.Enrollment?.Course?.Name</td>
-                        <td>@(attendance.Enrollment?.Student?.DisplayName ?? attendance.Enrollment?.Student?.UserName)</td>
-                        <td>@attendance.Lesson?.StartDate.ToString("dd/MM/yyyy")</td>
-                        <td><span class="badge text-bg-secondary">@Html.DisplayFor(m => attendance.Status)</span></td>
-                        <td class="text-end">
-                            <a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@attendance.Id">Ver</a>
-                            @if (User.IsInRole(RoleNames.Admin))
-                            {
-                                <a class="btn btn-sm btn-outline-secondary" asp-action="Edit"
-                                   asp-route-id="@attendance.Id">Editar</a>
-                                <form asp-action="Delete" asp-route-id="@attendance.Id" method="post" class="d-inline"
-                                      onsubmit="return confirm('¿Estás seguro de que deseas eliminar esta asistencia?');">
-                                    <button type="submit" class="btn btn-sm btn-outline-danger">Borrar</button>
-                                </form>
-                            }
-                        </td>
-                    </tr>
-                }
-            </tbody>
-        </table>
-    </div>
+    <!-- Alumno: acordeón por curso con detalle de lecciones -->
+    var studentCourses = ViewBag.StudentCourses as IEnumerable<dynamic> ?? Enumerable.Empty<dynamic>();
+    if (!studentCourses.Any())
+    {
+        <div class="alert alert-info">No tienes asistencias registradas en ningún curso.</div>
+    }
+    else
+    {
+        <div class="accordion" id="accordionAsistencias">
+            @for (int i = 0; i < studentCourses.Count(); i++)
+            {
+                var curso = (dynamic)studentCourses.ElementAt(i);
+                var lecciones = (IEnumerable<dynamic>)curso.Lessons;
+                <div class="accordion-item border-0 shadow-sm mb-2">
+                    <h2 class="accordion-header" id="headingCurso@i">
+                        <button class="accordion-button collapsed border-0" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#collapseCurso@i" aria-expanded="false"
+                                aria-controls="collapseCurso@i">
+                            <div class="d-flex justify-content-between align-items-center w-100">
+                                    <div>
+                                        <i class="fa-solid fa-book me-2"></i>
+                                        <strong>@curso.CourseName</strong>
+                                    </div>
+                                </div>
+                        </button>
+                    </h2>
+                    <div id="collapseCurso@i" class="accordion-collapse collapse" aria-labelledby="headingCurso@i" data-bs-parent="#accordionAsistencias">
+                        <div class="accordion-body">
+                            <div class="table-responsive">
+                                <table class="table align-middle table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Lección</th>
+                                            <th>Fecha</th>
+                                            <th class="text-center">Estado</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var leccion in lecciones)
+                                        {
+                                            <tr>
+                                                <td>@leccion.LessonName</td>
+                                                <td>@leccion.StartDate.ToString("dd/MM/yyyy HH:mm")</td>
+                                                <td class="text-center">
+                                                    <span class="badge @GetBadgeClass(leccion.Status)">
+                                                        @GetStatusName(leccion.Status)
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
 }

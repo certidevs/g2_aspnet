@@ -1,49 +1,61 @@
-@model Attendance
+@using G2AspNet.Models
 @{
-    ViewData["Title"] = "Detalle de asistencia";
+    ViewData["Title"] = "Asistencias de " + (ViewBag.StudentName ?? "Alumno");
+    var studentName = ViewBag.StudentName ?? string.Empty;
+    var courseName = ViewBag.CourseName ?? string.Empty;
+    var lessonStatuses = ViewBag.LessonStatuses as IEnumerable<dynamic> ?? Enumerable.Empty<dynamic>();
 }
 
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-    <h1 class="h2 mb-0">Detalle de asistencia</h1>
-    <div class="d-flex gap-2">
-        @if (User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Teacher))
-        {
-            <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="d-inline"
-                  onsubmit="return confirm('¿Eliminar esta asistencia?');">
-                <button type="submit" class="btn btn-danger">Eliminar</button>
-            </form>
-            <a class="btn btn-primary" asp-action="Edit" asp-route-id="@Model.Id">Editar</a>
-        }
-    </div>
+<h2 class="h3 mb-4">Asistencias de <strong>@studentName</strong></h2>
+<div class="mb-3">
+    <a asp-action="Index" class="btn btn-outline-secondary">← Volver a asistencias</a>
 </div>
 
-<div class="card">
-    <div class="card-body p-4">
-        <dl class="row mb-0">
-            <dt class="col-sm-3">Alumno</dt>
-            <dd class="col-sm-9">@(Model.Enrollment?.Student?.DisplayName ?? Model.Enrollment?.Student?.UserName)</dd>
-            <dt class="col-sm-3">Curso</dt>
-            <dd class="col-sm-9">
-                @if (Model.Enrollment?.Course is not null)
+@if (!lessonStatuses.Any())
+{
+    <div class="alert alert-info">No hay lecciones registradas en este curso.</div>
+}
+
+@if (lessonStatuses.Any())
+{
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Lección</th>
+                    <th>Fecha</th>
+                    <th class="text-center">Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var leccion in lessonStatuses.OrderBy(l => (DateTime)l.StartDate))
                 {
-                    <a asp-controller="Courses" asp-action="Details"
-                       asp-route-id="@Model.Enrollment.Course.Id">@Model.Enrollment.Course.Name</a>
+                    var status = (AttendanceStatus?)leccion.Status;
+                    var startDate = (DateTime)leccion.StartDate;
+                    var fechaTexto = startDate.ToString("dd/MM/yyyy HH:mm");
+                    var badgeClass = status switch
+                    {
+                        AttendanceStatus.Present => "bg-success",
+                        AttendanceStatus.Absent => "bg-danger",
+                        AttendanceStatus.Late => "bg-g2-amber",
+                        AttendanceStatus.Excused => "bg-info",
+                        _ => "bg-secondary text-dark"
+                    };
+                    var statusName = status switch
+                    {
+                        AttendanceStatus.Present => "Presente",
+                        AttendanceStatus.Absent => "Ausente",
+                        AttendanceStatus.Late => "Tarde",
+                        AttendanceStatus.Excused => "Justificado",
+                        _ => "Sin registrar"
+                    };
+                    <tr>
+                        <td>@leccion.LessonName</td>
+                        <td>@fechaTexto</td>
+                        <td class="text-center"><span class="badge @badgeClass">@statusName</span></td>
+                    </tr>
                 }
-            </dd>
-            <dt class="col-sm-3">Lección</dt>
-            <dd class="col-sm-9">
-                @if (Model.Lesson is not null)
-                {
-                    <a asp-controller="Lessons" asp-action="Details" asp-route-id="@Model.Lesson.Id">@Model.Lesson.Name</a>
-                }
-            </dd>
-            <dt class="col-sm-3">Fecha de la lección</dt>
-            <dd class="col-sm-9">@Model.Lesson?.StartDate.ToString("dd/MM/yyyy HH:mm")</dd>
-            <dt class="col-sm-3">Asistencia</dt>
-            <dd class="col-sm-9">@Html.DisplayFor(m => m.Status)</dd>
-        </dl>
+            </tbody>
+        </table>
     </div>
-    <div class="card-footer bg-transparent">
-        <a class="btn btn-outline-secondary" asp-action="Index">Volver a asistencias</a>
-    </div>
-</div>
+}
