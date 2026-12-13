@@ -636,3 +636,22 @@ main .accordion-button {
 .uiux-navbar .navbar-brand:focus {
   color: #fff;
 }
+
+
+/* Colores g2-amber para badges y botones (reemplazo legible de warning) */
+.bg-g2-amber {
+  background-color: var(--g2-amber-deep) !important;
+  color: #0d3d10 !important;
+}
+
+.text-g2-amber {
+  color: var(--g2-amber-deep) !important;
+}
+
+.btn-outline-g2-amber {
+  --bs-btn-color: var(--g2-amber-deep);
+  --bs-btn-border-color: var(--g2-amber-deep);
+  --bs-btn-hover-color: #0d3d10;
+  --bs-btn-hover-bg: var(--g2-amber);
+  --bs-btn-hover-border-color: var(--g2-amber);
+}

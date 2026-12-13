@@ -144,13 +144,18 @@
                             <div class="card-body d-flex flex-column">
                                 <div class="d-flex justify-content-between align-items-start mb-2">
                                     <span class="badge bg-warning text-dark">Examen</span>
-                                    <span class="fw-bold text-warning">@examen.FechaCierre?.ToString("dd/MM/yyyy HH:mm")</span>
+                                    <span class="fw-bold text-g2-amber">
+                                        @if(@examen.FechaCierre != null)
+                                            {
+                                                <text>Cierre: @examen.FechaCierre?.ToString("dd/MM/yyyy HH:mm")</text>
+                                            }
+                                    </span>
                                 </div>
                                 <h5 class="card-title mb-2">@examen.Title</h5>
                                 <p class="text-secondary small flex-grow-1">
                                     <strong>@examen.Course?.Name</strong>
                                 </p>
-                                <a class="btn btn-outline-warning mt-auto" asp-action="Details" asp-controller="Exams" asp-route-id="@examen.Id">
+                                <a class="btn btn-outline-g2-amber mt-auto" asp-action="Details" asp-controller="Exams" asp-route-id="@examen.Id">
                                     Ir al examen <i class="fa-solid fa-arrow-right ms-2"></i>
                                 </a>
                             </div>
