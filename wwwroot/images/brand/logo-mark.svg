@@ -1,9 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="AcademyNET">
-  <rect width="64" height="64" rx="15" fill="#ffb300"/>
-  <path d="M10 42.5c7.5-3.2 15-2.6 22 2 7-4.6 14.5-5.2 22-2V55c-7.5-3.2-15-2.6-22 2-7-4.6-14.5-5.2-22-2z" fill="#1b5e20"/>
-  <path d="M32 44.5V57" stroke="#ffb300" stroke-width="2" stroke-linecap="round"/>
-  <path d="M32 9 55 18.5 32 28 9 18.5z" fill="#0d3d10"/>
-  <path d="M19 23v7.5c0 3.6 26 3.6 26 0V23l-13 5.4z" fill="#0d3d10"/>
-  <path d="M51 20v10" stroke="#0d3d10" stroke-width="2.2" stroke-linecap="round"/>
-  <circle cx="51" cy="31.5" r="2.6" fill="#0d3d10"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <rect width="1024" height="1024" rx="240" fill="#F4A506"/>
+  <g fill="#174020">
+    <!-- Birrete: tabla -->
+    <path d="M65,322 L373,193 L683,322 L373,445 Z"/>
+    <!-- Birrete: base -->
+    <path d="M200,388 L373,457 L550,388 L550,480 Q545,495 473,508 L275,508 Q205,495 200,480 Z" transform="translate(0 -9.7) scale(1 1.025)"/>
+    <!-- Borla -->
+    <rect x="620" y="335" width="22" height="140"/>
+    <circle cx="631" cy="498" r="35"/>
+    <!-- Letra A (con hueco interior) -->
+    <path fill-rule="evenodd" d="M275,508 L473,508 L596,815 L495,815 L462,733 L286,733 L248,815 L152,815 Z M373,520 L431,657 L316,657 Z"/>
+    <!-- .NET alineado con la base de la A -->
+    <g transform="translate(0,36)">
+      <!-- Punto -->
+      <circle cx="613" cy="762" r="17"/>
+      <!-- N -->
+      <path d="M648,779 L648,662 L682,662 L740,735 L740,662 L772,662 L772,779 L738,779 L680,708 L680,779 Z" transform="translate(67.9 0) scale(0.895161 1)"/>
+      <!-- E -->
+      <path d="M792,662 L852,662 L852,685 L818,685 L818,708 L846,708 L846,732 L818,732 L818,756 L852,756 L852,779 L792,779 Z" transform="translate(-142 0) scale(1.16667 1)"/>
+      <!-- T -->
+      <path d="M862,662 L942,662 L942,685 L915,685 L915,779 L889,779 L889,685 L862,685 Z" transform="translate(-75.4 0) scale(1.0875 1)"/>
+    </g>
+  </g>
 </svg>
