@@ -199,7 +199,7 @@ public class EnrollmentsController : Controller
         return View("Form", new Enrollment());
     }
 
-    [Authorize(Roles = RoleNames.Student)]
+    [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Gestor + "," + RoleNames.Student)]
     [HttpGet]
     public IActionResult Edit(int id)
     {
@@ -218,7 +218,7 @@ public class EnrollmentsController : Controller
         return View("Form", enrollment);
     }
 
-    [Authorize(Roles = RoleNames.Student)]
+    [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Gestor + "," + RoleNames.Student)]
     [HttpPost]
     public IActionResult Save(Enrollment enrollment)
     {
@@ -246,8 +246,8 @@ public class EnrollmentsController : Controller
                 return NotFound();
             }
 
-            var isAdmin = User.IsInRole(RoleNames.Admin);
-            if (existing.StudentId != User.GetRequiredUserId() && !isAdmin)
+            var isStaff = User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Gestor);
+            if (existing.StudentId != User.GetRequiredUserId() && !isStaff)
             {
                 return Forbid();
             }
@@ -260,9 +260,10 @@ public class EnrollmentsController : Controller
             }
 
             existing.CourseId = enrollment.CourseId;
-            if (isAdmin)
+            if (isStaff)
             {
                 existing.IsPaid = enrollment.IsPaid;
+                existing.Status = existing.IsPaid ? EnrollmentStatus.Active : EnrollmentStatus.Pending;
             }
         }
 
