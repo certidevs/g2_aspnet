@@ -78,7 +78,7 @@ public class LessonsController : Controller
     public async Task<IActionResult> Details(int id)
     {
         var lesson = await context.Lessons
-            .Include(l => l.Course)
+            .Include(l => l.Course).ThenInclude(c => c.Enrollments).ThenInclude(e => e!.Student)
             .Include(l => l.Classroom)
             .Include(l => l.Attendances).ThenInclude(a => a.Enrollment).ThenInclude(e => e!.Student)
             .FirstOrDefaultAsync(l => l.Id == id);
@@ -145,7 +145,9 @@ public class LessonsController : Controller
     [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Teacher)]
     public async Task<IActionResult> Edit(int id)
     {
-        var lesson = await context.Lessons.FindAsync(id);
+        var lesson = await context.Lessons
+            .Include(l => l.Course)
+            .FirstOrDefaultAsync(l => l.Id == id);
 
         if (lesson == null)
         {
@@ -249,7 +251,9 @@ public class LessonsController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Delete(int id)
     {
-        var lesson = await context.Lessons.FindAsync(id);
+        var lesson = await context.Lessons
+            .Include(l => l.Course)
+            .FirstOrDefaultAsync(l => l.Id == id);
 
         if (lesson == null)
         {

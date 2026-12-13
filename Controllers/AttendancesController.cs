@@ -214,4 +214,32 @@ public class AttendancesController : Controller
             .Select(e => new { e.Id, Text = $"{e.Student?.DisplayName ?? e.Student?.UserName} · {e.Course?.Name}" });
         ViewBag.Enrollments = new SelectList(enrollments, "Id", "Text", attendance.EnrollmentId);
     }
+
+    // Cambia el estado de una asistencia (o la crea si no existe) sin recargar la página.
+    [HttpPost]
+    [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Teacher)]
+    public IActionResult SetStatus(int lessonId, int enrollmentId, AttendanceStatus status)
+    {
+        var attendance = context.Attendances
+            .FirstOrDefault(a => a.LessonId == lessonId && a.EnrollmentId == enrollmentId);
+
+        if (attendance == null)
+        {
+            attendance = new Attendance
+            {
+                LessonId = lessonId,
+                EnrollmentId = enrollmentId,
+                Status = status
+            };
+            context.Attendances.Add(attendance);
+        }
+        else
+        {
+            attendance.Status = status;
+            context.Attendances.Update(attendance);
+        }
+
+        context.SaveChanges();
+        return Json(new { success = true, status = status.ToString() });
+    }
 }
