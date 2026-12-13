@@ -21,6 +21,36 @@
             <input id="Search" name="search" value="@Model.Search" class="form-control"
                    placeholder="Nombre del curso" />
         </div>
+        <div class="col-md-auto">
+            <label for="Level" class="form-label">Nivel</label>
+            <select id="Level" name="level" class="form-select">
+                <option value="">Todos los niveles</option>
+                @if (Model.Level == CourseLevel.Beginner)
+                {
+                    <option value="Beginner" selected>Principiante</option>
+                }
+                else
+                {
+                    <option value="Beginner">Principiante</option>
+                }
+                @if (Model.Level == CourseLevel.Intermediate)
+                {
+                    <option value="Intermediate" selected>Intermedio</option>
+                }
+                else
+                {
+                    <option value="Intermediate">Intermedio</option>
+                }
+                @if (Model.Level == CourseLevel.Advanced)
+                {
+                    <option value="Advanced" selected>Avanzado</option>
+                }
+                else
+                {
+                    <option value="Advanced">Avanzado</option>
+                }
+            </select>
+        </div>
         <div class="col-md-auto"><button class="btn btn-primary" type="submit">Buscar</button></div>
     </div>
 </form>

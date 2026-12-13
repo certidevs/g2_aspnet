@@ -6,5 +6,6 @@ namespace G2AspNet.ViewModels.Courses;
 public sealed class CourseIndexViewModel
 {
     public string? Search { get; init; }
+    public CourseLevel? Level { get; init; }
     public List<CourseListItemViewModel> Courses { get; init; } = [];
 }

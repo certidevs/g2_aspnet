@@ -35,7 +35,7 @@ public class CoursesController : Controller
         return query.Where(c => c.TeacherId == userId);
     }
 
-    public IActionResult Index(string? search)
+    public IActionResult Index(string? search, CourseLevel? level)
     {
         var query = context.Courses.AsQueryable();
         if (!string.IsNullOrWhiteSpace(search))
@@ -43,9 +43,15 @@ public class CoursesController : Controller
             query = query.Where(course => course.Name.Contains(search));
         }
 
+        if (level.HasValue)
+        {
+            query = query.Where(course => course.Level == level.Value);
+        }
+
         var model = new CourseIndexViewModel
         {
             Search = search,
+            Level = level,
             Courses = query
                 .OrderBy(course => course.Name)
                 .Select(course => new CourseListItemViewModel { Course = course })
