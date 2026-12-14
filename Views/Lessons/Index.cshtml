@@ -22,18 +22,18 @@ else
     @foreach (var courseGroup in Model)
     {
         var currentId = courseIndex++;
-        <div class="accordion mb-4" id="accordionCourse@currentId">
+        <div class="accordion mb-4" id="accordionCourse-@currentId">
             <div class="accordion-item">
-                <h2 class="accordion-header" id="headingCourse@currentId">
+                <h2 class="accordion-header" id="headingCourse-@currentId">
                     <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                            data-bs-target="#collapseCourse@currentId" aria-expanded="false"
-                            aria-controls="collapseCourse@currentId">
+                            data-bs-target="#collapseCourse-@currentId" aria-expanded="false"
+                            aria-controls="collapseCourse-@currentId">
                         @courseGroup.Course.Name
                     </button>
                 </h2>
-                <div id="collapseCourse@currentId" class="accordion-collapse collapse"
-                     data-bs-parent="#accordionCourse@currentId"
-                     aria-labelledby="headingCourse@currentId">
+                <div id="collapseCourse-@currentId" class="accordion-collapse collapse"
+                     data-bs-parent="#accordionCourse-@currentId"
+                     aria-labelledby="headingCourse-@currentId">
                     <div class="accordion-body">
                         @if (!courseGroup.Days.Any())
                         {
