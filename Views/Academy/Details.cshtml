@@ -7,137 +7,192 @@
     var placeholderNum = placeholderRnd.Next(1, 4);
 }
 
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-    <h1 class="h2 mb-0">Detalle de centro</h1>
-    <div class="d-flex gap-2">
-        @if (User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Gestor))
-        {
-            <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="d-inline"
-                  onsubmit="return confirm('¿Eliminar este centro?');">
-                <button type="submit" class="btn btn-outline-danger">Eliminar</button>
-            </form>
-            <a class="btn btn-primary" asp-action="Edit" asp-route-id="@Model.Id">Editar</a>
-        }
-    </div>
+<!-- BANNER DEL CENTRO -->
+@* Foto del centro (o placeholder aleatorio si no tiene) *@
+<div class="academy-banner mb-4">
+    @if (!string.IsNullOrWhiteSpace(Model.ImageFileName))
+    {
+        <img src="@ImageStorage.GetUrl(Model.ImageFileName, G2AspNet.Services.ImageFolder.Academies)"
+             alt="Foto del centro" />
+    }
+    else
+    {
+        <img src="/uploads/academies/placeholder@placeholderNum.jpg"
+             alt="Placeholder del centro" />
+    }
 </div>
 
-@* Foto del centro (o placeholder aleatorio si no tiene) *@
-@if (!string.IsNullOrWhiteSpace(Model.ImageFileName))
-{
-    <div class="mb-3">
-        <img class="exam-photo" src="@ImageStorage.GetUrl(Model.ImageFileName, G2AspNet.Services.ImageFolder.Academies)" alt="Foto del centro" style="max-width: 100%; max-height: 300px; object-fit: cover; border-radius: 0.5rem;" />
-    </div>
-}
-else
-{
-    <div class="mb-3">
-        <img class="exam-photo" src="/uploads/academies/placeholder@placeholderNum.jpg" alt="Placeholder del centro" style="max-width: 100%; max-height: 300px; object-fit: cover; border-radius: 0.5rem;" />
-    </div>
-}
-
 <div class="card mb-4">
+
+    <!-- HEADER DE LA INFORMACIÓN DEL CENTRO -->
+    <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <h1 class="h4 mb-0">Información del centro</h1>
+
+        <div class="d-flex gap-2">
+            @if (User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Gestor))
+            {
+                <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="d-inline"
+                      onsubmit="return confirm('¿Eliminar este centro?');">
+                    <button type="submit" class="btn btn-outline-danger">Eliminar</button>
+                </form>
+
+                <a class="btn btn-primary" asp-action="Edit" asp-route-id="@Model.Id">Editar</a>
+            }
+        </div>
+    </div>
+
+    <!-- INFORMACIÓN DEL CENTRO -->
     <div class="card-body p-4">
         <h2 class="h4 mb-1">@Model.Name</h2>
         <p class="text-secondary">@Model.Description</p>
+
         <div class="d-flex align-items-center gap-3">
             <dl class="row mb-0 flex-grow-1">
                 <dt class="col-sm-3">Dirección</dt>
                 <dd class="col-sm-9">@Model.Address</dd>
+
                 <dt class="col-sm-3">Ciudad</dt>
                 <dd class="col-sm-9">@Model.City</dd>
+
                 <dt class="col-sm-3">Teléfono</dt>
                 <dd class="col-sm-9">@Model.Phone</dd>
             </dl>
-            <img class="img-fluid centro-educativo flex-shrink-0" src="~/images/centro-educativo.svg" alt="Centro educativo" />
+
+            <img class="img-fluid centro-educativo flex-shrink-0"
+                 src="~/images/centro-educativo.svg"
+                 alt="Centro educativo" />
         </div>
     </div>
+
+    <!-- FOOTER DE LA INFORMACIÓN DEL CENTRO -->
     <div class="card-footer bg-transparent">
         <a class="btn btn-outline-secondary" asp-action="Index">Volver a centros</a>
     </div>
+
 </div>
 
-<h2 class="h4">Aulas</h2>
-@if (User.Identity?.IsAuthenticated == true)
-{
-    @if (Model.Classrooms.Count == 0)
-    {
-        <div class="alert alert-info">Este centro todavía no tiene aulas.</div>
-    }
-    else
-    {
-        <div class="table-responsive border rounded mb-4">
-            <table class="table align-middle mb-0">
-                <thead>
-                    <tr>
-                        <th>Aula</th>
-                        <th>Tipo</th>
-                        <th>Capacidad</th>
-                        <th>Estado</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var classroom in Model.Classrooms.OrderBy(c => c.Name))
-                    {
-                        <tr>
-                            <td>
-                                <a asp-controller="Classroom" asp-action="Details" asp-route-id="@classroom.Id">@classroom.Name</a>
-                            </td>
-                            <td>@Html.DisplayFor(m => classroom.ClassroomType)</td>
-                            <td>@classroom.Capacity</td>
-                            <td>
-                                @if (classroom.IsActive)
-                                {
-                                    <span class="badge text-bg-success">Activa</span>
-                                }
-                                else
-                                {
-                                    <span class="badge text-bg-secondary">Inactiva</span>
-                                }
-                            </td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
-        </div>
-    }
-}
-else
-{
-    <div class="alert alert-info">Inicia sesión para ver las aulas.</div>
-}
+<div class="row g-4 mb-4">
 
-<h2 class="h4">Cursos</h2>
-@if (Model.Courses.Count == 0)
-{
-    <div class="alert alert-info">Este centro todavía no tiene cursos.</div>
-}
-else
-{
-    <div class="table-responsive border rounded">
-        <table class="table align-middle mb-0">
-            <thead>
-                <tr>
-                    <th>Curso</th>
-                    <th>Nivel</th>
-                    <th>Estado</th>
-                    <th>Empieza</th>
-                    <th>Termina</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var course in Model.Courses.OrderBy(c => c.StartDate))
+    <!-- AULAS -->
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header">
+                <h2 class="h5 mb-0">Aulas</h2>
+            </div>
+
+            <div class="card-body">
+                @if (User.Identity?.IsAuthenticated == true)
                 {
-                    <tr>
-                        <td>
-                            <a asp-controller="Courses" asp-action="Details" asp-route-id="@course.Id">@course.Name</a>
-                        </td>
-                        <td>@Html.DisplayFor(m => course.Level)</td>
-                        <td>@Html.DisplayFor(m => course.Status)</td>
-                        <td><span class="badge text-bg-secondary">@course.StartDate.ToString("dd/MM/yyyy")</span></td>
-                        <td><span class="badge text-bg-secondary">@course.EndDate.ToString("dd/MM/yyyy")</span></td>
-                    </tr>
+                    @if (Model.Classrooms.Count == 0)
+                    {
+                        <div class="alert alert-info mb-0">
+                            Este centro todavía no tiene aulas.
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="table-responsive">
+                            <table class="table align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Aula</th>
+                                        <th>Tipo</th>
+                                        <th>Capacidad</th>
+                                        <th>Estado</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var classroom in Model.Classrooms.OrderBy(c => c.Name))
+                                    {
+                                        <tr>
+                                            <td>
+                                                <a asp-controller="Classroom" asp-action="Details"
+                                                   asp-route-id="@classroom.Id">@classroom.Name</a>
+                                            </td>
+                                            <td>@Html.DisplayFor(m => classroom.ClassroomType)</td>
+                                            <td>@classroom.Capacity</td>
+                                            <td>
+                                                @if (classroom.IsActive)
+                                                {
+                                                    <span class="badge text-bg-success">Activa</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge text-bg-secondary">Inactiva</span>
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
                 }
-            </tbody>
-        </table>
+                else
+                {
+                    <div class="alert alert-info mb-0">
+                        Inicia sesión para ver las aulas.
+                    </div>
+                }
+            </div>
+        </div>
     </div>
-}
+
+    <!-- CURSOS -->
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header">
+                <h2 class="h5 mb-0">Cursos</h2>
+            </div>
+
+            <div class="card-body">
+                @if (Model.Courses.Count == 0)
+                {
+                    <div class="alert alert-info mb-0">
+                        Este centro todavía no tiene cursos.
+                    </div>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Curso</th>
+                                    <th>Nivel</th>
+                                    <th>Estado</th>
+                                    <th>Empieza</th>
+                                    <th>Termina</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var course in Model.Courses.OrderBy(c => c.StartDate))
+                                {
+                                    <tr>
+                                        <td>
+                                            <a asp-controller="Courses" asp-action="Details"
+                                               asp-route-id="@course.Id">@course.Name</a>
+                                        </td>
+                                        <td>@Html.DisplayFor(m => course.Level)</td>
+                                        <td>@Html.DisplayFor(m => course.Status)</td>
+                                        <td>
+                                            <span class="badge text-bg-secondary">
+                                                @course.StartDate.ToString("dd/MM/yyyy")
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <span class="badge text-bg-secondary">
+                                                @course.EndDate.ToString("dd/MM/yyyy")
+                                            </span>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+</div>
