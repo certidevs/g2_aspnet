@@ -594,8 +594,8 @@ public static class DbInitializer
                 TeacherId = teacher2.Id,
                 IsActive = true,
                 CreatedAt = DateTime.UtcNow,
-                FechaApertura = fechaAperturaExamenUtc,
-                FechaCierre = fechaCierreExamenUtc,
+                FechaApertura = ahoraExams.AddHours(-3),
+                FechaCierre = ahoraExams.AddHours(3),
                 MaxIntentos = 3,
                 ImageFileName = "placeholder3.jpg"
             };
