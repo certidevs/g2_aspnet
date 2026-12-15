@@ -4,15 +4,6 @@
 @{
     ViewData["Title"] = Model.Name;
 
-    string GetBadgeColor(AttendanceStatus s) => s switch
-    {
-        AttendanceStatus.Present => "bg-success",
-        AttendanceStatus.Absent => "bg-danger",
-        AttendanceStatus.Late => "bg-g2-amber",
-        AttendanceStatus.Excused => "bg-info",
-        _ => "bg-secondary text-dark"
-    };
-
     string GetButtonColor(AttendanceStatus s) => s switch
     {
         AttendanceStatus.Present => "success",

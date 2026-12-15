@@ -78,7 +78,7 @@ public class LessonsController : Controller
     public async Task<IActionResult> Details(int id)
     {
         var lesson = await context.Lessons
-            .Include(l => l.Course).ThenInclude(c => c.Enrollments).ThenInclude(e => e!.Student)
+            .Include(l => l.Course!).ThenInclude(c => c.Enrollments!).ThenInclude(e => e!.Student)
             .Include(l => l.Classroom)
             .Include(l => l.Attendances).ThenInclude(a => a.Enrollment).ThenInclude(e => e!.Student)
             .FirstOrDefaultAsync(l => l.Id == id);
