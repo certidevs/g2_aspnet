@@ -93,7 +93,10 @@ else
                             }
 
                             <h5 class="mb-0 fw-semibold">
-                                @classroom.Name
+                                <a class="stretched-link link-body-emphasis text-decoration-none"
+                                   asp-action="Details" asp-route-id="@classroom.Id">
+                                    @classroom.Name
+                                </a>
                             </h5>
 
                         </div>
@@ -117,7 +120,7 @@ else
                             <div>
                                 @if (classroom.Academy is not null)
                                 {
-                                    <a asp-controller="Academy" asp-action="Details" asp-route-id="@classroom.Academy.Id">
+                                    <a class="position-relative z-2" asp-controller="Academy" asp-action="Details" asp-route-id="@classroom.Academy.Id">
                                         @classroom.Academy.Name
                                     </a>
                                 }
@@ -149,11 +152,7 @@ else
                     </div>
 
                     <!-- ACCIONES -->
-                    <div class="card-footer bg-transparent d-flex flex-wrap gap-2">
-
-                        <a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@classroom.Id">
-                            Ver
-                        </a>
+                    <div class="card-footer bg-transparent d-flex flex-wrap gap-2 position-relative z-2">
 
                         @if (User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Gestor) ||
                     User.IsInRole(RoleNames.Teacher))
