@@ -25,7 +25,7 @@
 
 <h2 class="h3 mb-4">Asistencias</h2>
 
-@if (isStaff)
+-@if (isStaff)
 {
     <!-- Profesor/Gestor/Admin: acordeón por curso con alumnos -->
     var teacherCourses = ViewBag.TeacherCourses as IEnumerable<dynamic> ?? Enumerable.Empty<dynamic>();
@@ -41,10 +41,10 @@
                 var c = (dynamic)teacherCourses.ElementAt(i);
                 var estudiantes = (IEnumerable<dynamic>)c.Students;
                 <div class="accordion-item border-0 shadow-sm mb-2">
-                    <h2 class="accordion-header" id="headingCurso@i">
+                    <h2 class="accordion-header" id="headingCurso-@i">
                         <button class="accordion-button collapsed border-0" type="button" data-bs-toggle="collapse"
-                                data-bs-target="#collapseCurso@i" aria-expanded="false"
-                                aria-controls="collapseCurso@i">
+                                data-bs-target="#collapseCurso-@i" aria-expanded="false"
+                                aria-controls="collapseCurso-@i">
                             <div class="d-flex justify-content-between align-items-center w-100">
                                 <div>
                                     <i class="fa-solid fa-book me-2"></i>
@@ -53,7 +53,7 @@
                             </div>
                         </button>
                     </h2>
-                    <div id="collapseCurso@i" class="accordion-collapse collapse" aria-labelledby="headingCurso@i" data-bs-parent="#accordionAsistencias">
+                    <div id="collapseCurso-@i" class="accordion-collapse collapse" aria-labelledby="headingCurso-@i" data-bs-parent="#accordionAsistencias">
                         <div class="accordion-body">
                             <div class="table-responsive">
                                 <table class="table align-middle table-hover">
@@ -108,10 +108,10 @@ else
                 var curso = (dynamic)studentCourses.ElementAt(i);
                 var lecciones = (IEnumerable<dynamic>)curso.Lessons;
                 <div class="accordion-item border-0 shadow-sm mb-2">
-                    <h2 class="accordion-header" id="headingCurso@i">
+                    <h2 class="accordion-header" id="headingCurso-@i">
                         <button class="accordion-button collapsed border-0" type="button" data-bs-toggle="collapse"
-                                data-bs-target="#collapseCurso@i" aria-expanded="false"
-                                aria-controls="collapseCurso@i">
+                                data-bs-target="#collapseCurso-@i" aria-expanded="false"
+                                aria-controls="collapseCurso-@i">
                             <div class="d-flex justify-content-between align-items-center w-100">
                                     <div>
                                         <i class="fa-solid fa-book me-2"></i>
@@ -120,7 +120,7 @@ else
                                 </div>
                         </button>
                     </h2>
-                    <div id="collapseCurso@i" class="accordion-collapse collapse" aria-labelledby="headingCurso@i" data-bs-parent="#accordionAsistencias">
+                    <div id="collapseCurso-@i" class="accordion-collapse collapse" aria-labelledby="headingCurso-@i" data-bs-parent="#accordionAsistencias">
                         <div class="accordion-body">
                             <div class="table-responsive">
                                 <table class="table align-middle table-hover">
