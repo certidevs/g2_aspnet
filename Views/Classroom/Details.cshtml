@@ -8,7 +8,7 @@
     @if (User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Teacher))
     {
         <div class="d-flex gap-2">
-            <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="d-inline" onsubmit="return confirm('¿Eliminar esta aula?');"><button type="submit" class="btn btn-danger">Eliminar</button></form>
+            <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="d-inline" onsubmit="return confirm('¿Eliminar esta aula?');"><button type="submit" class="btn btn-outline-danger">Eliminar</button></form>
             <a class="btn btn-primary" asp-action="Edit" asp-route-id="@Model.Id">Editar</a>
         </div>
     }

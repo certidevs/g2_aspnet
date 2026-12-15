@@ -89,10 +89,10 @@ else
                     <div class="card-footer bg-transparent d-flex flex-wrap gap-2">
                         @if (isStaff)
                         {
-                            <a class="btn btn-sm btn-primary" asp-action="Edit" asp-route-id="@item.Course.Id">Editar</a>
+                            <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@item.Course.Id">Editar</a>
                             <form asp-action="Delete" asp-route-id="@item.Course.Id" method="post" class="d-inline"
                                   onsubmit="return confirm('¿Borrar este curso?'); event.stopPropagation();">
-                                <button class="btn btn-sm btn-danger" type="submit">Borrar</button>
+                                <button class="btn btn-sm btn-outline-danger" type="submit">Borrar</button>
                             </form>
                         }
                     </div>
