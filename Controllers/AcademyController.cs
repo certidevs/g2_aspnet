@@ -10,7 +10,10 @@ namespace G2AspNet.Controllers;
 public class AcademyController(ApplicationDbContext context, ImageStorage images) : Controller
 {
     private readonly ImageStorage images = images;
-    public async Task<IActionResult> Index(string? search, string? city)
+    public async Task<IActionResult> Index(
+        string? search,
+        string? city,
+        AutonomousCommunityType? autonomousCommunity)
     {
         var query = context.Academies.AsQueryable();
 
@@ -21,12 +24,34 @@ public class AcademyController(ApplicationDbContext context, ImageStorage images
             query = query.Where(a => a.Name.ToLower().Contains(search.ToLower()));
         }
 
-        if (city != null) query = query.Where(a => a.City == city);
+        if (autonomousCommunity.HasValue)
+        {
+            query = query.Where(a => a.AutonomousCommunity == autonomousCommunity.Value);
+        }
+
+        if (!string.IsNullOrWhiteSpace(city))
+        {
+            query = query.Where(a => a.City == city);
+        }
 
         ViewBag.Search = search;
         ViewBag.City = city;
+        ViewBag.SelectedCommunity = autonomousCommunity.HasValue
+            ? ((int)autonomousCommunity.Value).ToString()
+            : null;
 
         var academies = await query.OrderBy(a => a.Name).ToListAsync();
+        var cityQuery = context.Academies.AsQueryable();
+        if (autonomousCommunity.HasValue)
+        {
+            cityQuery = cityQuery.Where(a => a.AutonomousCommunity == autonomousCommunity.Value);
+        }
+
+        ViewBag.Cities = await cityQuery
+            .Select(a => a.City)
+            .Distinct()
+            .OrderBy(academyCity => academyCity)
+            .ToListAsync();
         ViewBag.AcademiesByCity = academies.GroupBy(a => a.City).OrderBy(g => g.Key).ToList();
         return View(academies);
     }
@@ -165,6 +190,7 @@ public class AcademyController(ApplicationDbContext context, ImageStorage images
             existing.Description = academy.Description;
             existing.Address = academy.Address;
             existing.City = academy.City;
+            existing.AutonomousCommunity = academy.AutonomousCommunity;
             existing.Phone = academy.Phone;
 
             // Guardar imagen si se subió, o quitarla, o mantener la actual

@@ -4,7 +4,10 @@
     ViewData["Title"] = "Centros";
     var search = ViewBag.Search as string;
     var city = ViewBag.City as string;
-    var academiesByCity = ViewBag.AcademiesByCity as IEnumerable<IGrouping<string, Academy>> ?? Enumerable.Empty<IGrouping<string, Academy>>();
+    var academiesByCommunity = Model
+        .GroupBy(a => a.AutonomousCommunity)
+        .OrderBy(g => g.Key); 
+        
     var placeholderRnd = new Random();
     var placeholderNum = placeholderRnd.Next(1, 4);
 }
@@ -18,16 +21,53 @@
 </div>
 
 <form method="get" class="card card-body mb-4">
-    @if (!string.IsNullOrEmpty(city))
-    {
-        <input type="hidden" name="city" value="@city" />
-    }
-    <div class="row g-2 align-items-end">
-        <div class="col-md">
-            <label for="Search" class="form-label">Buscar</label>
-            <input id="Search" name="search" value="@search" class="form-control" placeholder="Nombre del centro" />
+    <div class="row g-3 align-items-end">
+
+        <!-- BÚSQUEDA POR NOMBRE -->
+        <div class="col-md-4">
+            <label for="Search" class="form-label">Nombre del centro</label>
+            <input id="Search" name="search" value="@search" class="form-control" placeholder="Buscar centro..." />
         </div>
-        <div class="col-md-auto"><button class="btn btn-primary" type="submit">Buscar</button></div>
+
+        <!-- FILTRO POR COMUNIDAD AUTÓNOMA -->
+        <div class="col-md-3">
+            <label for="autonomousCommunity" class="form-label">
+                Comunidad autónoma
+            </label>
+            <select name="autonomousCommunity" id="autonomousCommunity" class="form-select">
+                <option value="">Todas las comunidades</option>
+
+                @foreach (var community in Html.GetEnumSelectList<AutonomousCommunityType>())
+                {
+                    <option value="@community.Value" selected="@(ViewBag.SelectedCommunity == community.Value)">
+                        @community.Text
+                    </option>
+                }
+            </select>
+        </div>
+
+        <!-- FILTRO POR CIUDAD -->
+        <div class="col-md-3">
+            <label for="city" class="form-label">Ciudad</label>
+            <select name="city" id="city" class="form-select">
+                <option value="">Todas las ciudades</option>
+
+                @foreach (var cityOption in ViewBag.Cities)
+                {
+                    <option value="@cityOption" selected="@(ViewBag.City == cityOption)">
+                        @cityOption
+                    </option>
+                }
+            </select>
+        </div>
+
+        <!-- BOTÓN -->
+        <div class="col-md-2">
+            <button class="btn btn-primary w-100" type="submit">
+                Filtrar
+            </button>
+        </div>
+
     </div>
 </form>
 
@@ -47,50 +87,85 @@ else
 {
     <p class="text-secondary">Total: @Model.Count</p>
 
-    @foreach (var group in academiesByCity)
-    {
-        <div class="mb-4">
-            <div class="d-flex align-items-center gap-2 mb-3">
-                <h3 class="h5 mb-0">@group.Key</h3>
-                <span class="badge bg-primary">@group.Count()</span>
-            </div>
-            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-                @foreach (var academy in group)
-                {
-                    <div class="col">
-                        <div class="card h-100">
-                            <div class="card-body">
+    @foreach (var group in academiesByCommunity)
+{
+    <div class="mb-4">
+
+        <!-- CABECERA DE COMUNIDAD -->
+        <div class="d-flex align-items-center gap-2 mb-3">
+            <h3 class="h5 mb-0">
+                @Html.DisplayFor(m => group.Key)
+            </h3>
+            <span class="badge bg-primary">@group.Count()</span>
+        </div>
+
+        <!-- TARJETAS DE CENTROS -->
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+
+            @foreach (var academy in group)
+            {
+                <div class="col">
+                    <div class="card h-100">
+
+                        <div class="card-body">
+
                             @if (!string.IsNullOrWhiteSpace(academy.ImageFileName))
                             {
-                            <img class="card-img-top" src="@ImageStorage.GetUrl(academy.ImageFileName, G2AspNet.Services.ImageFolder.Academies)" alt="Foto del centro" style="width: 100%; height: 150px; object-fit: cover; border-top-left-radius: 0.5rem; border-top-right-radius: 0.5rem;" />
+                                <img class="card-img-top"
+                                     src="@ImageStorage.GetUrl(academy.ImageFileName, G2AspNet.Services.ImageFolder.Academies)"
+                                     alt="Foto del centro"
+                                     style="width: 100%; height: 150px; object-fit: cover; border-top-left-radius: 0.5rem; border-top-right-radius: 0.5rem;" />
                             }
                             else
                             {
-                            <img class="card-img-top" src="/uploads/academies/placeholder@placeholderNum.jpg" alt="Placeholder del centro" style="width: 100%; height: 150px; object-fit: cover; border-top-left-radius: 0.5rem; border-top-right-radius: 0.5rem;" />
+                                <img class="card-img-top"
+                                     src="/uploads/academies/placeholder@placeholderNum.jpg"
+                                     alt="Placeholder del centro"
+                                     style="width: 100%; height: 150px; object-fit: cover; border-top-left-radius: 0.5rem; border-top-right-radius: 0.5rem;" />
                             }
-                                    <h5 class="card-title">@academy.Name</h5>
-                                <h6 class="card-subtitle mb-2 text-muted">@academy.City</h6>
-                                <p class="card-text text-secondary small">@academy.Address</p>
-                                @if (!string.IsNullOrWhiteSpace(academy.Phone))
-                                {
-                                    <p class="card-text small"><strong>Tel:</strong> @academy.Phone</p>
-                                }
-                            </div>
-                            <div class="card-footer bg-transparent d-flex flex-wrap gap-2">
-                                <a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@academy.Id">Ver</a>
-                                @if (User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Gestor))
-                                {
-                                    <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@academy.Id">Editar</a>
-                                    <form asp-action="Delete" asp-route-id="@academy.Id" method="post" class="d-inline"
-                                          onsubmit="return confirm('¿Eliminar este centro?');">
-                                        <button class="btn btn-sm btn-outline-danger" type="submit">Eliminar</button>
-                                    </form>
-                                }
-                            </div>
+
+                            <h5 class="card-title">@academy.Name</h5>
+                            <h6 class="card-subtitle mb-2 text-muted">@academy.City</h6>
+                            <p class="card-text text-secondary small">@academy.Address</p>
+
+                            @if (!string.IsNullOrWhiteSpace(academy.Phone))
+                            {
+                                <p class="card-text small">
+                                    <strong>Tel:</strong> @academy.Phone
+                                </p>
+                            }
+
+                        </div>
+
+                        <div class="card-footer bg-transparent d-flex flex-wrap gap-2">
+
+                            <a class="btn btn-sm btn-outline-primary"
+                               asp-action="Details" asp-route-id="@academy.Id">
+                                Ver
+                            </a>
+
+                            @if (User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Gestor))
+                            {
+                                <a class="btn btn-sm btn-outline-secondary"
+                                   asp-action="Edit" asp-route-id="@academy.Id">
+                                    Editar
+                                </a>
+
+                                <form asp-action="Delete" asp-route-id="@academy.Id"
+                                      method="post" class="d-inline"
+                                      onsubmit="return confirm('¿Eliminar este centro?');">
+                                    <button class="btn btn-sm btn-outline-danger" type="submit">
+                                        Eliminar
+                                    </button>
+                                </form>
+                            }
+
                         </div>
                     </div>
-                }
-            </div>
+                </div>
+            }
+
         </div>
-    }
+    </div>
+}
 }

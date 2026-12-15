@@ -18,6 +18,8 @@ public class Academy
     [Required(ErrorMessage = "La ciudad es obligatoria.")]
     [StringLength(100, MinimumLength = 2, ErrorMessage = "La ciudad debe tener entre 2 y 100 caracteres.")]
     public string City { get; set; } = string.Empty;
+    [Required(ErrorMessage = "La comunidad autónoma es obligatoria.")]
+    public AutonomousCommunityType AutonomousCommunity { get; set; }
     [Phone(ErrorMessage = "Por favor ingrese un número de teléfono válido.")]
     public string? Phone { get; set; }
 
