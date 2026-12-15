@@ -4,16 +4,18 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using G2AspNet.Data;
 using G2AspNet.Models;
+using G2AspNet.Utilities;
 
 namespace G2AspNet.Controllers;
 
 public class ClassroomController(ApplicationDbContext context) : Controller
 {
 [Authorize]
-    public async Task<IActionResult> Index(string? city, ClassroomType? classroomType)
+    public async Task<IActionResult> Index(string? city, ClassroomType? classroomType, int? courseId)
     {
         var classrooms = context.Classrooms
             .Include(c => c.Academy)
+            .Include(c => c.Lessons).ThenInclude(l => l.Course)
             .AsQueryable();
 
         var cities = await context.Academies
@@ -22,9 +24,36 @@ public class ClassroomController(ApplicationDbContext context) : Controller
             .OrderBy(c => c)
             .ToListAsync();
 
+        // Cursos que tienen lecciones asignadas a aulas (para el filtro)
+        // Filtrados por rol igual que las aulas: alumno ve sus cursos, profesor los suyos
+        var userId = User.GetRequiredUserId();
+        bool isAdminOrGestor = User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Gestor);
+
+        var coursesQuery = context.Courses
+            .Where(c => c.Lessons.Any(l => l.ClassroomId != null));
+
+        if (!isAdminOrGestor)
+        {
+            if (User.IsInRole(RoleNames.Teacher))
+            {
+                coursesQuery = coursesQuery.Where(c => c.TeacherId == userId);
+            }
+            else if (User.IsInRole(RoleNames.Student))
+            {
+                coursesQuery = coursesQuery.Where(c => c.Enrollments.Any(e => e.StudentId == userId));
+            }
+        }
+
+        var courses = await coursesQuery
+            .OrderBy(c => c.Name)
+            .Select(c => new { c.Id, c.Name })
+            .ToListAsync();
+
         ViewBag.Cities = cities;
         ViewBag.SelectedCity = city;
         ViewBag.SelectedClassroomType = classroomType;
+        ViewBag.Courses = courses;
+        ViewBag.SelectedCourseId = courseId;
 
         if (!string.IsNullOrEmpty(city))
         {
@@ -35,6 +64,31 @@ public class ClassroomController(ApplicationDbContext context) : Controller
         if (classroomType.HasValue)
         {
             classrooms = classrooms.Where(c => c.ClassroomType == classroomType.Value);
+        }
+        if (courseId.HasValue)
+        {
+            classrooms = classrooms.Where(c => c.Lessons.Any(l => l.CourseId == courseId.Value));
+        }
+
+        // Filtrado por rol: el alumno solo ve aulas de cursos en los que está matriculado;
+        // el profesor solo ve aulas de cursos que imparte. Admin y Gestor ven todas.
+
+        if (!isAdminOrGestor)
+        {
+            classrooms = classrooms.Include(c => c.Lessons).ThenInclude(l => l.Course);
+
+            if (User.IsInRole(RoleNames.Teacher))
+            {
+#pragma warning disable CS8602 // Dereference of a possibly null reference.
+                classrooms = classrooms.Where(c => c.Lessons.Any(l => l.Course!.TeacherId == userId));
+#pragma warning restore CS8602 // Dereference of a possibly null reference.
+            }
+            else if (User.IsInRole(RoleNames.Student))
+            {
+#pragma warning disable CS8602 // Dereference of a possibly null reference.
+                classrooms = classrooms.Where(c => c.Lessons.Any(l => l.Course!.Enrollments.Any(e => e.StudentId == userId)));
+#pragma warning restore CS8602 // Dereference of a possibly null reference.
+            }
         }
 
         var result = await classrooms

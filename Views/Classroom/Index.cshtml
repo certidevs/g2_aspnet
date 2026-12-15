@@ -14,7 +14,7 @@
 <form method="get" asp-action="Index" class="mb-3">
     <div class="row g-3">
 
-        <div class="col-md-5">
+        <div class="col-md-4">
             <label for="city" class="form-label">Ciudad</label>
             <select name="city" id="city" class="form-select">
                 <option value="">Todas las ciudades</option>
@@ -28,7 +28,7 @@
             </select>
         </div>
 
-        <div class="col-md-5">
+        <div class="col-md-4">
             <label for="classroomType" class="form-label">Modalidad</label>
             <select name="classroomType" id="classroomType" class="form-select">
                 <option value="">Todas las modalidades</option>
@@ -42,7 +42,21 @@
             </select>
         </div>
 
-        <div class="col-md-2 d-flex align-items-end">
+        <div class="col-md-3">
+            <label for="courseId" class="form-label">Curso</label>
+            <select name="courseId" id="courseId" class="form-select">
+                <option value="">Todos los cursos</option>
+
+                @foreach (var course in ViewBag.Courses)
+                {
+                    <option value="@course.Id" selected="@(ViewBag.SelectedCourseId == course.Id)">
+                        @course.Name
+                    </option>
+                }
+            </select>
+        </div>
+
+        <div class="col-md-1 d-flex align-items-end">
             <button type="submit" class="btn btn-primary w-100">Filtrar</button>
         </div>
 
@@ -63,7 +77,7 @@ else
         {
             <div class="col-md-6">
 
-                <div class="card h-100 shadow-sm">
+                <div class="card h-100 grade-card">
 
                     <!-- CABECERA -->
                     <div class="card-header d-flex justify-content-between align-items-center">
@@ -115,19 +129,53 @@ else
                     <!-- INFORMACIÓN -->
                     <div class="card-body">
 
-                        <div class="mb-3">
-                            <small class="text-secondary">Centro</small>
-                            <div>
-                                @if (classroom.Academy is not null)
-                                {
-                                    <a class="position-relative z-2" asp-controller="Academy" asp-action="Details" asp-route-id="@classroom.Academy.Id">
-                                        @classroom.Academy.Name
-                                    </a>
-                                }
-                                else
-                                {
-                                    <span>No asignado</span>
-                                }
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <small class="text-secondary">Centro</small>
+                                <div>
+                                    @if (classroom.Academy is not null)
+                                    {
+                                        <a class="position-relative z-2" asp-controller="Academy" asp-action="Details" asp-route-id="@classroom.Academy.Id">
+                                            @classroom.Academy.Name
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        <span>No asignado</span>
+                                    }
+                                </div>
+                            </div>
+
+                            <div class="col-6">
+                                <small class="text-secondary">Cursos</small>
+                                <div class="d-flex flex-column gap-1">
+                                    @{
+                                        var courses = classroom.Lessons
+                                            .Where(l => l.Course != null)
+                                            .Select(l => l.Course!)
+                                            .DistinctBy(c => c.Id)
+                                            .ToList();
+                                    }
+                                    @if (courses.Any())
+                                    {
+                                        var displayCourses = courses.Take(3).ToList();
+                                        foreach (var course in displayCourses)
+                                        {
+                                            <a class="text-decoration-none small"
+                                               asp-controller="Courses" asp-action="Details" asp-route-id="@course.Id">
+                                                @course.Name
+                                            </a>
+                                        }
+                                        @if (courses.Count > 3)
+                                        {
+                                            <span class="text-secondary small">...</span>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <span class="text-secondary">Sin cursos asignados</span>
+                                    }
+                                </div>
                             </div>
                         </div>
 
