@@ -4,8 +4,8 @@ namespace G2AspNet.Models;
 
 public enum ClassroomType
 {
-    [Display(Name = "Física")]
-    Physic,
+    [Display(Name = "Presencial")]
+    InPerson,
 
     [Display(Name = "Telemática")]
     Online

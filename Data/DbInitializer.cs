@@ -130,67 +130,67 @@ public static class DbInitializer
             var innovationAcademy = context.Academies.First(a => a.Name == "Innovation Academy");
 
             context.Classrooms.AddRange(
-                new Classroom { Name = "Primer Año", Capacity = 30, ClassroomType = ClassroomType.Physic, IsActive = true, Academy = adeccoSchool },
-                new Classroom { Name = "Segundo Año", Capacity = 25, ClassroomType = ClassroomType.Physic, IsActive = false, Academy = adeccoSchool },
+                new Classroom { Name = "Primer Año", Capacity = 30, ClassroomType = ClassroomType.InPerson, IsActive = true, Academy = adeccoSchool },
+                new Classroom { Name = "Segundo Año", Capacity = 25, ClassroomType = ClassroomType.InPerson, IsActive = false, Academy = adeccoSchool },
                 new Classroom { Name = "Adecco Online", Capacity = 15, ClassroomType = ClassroomType.Online, MeetingUrl = "https://meet.adecco.com/aula1", IsActive = true, Academy = adeccoSchool },
-                new Classroom { Name = "Sala Norte", Capacity = 28, ClassroomType = ClassroomType.Physic, IsActive = true, Academy = adeccoSchool },
+                new Classroom { Name = "Sala Norte", Capacity = 28, ClassroomType = ClassroomType.InPerson, IsActive = true, Academy = adeccoSchool },
 
-                new Classroom { Name = "Historia Moderna", Capacity = 40, ClassroomType = ClassroomType.Physic, IsActive = true, Academy = espanaEduca },
-                new Classroom { Name = "Matemáticas A", Capacity = 32, ClassroomType = ClassroomType.Physic, IsActive = true, Academy = espanaEduca },
-                new Classroom { Name = "Lengua Castellana", Capacity = 30, ClassroomType = ClassroomType.Physic, IsActive = true, Academy = espanaEduca },
+                new Classroom { Name = "Historia Moderna", Capacity = 40, ClassroomType = ClassroomType.InPerson, IsActive = true, Academy = espanaEduca },
+                new Classroom { Name = "Matemáticas A", Capacity = 32, ClassroomType = ClassroomType.InPerson, IsActive = true, Academy = espanaEduca },
+                new Classroom { Name = "Lengua Castellana", Capacity = 30, ClassroomType = ClassroomType.InPerson, IsActive = true, Academy = espanaEduca },
                 new Classroom { Name = "Aula Virtual ESO", Capacity = 50, ClassroomType = ClassroomType.Online, MeetingUrl = "https://campus.espanaeduca.es/eso", IsActive = true, Academy = espanaEduca },
 
-                new Classroom { Name = "Aula de Programación", Capacity = 15, ClassroomType = ClassroomType.Physic, IsActive = true, Academy = institutoTecnologia },
-                new Classroom { Name = "Laboratorio de Redes", Capacity = 18, ClassroomType = ClassroomType.Physic, IsActive = true, Academy = institutoTecnologia },
-                new Classroom { Name = "Laboratorio de Sistemas", Capacity = 25, ClassroomType = ClassroomType.Physic, IsActive = true, Academy = institutoTecnologia },
+                new Classroom { Name = "Aula de Programación", Capacity = 15, ClassroomType = ClassroomType.InPerson, IsActive = true, Academy = institutoTecnologia },
+                new Classroom { Name = "Laboratorio de Redes", Capacity = 18, ClassroomType = ClassroomType.InPerson, IsActive = true, Academy = institutoTecnologia },
+                new Classroom { Name = "Laboratorio de Sistemas", Capacity = 25, ClassroomType = ClassroomType.InPerson, IsActive = true, Academy = institutoTecnologia },
                 new Classroom { Name = "Campus Virtual de Informática", Capacity = 30, ClassroomType = ClassroomType.Online, MeetingUrl = "https://meet.example.com/informatica", IsActive = true, Academy = institutoTecnologia },
 
-                new Classroom { Name = "Programación Web", Capacity = 24, ClassroomType = ClassroomType.Physic, IsActive = true, Academy = techMasters },
-                new Classroom { Name = "Angular Lab", Capacity = 20, ClassroomType = ClassroomType.Physic, IsActive = true, Academy = techMasters },
-                new Classroom { Name = "NET Advanced", Capacity = 18, ClassroomType = ClassroomType.Physic, IsActive = true, Academy = techMasters },
+                new Classroom { Name = "Programación Web", Capacity = 24, ClassroomType = ClassroomType.InPerson, IsActive = true, Academy = techMasters },
+                new Classroom { Name = "Angular Lab", Capacity = 20, ClassroomType = ClassroomType.InPerson, IsActive = true, Academy = techMasters },
+                new Classroom { Name = "NET Advanced", Capacity = 18, ClassroomType = ClassroomType.InPerson, IsActive = true, Academy = techMasters },
                 new Classroom { Name = "DevOps Online", Capacity = 30, ClassroomType = ClassroomType.Online, MeetingUrl = "https://techmasters.com/devops", IsActive = true, Academy = techMasters },
 
-                new Classroom { Name = "Finanzas 101", Capacity = 25, ClassroomType = ClassroomType.Physic, IsActive = true, Academy = businessAcademy },
-                new Classroom { Name = "Dirección Estratégica", Capacity = 22, ClassroomType = ClassroomType.Physic, IsActive = true, Academy = businessAcademy },
-                new Classroom { Name = "Gestión de Equipos", Capacity = 20, ClassroomType = ClassroomType.Physic, IsActive = false, Academy = businessAcademy },
+                new Classroom { Name = "Finanzas 101", Capacity = 25, ClassroomType = ClassroomType.InPerson, IsActive = true, Academy = businessAcademy },
+                new Classroom { Name = "Dirección Estratégica", Capacity = 22, ClassroomType = ClassroomType.InPerson, IsActive = true, Academy = businessAcademy },
+                new Classroom { Name = "Gestión de Equipos", Capacity = 20, ClassroomType = ClassroomType.InPerson, IsActive = false, Academy = businessAcademy },
                 new Classroom { Name = "MBA Virtual", Capacity = 45, ClassroomType = ClassroomType.Online, MeetingUrl = "https://businessacademy.edu/mba", IsActive = true, Academy = businessAcademy },
 
-                new Classroom { Name = "SEO Fundamentals", Capacity = 16, ClassroomType = ClassroomType.Physic, IsActive = true, Academy = digitalSkillsHub },
-                new Classroom { Name = "Google Ads Pro", Capacity = 18, ClassroomType = ClassroomType.Physic, IsActive = true, Academy = digitalSkillsHub },
-                new Classroom { Name = "Social Media Lab", Capacity = 20, ClassroomType = ClassroomType.Physic, IsActive = true, Academy = digitalSkillsHub },
+                new Classroom { Name = "SEO Fundamentals", Capacity = 16, ClassroomType = ClassroomType.InPerson, IsActive = true, Academy = digitalSkillsHub },
+                new Classroom { Name = "Google Ads Pro", Capacity = 18, ClassroomType = ClassroomType.InPerson, IsActive = true, Academy = digitalSkillsHub },
+                new Classroom { Name = "Social Media Lab", Capacity = 20, ClassroomType = ClassroomType.InPerson, IsActive = true, Academy = digitalSkillsHub },
                 new Classroom { Name = "Marketing Online", Capacity = 35, ClassroomType = ClassroomType.Online, MeetingUrl = "https://dshub.es/online", IsActive = true, Academy = digitalSkillsHub },
 
-                new Classroom { Name = "Diseño UX", Capacity = 15, ClassroomType = ClassroomType.Physic, IsActive = true, Academy = creativeDesignLab },
-                new Classroom { Name = "Diseño UI", Capacity = 15, ClassroomType = ClassroomType.Physic, IsActive = true, Academy = creativeDesignLab },
-                new Classroom { Name = "Figma Studio", Capacity = 20, ClassroomType = ClassroomType.Physic, IsActive = true, Academy = creativeDesignLab },
-                new Classroom { Name = "Arte Digital", Capacity = 25, ClassroomType = ClassroomType.Physic, IsActive = false, Academy = creativeDesignLab },
+                new Classroom { Name = "Diseño UX", Capacity = 15, ClassroomType = ClassroomType.InPerson, IsActive = true, Academy = creativeDesignLab },
+                new Classroom { Name = "Diseño UI", Capacity = 15, ClassroomType = ClassroomType.InPerson, IsActive = true, Academy = creativeDesignLab },
+                new Classroom { Name = "Figma Studio", Capacity = 20, ClassroomType = ClassroomType.InPerson, IsActive = true, Academy = creativeDesignLab },
+                new Classroom { Name = "Arte Digital", Capacity = 25, ClassroomType = ClassroomType.InPerson, IsActive = false, Academy = creativeDesignLab },
 
-                new Classroom { Name = "Coding Basics", Capacity = 30, ClassroomType = ClassroomType.Physic, IsActive = true, Academy = futureCoders },
-                new Classroom { Name = "Java Essentials", Capacity = 24, ClassroomType = ClassroomType.Physic, IsActive = true, Academy = futureCoders },
-                new Classroom { Name = "Python Lab", Capacity = 20, ClassroomType = ClassroomType.Physic, IsActive = true, Academy = futureCoders },
+                new Classroom { Name = "Coding Basics", Capacity = 30, ClassroomType = ClassroomType.InPerson, IsActive = true, Academy = futureCoders },
+                new Classroom { Name = "Java Essentials", Capacity = 24, ClassroomType = ClassroomType.InPerson, IsActive = true, Academy = futureCoders },
+                new Classroom { Name = "Python Lab", Capacity = 20, ClassroomType = ClassroomType.InPerson, IsActive = true, Academy = futureCoders },
                 new Classroom { Name = "Bootcamp Remote", Capacity = 40, ClassroomType = ClassroomType.Online, MeetingUrl = "https://futurecoders.dev/remote", IsActive = true, Academy = futureCoders },
 
-                new Classroom { Name = "English A1", Capacity = 22, ClassroomType = ClassroomType.Physic, IsActive = true, Academy = globalLanguages },
-                new Classroom { Name = "English C1", Capacity = 18, ClassroomType = ClassroomType.Physic, IsActive = true, Academy = globalLanguages },
-                new Classroom { Name = "French B1", Capacity = 20, ClassroomType = ClassroomType.Physic, IsActive = true, Academy = globalLanguages },
+                new Classroom { Name = "English A1", Capacity = 22, ClassroomType = ClassroomType.InPerson, IsActive = true, Academy = globalLanguages },
+                new Classroom { Name = "English C1", Capacity = 18, ClassroomType = ClassroomType.InPerson, IsActive = true, Academy = globalLanguages },
+                new Classroom { Name = "French B1", Capacity = 20, ClassroomType = ClassroomType.InPerson, IsActive = true, Academy = globalLanguages },
                 new Classroom { Name = "German Online", Capacity = 30, ClassroomType = ClassroomType.Online, MeetingUrl = "https://languages.global/german", IsActive = true, Academy = globalLanguages },
 
-                new Classroom { Name = "Machine Learning", Capacity = 20, ClassroomType = ClassroomType.Physic, IsActive = true, Academy = dataScienceAcademy },
-                new Classroom { Name = "Data Analytics", Capacity = 25, ClassroomType = ClassroomType.Physic, IsActive = true, Academy = dataScienceAcademy },
-                new Classroom { Name = "Power BI Lab", Capacity = 18, ClassroomType = ClassroomType.Physic, IsActive = false, Academy = dataScienceAcademy },
+                new Classroom { Name = "Machine Learning", Capacity = 20, ClassroomType = ClassroomType.InPerson, IsActive = true, Academy = dataScienceAcademy },
+                new Classroom { Name = "Data Analytics", Capacity = 25, ClassroomType = ClassroomType.InPerson, IsActive = true, Academy = dataScienceAcademy },
+                new Classroom { Name = "Power BI Lab", Capacity = 18, ClassroomType = ClassroomType.InPerson, IsActive = false, Academy = dataScienceAcademy },
                 new Classroom { Name = "Big Data Online", Capacity = 45, ClassroomType = ClassroomType.Online, MeetingUrl = "https://datascience.academy/bigdata", IsActive = true, Academy = dataScienceAcademy },
 
-                new Classroom { Name = "Ethical Hacking", Capacity = 16, ClassroomType = ClassroomType.Physic, IsActive = true, Academy = cyberSecurityHub },
-                new Classroom { Name = "Network Security", Capacity = 22, ClassroomType = ClassroomType.Physic, IsActive = true, Academy = cyberSecurityHub },
-                new Classroom { Name = "SOC Operations", Capacity = 18, ClassroomType = ClassroomType.Physic, IsActive = true, Academy = cyberSecurityHub },
+                new Classroom { Name = "Ethical Hacking", Capacity = 16, ClassroomType = ClassroomType.InPerson, IsActive = true, Academy = cyberSecurityHub },
+                new Classroom { Name = "Network Security", Capacity = 22, ClassroomType = ClassroomType.InPerson, IsActive = true, Academy = cyberSecurityHub },
+                new Classroom { Name = "SOC Operations", Capacity = 18, ClassroomType = ClassroomType.InPerson, IsActive = true, Academy = cyberSecurityHub },
                 new Classroom { Name = "Cyber Range", Capacity = 30, ClassroomType = ClassroomType.Online, MeetingUrl = "https://cyberhub.org/range", IsActive = true, Academy = cyberSecurityHub },
 
                 // Un aula para cada academia que aún no tenía ninguna.
-                new Classroom { Name = "Sala de Simulación", Capacity = 20, ClassroomType = ClassroomType.Physic, IsActive = true, Academy = healthLearningCenter },
-                new Classroom { Name = "Taller de Mantenimiento", Capacity = 15, ClassroomType = ClassroomType.Physic, IsActive = true, Academy = industrialTraining },
-                new Classroom { Name = "Laboratorio Solar", Capacity = 18, ClassroomType = ClassroomType.Physic, IsActive = true, Academy = greenEnergySchool },
-                new Classroom { Name = "Aula de Cocina", Capacity = 20, ClassroomType = ClassroomType.Physic, IsActive = true, Academy = hospitalityExperts },
-                new Classroom { Name = "Innovation Lab", Capacity = 25, ClassroomType = ClassroomType.Physic, IsActive = true, Academy = innovationAcademy }
+                new Classroom { Name = "Sala de Simulación", Capacity = 20, ClassroomType = ClassroomType.InPerson, IsActive = true, Academy = healthLearningCenter },
+                new Classroom { Name = "Taller de Mantenimiento", Capacity = 15, ClassroomType = ClassroomType.InPerson, IsActive = true, Academy = industrialTraining },
+                new Classroom { Name = "Laboratorio Solar", Capacity = 18, ClassroomType = ClassroomType.InPerson, IsActive = true, Academy = greenEnergySchool },
+                new Classroom { Name = "Aula de Cocina", Capacity = 20, ClassroomType = ClassroomType.InPerson, IsActive = true, Academy = hospitalityExperts },
+                new Classroom { Name = "Innovation Lab", Capacity = 25, ClassroomType = ClassroomType.InPerson, IsActive = true, Academy = innovationAcademy }
             );
 
             context.SaveChanges();
