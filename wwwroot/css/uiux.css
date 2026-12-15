@@ -249,6 +249,15 @@ main[data-section] > p.text-secondary {
   --bs-btn-hover-border-color: #00695c;
 }
 
+[data-bs-theme="dark"] .role-student .btn-success {
+  --bs-btn-bg: #26a69a;
+  --bs-btn-border-color: #26a69a;
+  --bs-btn-hover-bg: #1a8c7e;
+  --bs-btn-hover-border-color: #1a8c7e;
+  --bs-btn-active-bg: #14786d;
+  --bs-btn-active-border-color: #14786d;
+}
+
 main[data-section] > .d-flex > .btn-primary,
 main[data-section] > .d-flex > .btn-success {
   padding: .55rem 1.1rem;

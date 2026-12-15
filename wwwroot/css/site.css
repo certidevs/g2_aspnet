@@ -53,6 +53,41 @@ h1, h2, h3, h4, h5, h6,
   --g2-green-soft: #1B3120;
 }
 
+/* Dark mode para estudiantes: usar teal/cian en lugar de verde bosque */
+[data-bs-theme="dark"] .role-student {
+  --bs-primary: #26a69a;
+  --bs-primary-rgb: 38, 166, 154;
+  --bs-primary-text-emphasis: #80CBC4;
+  --bs-primary-bg-subtle: #004D40;
+  --bs-primary-border-subtle: #00695C;
+  --bs-link-color: #4DB6AC;
+  --bs-link-color-rgb: 77, 182, 172;
+  --bs-link-hover-color: #80CBC4;
+  --bs-link-hover-color-rgb: 128, 203, 196;
+  --bs-focus-ring-color: rgba(38, 166, 154, .3);
+  --g2-green-soft: #004D40;
+}
+
+[data-bs-theme="dark"] .role-student .btn-primary {
+  --bs-btn-bg: #26a69a;
+  --bs-btn-border-color: #26a69a;
+  --bs-btn-hover-bg: #1a8c7e;
+  --bs-btn-hover-border-color: #1a8c7e;
+  --bs-btn-active-bg: #14786d;
+  --bs-btn-active-border-color: #14786d;
+  --bs-btn-disabled-bg: #26a69a;
+  --bs-btn-disabled-border-color: #26a69a;
+}
+
+[data-bs-theme="dark"] .role-student .btn-outline-primary {
+  --bs-btn-color: #4DB6AC;
+  --bs-btn-border-color: #26a69a;
+  --bs-btn-hover-bg: #26a69a;
+  --bs-btn-hover-border-color: #26a69a;
+  --bs-btn-active-bg: #1a8c7e;
+  --bs-btn-active-border-color: #1a8c7e;
+}
+
 .avatar {
   width: 2rem;
   height: 2rem;
