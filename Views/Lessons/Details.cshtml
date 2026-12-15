@@ -73,7 +73,7 @@
 {
     <div class="alert alert-info">No hay matrículas en este curso.</div>
 }
-else
+else if (User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Teacher))
 {
     <div class="table-responsive border rounded">
         <table class="table align-middle mb-0">
@@ -132,9 +132,61 @@ else
         </table>
     </div>
 }
+else
+{
+    <!-- Estudiante: solo ve su propia asistencia, sin botones -->
+    var currentStudentId = User.GetRequiredUserId();
+    var myEnrollment = Model.Course.Enrollments
+        .Where(e => EnrollmentRules.PlaceTakingStatuses.Contains(e.Status))
+        .FirstOrDefault(e => e.StudentId == currentStudentId);
+
+    if (myEnrollment != null)
+    {
+        var myAttendance = Model.Attendances.FirstOrDefault(a => a.EnrollmentId == myEnrollment.Id);
+        var myStatus = myAttendance?.Status;
+        var myBadgeClass = myStatus switch
+        {
+            AttendanceStatus.Present => "bg-success",
+            AttendanceStatus.Absent => "bg-danger",
+            AttendanceStatus.Late => "bg-g2-amber",
+            AttendanceStatus.Excused => "bg-info",
+            _ => "bg-secondary text-dark"
+        };
+
+        <div class="table-responsive border rounded">
+            <table class="table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Alumno</th>
+                        <th>Asistencia</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>@(myEnrollment.Student?.DisplayName ?? myEnrollment.Student?.UserName)</td>
+                        <td>
+                            @if (myAttendance is null)
+                            {
+                                <span class="badge bg-secondary text-dark">Sin registrar</span>
+                            }
+                            else
+                            {
+                                <span class="badge @myBadgeClass">
+                                    @Html.DisplayFor(m => myAttendance.Status)
+                                </span>
+                            }
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    }
+}
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    @if (User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Teacher))
+    {
     <script>
         document.querySelectorAll('.set-status').forEach(function (btn) {
             btn.addEventListener('click', async function () {
@@ -184,4 +236,5 @@ else
             }
         }
     </script>
+    }
 }
