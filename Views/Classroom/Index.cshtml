@@ -57,58 +57,99 @@ else
 {
     <p class="text-secondary">Total: @Model.Count</p>
 
-    <div class="table-responsive border rounded">
-        <table class="table align-middle mb-0">
-            <thead>
-                <tr>
-                    <th>Aula</th>
-                    <th>Centro</th>
-                    <th>Tipo</th>
-                    <th>Capacidad</th>
-                    <th>Estado</th>
-                    <th></th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var classroom in Model)
-                {
-                    <tr>
-                        <td class="fw-semibold">
-                            <a asp-action="Details" asp-route-id="@classroom.Id">@classroom.Name</a>
-                        </td>
-                        <td>
-                            @if (classroom.Academy is not null)
-                            {
-                                <a asp-controller="Academy" asp-action="Details"
-                                   asp-route-id="@classroom.Academy.Id">@classroom.Academy.Name</a>
-                            }
-                        </td>
-                        <td>@Html.DisplayFor(m => classroom.ClassroomType)</td>
-                        <td>@classroom.Capacity</td>
-                        <td>
-                            @if (classroom.IsActive)
-                            {
-                                <span class="badge text-bg-success">Activa</span>
-                            }
-                            else
-                            {
-                                <span class="badge text-bg-secondary">Inactiva</span>
-                            }
-                        </td>
-                        <td>
-                            <a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@classroom.Id">Ver</a>
-                            @if (User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Gestor) || User.IsInRole(RoleNames.Teacher))
-                            {
-                                <a class="btn btn-sm btn-outline-secondary" asp-action="Edit"
-                                   asp-route-id="@classroom.Id">Editar</a>
-                                <form asp-action="Delete" asp-route-id="@classroom.Id" method="post" class="d-inline"
-                                      onsubmit="return confirm('¿Eliminar esta aula?');"><button class="btn btn-sm btn-outline-danger"
-                                                                                               type="submit">Eliminar</button></form>
+    <div class="row g-4">
+
+        @foreach (var classroom in Model)
+        {
+            <div class="col-md-6">
+
+                <div class="card h-100 shadow-sm">
+
+                    <!-- CABECERA -->
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0 fw-semibold">
+                            @classroom.Name
+                        </h5>
+
+                        @if (classroom.IsActive)
+                        {
+                            <span class="badge text-bg-success">Activa</span>
+                        }
+                        else
+                        {
+                            <span class="badge text-bg-secondary">Inactiva</span>
+                        }
+                    </div>
+
+                    <!-- INFORMACIÓN -->
+                    <div class="card-body">
+
+                        <div class="mb-3">
+                            <small class="text-secondary">Centro</small>
+                            <div>
+                                @if (classroom.Academy is not null)
+                                {
+                                    <a asp-controller="Academy" asp-action="Details" asp-route-id="@classroom.Academy.Id">
+                                        @classroom.Academy.Name
+                                    </a>
                                 }
-                            </td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
-        </div>
-    }
+                                else
+                                {
+                                    <span>No asignado</span>
+                                }
+                            </div>
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-6">
+                                <small class="text-secondary">Modalidad</small>
+                                <div>
+                                    @Html.DisplayFor(m => classroom.ClassroomType)
+                                </div>
+                            </div>
+
+                            <div class="col-6">
+                                <small class="text-secondary">Capacidad</small>
+                                <div>
+                                    @classroom.Capacity plazas
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- ACCIONES -->
+                    <div class="card-footer bg-transparent d-flex flex-wrap gap-2">
+
+                        <a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@classroom.Id">
+                            Ver
+                        </a>
+
+                        @if (User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Gestor) ||
+                    User.IsInRole(RoleNames.Teacher))
+                        {
+                            <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@classroom.Id">
+                                Editar
+                            </a>
+
+                            <form asp-action="Delete" asp-route-id="@classroom.Id" method="post" class="d-inline"
+                                  onsubmit="return confirm('¿Eliminar esta aula?');">
+
+                                <button class="btn btn-sm btn-outline-danger" type="submit">
+                                    Eliminar
+                                </button>
+
+                            </form>
+                        }
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+}
