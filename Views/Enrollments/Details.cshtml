@@ -77,7 +77,7 @@ else
                         <td>@Html.DisplayFor(m => grade.GradeEnum)</td>
                         <td>@grade.GradedAt?.ToString("dd/MM/yyyy")</td>
                         <td>
-                            <a class="btn btn-sm btn-outline-secondary" asp-controller="Grades" asp-action="Details"
+                            <a class="btn btn-sm btn-secondary" asp-controller="Grades" asp-action="Details"
                                asp-route-id="@grade.Id">Ver</a>
                         </td>
                     </tr>
@@ -118,7 +118,7 @@ else
                         <td>@attendance.Lesson?.StartDate.ToString("dd/MM/yyyy HH:mm")</td>
                         <td>@Html.DisplayFor(m => attendance.Status)</td>
                         <td>
-                            <a class="btn btn-sm btn-outline-secondary" asp-controller="Attendances" asp-action="Details"
+                            <a class="btn btn-sm btn-secondary" asp-controller="Attendances" asp-action="Details"
                                asp-route-id="@attendance.Id">Ver</a>
                         </td>
                     </tr>

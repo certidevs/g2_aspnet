@@ -146,7 +146,7 @@ else
 
                             @if (User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Gestor))
                             {
-                                <a class="btn btn-sm btn-outline-secondary"
+                                <a class="btn btn-sm btn-secondary"
                                    asp-action="Edit" asp-route-id="@academy.Id">
                                     Editar
                                 </a>
@@ -154,7 +154,7 @@ else
                                 <form asp-action="Delete" asp-route-id="@academy.Id"
                                       method="post" class="d-inline"
                                       onsubmit="return confirm('¿Eliminar este centro?');">
-                                    <button class="btn btn-sm btn-outline-danger" type="submit">
+                                    <button class="btn btn-sm btn-danger" type="submit">
                                         Eliminar
                                     </button>
                                 </form>

@@ -43,7 +43,7 @@ else
                         </td>
                         <td><span class="badge text-bg-secondary">@item.Role</span></td>
                         <td><span class="badge @(item.User.IsActive ? "text-bg-success" : "text-bg-secondary")">@(item.User.IsActive ? "Activa" : "Inactiva")</span></td>
-                        <td class="text-end"><a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@item.User.Id">Ver</a></td>
+                        <td class="text-end"><a class="btn btn-sm btn-primary" asp-action="Details" asp-route-id="@item.User.Id">Ver</a></td>
                     </tr>
                 }
             </tbody>

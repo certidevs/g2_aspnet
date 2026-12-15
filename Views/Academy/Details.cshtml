@@ -33,7 +33,7 @@
             {
                 <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="d-inline"
                       onsubmit="return confirm('¿Eliminar este centro?');">
-                    <button type="submit" class="btn btn-outline-danger">Eliminar</button>
+                    <button type="submit" class="btn btn-danger">Eliminar</button>
                 </form>
 
                 <a class="btn btn-primary" asp-action="Edit" asp-route-id="@Model.Id">Editar</a>

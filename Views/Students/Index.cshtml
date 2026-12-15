@@ -13,7 +13,7 @@ else
         <tbody>
         @foreach (var student in Model)
         {
-            <tr><td>@student.DisplayName</td><td><a asp-action="Edit" asp-route-id="@student.Id" class="btn btn-outline-primary btn-sm">Editar nombre</a></td></tr>
+            <tr><td>@student.DisplayName</td><td><a asp-action="Edit" asp-route-id="@student.Id" class="btn btn-primary btn-sm">Editar nombre</a></td></tr>
         }
         </tbody>
     </table>

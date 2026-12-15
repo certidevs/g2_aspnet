@@ -83,13 +83,13 @@ else
                                                         </div>
                                                     </div>
                                                     <div class="mt-2">
-                                                        <a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@lesson.Id">Ver</a>
+                                                        <a class="btn btn-sm btn-primary" asp-action="Details" asp-route-id="@lesson.Id">Ver</a>
                                                         @if (User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Teacher))
                                                         {
-                                                            <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@lesson.Id">Editar</a>
+                                                            <a class="btn btn-sm btn-secondary" asp-action="Edit" asp-route-id="@lesson.Id">Editar</a>
                                                             <form asp-action="Delete" asp-route-id="@lesson.Id" method="post" class="d-inline"
                                                                   onsubmit="return confirm('¿Eliminar esta lección?');">
-                                                                <button class="btn btn-sm btn-outline-danger" type="submit">Eliminar</button>
+                                                                <button class="btn btn-sm btn-danger" type="submit">Eliminar</button>
                                                             </form>
                                                         }
                                                     </div>

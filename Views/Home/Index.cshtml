@@ -99,7 +99,7 @@
                     <p class="aula-eyebrow mb-1">Matrícula abierta</p>
                     <h2 class="fw-bold mb-0">Próximos cursos</h2>
                 </div>
-                <a class="btn btn-outline-primary" asp-action="Index" asp-controller="Courses">
+                <a class="btn btn-primary" asp-action="Index" asp-controller="Courses">
                     Ver todos <i class="fa-solid fa-arrow-right ms-2"></i>
                 </a>
             </div>
@@ -131,7 +131,7 @@
                                     <li><i class="fa-regular fa-calendar fa-fw me-1"></i>Empieza el @course.StartDate.ToString("dd/MM/yyyy")</li>
                                     <li><i class="fa-solid fa-users fa-fw me-1"></i>@course.MaxStudents plazas</li>
                                 </ul>
-                                <a class="btn btn-outline-primary mt-auto" asp-controller="Courses" asp-action="Details" asp-route-id="@course.Id">Ver curso</a>
+                                <a class="btn btn-primary mt-auto" asp-controller="Courses" asp-action="Details" asp-route-id="@course.Id">Ver curso</a>
                             </div>
                         </article>
                     </div>
