@@ -82,24 +82,24 @@ else if (canManage && Model.Status == CourseStatus.InProgress)
             </div>
         </div>
         <dl class="row mb-0">
-            <dt class="col-sm-3">Nivel</dt>
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Level)</dt>
             <dd class="col-sm-9">@Html.DisplayFor(m => m.Level)</dd>
-            <dt class="col-sm-3">Estado</dt>
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Status)</dt>
             <dd class="col-sm-9">@Html.DisplayFor(m => m.Status)</dd>
-            <dt class="col-sm-3">Precio</dt>
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Price)</dt>
             <dd class="col-sm-9">@Model.Price.ToString("C", System.Globalization.CultureInfo.GetCultureInfo("es-ES"))
             </dd>
-            <dt class="col-sm-3">Fecha de inicio</dt>
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.StartDate)</dt>
             <dd class="col-sm-9">@Model.StartDate.ToString("dd/MM/yyyy")</dd>
-            <dt class="col-sm-3">Fecha de finalización</dt>
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.EndDate)</dt>
             <dd class="col-sm-9">@Model.EndDate.ToString("dd/MM/yyyy")</dd>
-            <dt class="col-sm-3">Plazas máximas</dt>
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.MaxStudents)</dt>
             <dd class="col-sm-9">@Model.MaxStudents</dd>
             <dt class="col-sm-3">Plazas libres</dt>
             <dd class="col-sm-9">@freePlaces de @Model.MaxStudents</dd>
-            <dt class="col-sm-3">Centro de estudios</dt>
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Academy)</dt>
             <dd class="col-sm-9">@Model.Academy?.Name</dd>
-            <dt class="col-sm-3">Profesor</dt>
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Teacher)</dt>
             <dd class="col-sm-9">@Model.Teacher?.DisplayName</dd>
         </dl>
     </div>
