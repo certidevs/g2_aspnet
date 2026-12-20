@@ -1,199 +1,137 @@
-# G2 · Gestión de academias y centros de formación
+# GESTIÓN ACADÉMICA .NET
 
-Repositorio del **Grupo 2** del curso de .NET: aplicación web con **C#, ASP.NET Core MVC, Razor y Entity Framework Core**, desarrollada en equipo con Git y GitHub.
+ 
+ Aplicación web para la gestión de exámenes, matriculaciones y notas en un centro educativo. Exámenes, matrículas de alumnos y calificaciones, todo en un solo lugar.
+ 
 
-## Qué incluye el esqueleto
+ 
+ 
+ 
+ 
+ 
 
-Punto de partida común de todos los grupos: **solo la entidad `ApplicationUser` (usuario)** y la infraestructura para que todo arranque a la primera. Las entidades del dominio, sus relaciones, servicios, controladores y vistas las construye el equipo.
+ 🚀 Demo en línea ·
+ 🧭 Guías por rol ·
+ 📖 Documentación ·
+ 📚 Wiki ·
+ 🤝 Contribuir 
 
-| Área | Contenido |
-| --- | --- |
-| Usuarios | `ApplicationUser` (ASP.NET Core Identity) con nombre visible, avatar, fecha de alta y estado activo; roles `Admin` y `User`. |
-| Cuenta | Registro, login por usuario o email, logout y página de acceso denegado. |
-| Perfil | Consulta y edición del perfil, avatar y cambio de contraseña. |
-| Administración | Panel `/Users` (solo `Admin`): alta, edición, activación y borrado de usuarios. |
-| Datos | Entity Framework Core + SQLite (`App_Data/g2.db`), base recreada y datos demo al arrancar. |
-| Imágenes | `ImageStorage` para guardar imágenes subidas; hoy solo avatares (añadid vuestras carpetas en `ImageFolder`). |
-| Interfaz | Razor + Bootstrap 5 en local, con tema claro/oscuro. |
-| Calidad y despliegue | Proyecto de tests xUnit, GitHub Actions (compilar y testear) y `Dockerfile`. |
+Portada pública de GESTIÓN ACADÉMICA .NET: cabecera con el lema «Tu formación, bajo control», botones para acceder o crear una cuenta y contadores de exámenes activos, matrículas registradas y notas publicadas
 
-## Requisitos
+> [!NOTE]
+> GESTIÓN ACADÉMICA .NET es un proyecto formativo del Grupo 2. La demo en línea usa datos ficticios; sus cuentas están en Cuentas realistas de producción.
 
-- SDK de .NET 10. `global.json` acepta cualquier SDK de la versión 10.0.
-- Visual Studio Code y C# Dev Kit. Es el IDE estándar del curso en Windows, macOS y
-  Linux.
-- Git. Docker es opcional y solo se usa al explicar despliegue.
+## Contenido
 
-No instales ASP.NET, C#, SQLite ni Entity Framework por separado: los aporta el SDK o
-se restauran como dependencias del proyecto.
+- Qué ofrece a cada perfil
+- Funciones principales
+- Tecnologías
+- Arquitectura
+- Ejecutar en local
+- Compilar y probar
+- Documentación
+- Equipo
 
-## Instalación inicial
+## Qué ofrece a cada perfil
 
-Instala .NET 10 SDK, Visual Studio Code y C# Dev Kit una sola vez en el ordenador.
+El personal docente crea exámenes, publica notas y gestiona matriculaciones. Cada alumno consulta sus exámenes disponibles, su estado de matrícula y sus calificaciones. Al iniciar sesión, cada perfil ve un panel con lo que le toca hacer.
 
-### Windows (PowerShell)
+| 👨‍🏫 Profesor / Admin | 🎓 Alumno |
+|---|---|
+| Panel docente: contadores de exámenes abiertos, pendientes de revisión y revisados; tabla de exámenes por curso y alumnos matriculados | Panel del alumno: exámenes disponibles para realizar, matrículas activas y notas publicadas |
+| Crea exámenes con preguntas y opciones, define fechas de apertura y cierre, valida intentos y publica notas | Realiza exámenes abiertos, consulta el estado de sus intentos y descarga sus notas |
+| Gestiona matrículas: inscribe alumnos en cursos, consulta quién está matriculado en cada curso | Consulta en qué cursos está matriculado y el progreso de cada uno |
+| Publica y edita notas por alumno, examen y tipo de calificación | Ve sus calificaciones desglosadas por examen y tipo de nota |
 
-```powershell
-winget install --id Microsoft.DotNet.SDK.10 --exact
-winget install --id Microsoft.VisualStudioCode --exact
-winget install --id Git.Git --exact
-```
+Una cuenta recién creada tiene el rol `User`: ve su propio perfil y datos hasta que un administrador le asigna otro rol. Las guías por rol explican el uso paso a paso.
 
-Cierra y abre una terminal nueva; después instala la extensión:
+## Funciones principales
 
-```powershell
-code --install-extension ms-dotnettools.csdevkit
-```
+- 📝 **Exámenes:** creación con preguntas y opciones de respuesta (2 a 5 por pregunta), fechas de apertura y cierre, estados (abierto, pendiente de revisión, revisado).
+- 📋 **Matriculaciones:** inscripción de alumnos en cursos, control de estado de matrícula (pendiente, activa, completada) y consulta de quién cursa qué.
+- 📊 **Notas:** publicación de calificaciones por examen y alumno, con tipo de nota (parcial, final, recuperación) y valor numérico.
+- 🔐 **Cuentas y seguridad:** cuatro perfiles con permisos distintos (Admin, Teacher, Student), autenticación con cookies y verificación de roles por acción.
+- 🎨 **Interfaz:** vistas Razor con Bootstrap 5, acordeones interactivos, badges de estado por rol y diseño responsivo.
+- 💾 **Datos:** Entity Framework Core 10 con SQLite en desarrollo, migraciones y seed de datos de prueba.
 
-### macOS (Terminal, con Homebrew)
+## Tecnologías
 
-```bash
-brew install dotnet
-brew install --cask visual-studio-code
-brew install git
-code --install-extension ms-dotnettools.csdevkit
-```
+| Área | Tecnología |
+|---|---|
+| Aplicación web | .NET 10, ASP.NET Core MVC y vistas Razor |
+| Interfaz | Bootstrap 5, Font Awesome |
+| Datos | Entity Framework Core 10 con SQLite en local |
+| Cuentas | ASP.NET Core Identity con cookies y roles (Admin, Teacher, Student) |
+| Pruebas | Pruebas unitarias y de integración sobre controladores y servicios |
+| Despliegue | Docker, GitHub Actions |
 
-Si no utilizas Homebrew, instala el SDK de .NET 10 con el instalador oficial de
-[macOS](https://dotnet.microsoft.com/download/dotnet/10.0) y añade C# Dev Kit desde
-el panel Extensions de VS Code.
+## Arquitectura
 
-### Ubuntu 26.04 (Terminal)
+ 
+ Ver la arquitectura en producción 
 
-```bash
-sudo apt-get update
-sudo apt-get install -y dotnet-sdk-10.0 git
-sudo snap install code --classic
-code --install-extension ms-dotnettools.csdevkit
-```
+Arquitectura de GESTIÓN ACADÉMICA .NET: el navegador accede por HTTPS a la aplicación ASP.NET Core MVC, que usa Entity Framework Core con SQLite para persistencia; GitHub publica las versiones con GitHub Actions.
 
-Para otra distribución Linux, sigue el instalador oficial de
-[.NET para Linux](https://learn.microsoft.com/dotnet/core/install/linux) y, una vez
-instalado VS Code, ejecuta el último comando.
+![Arquitectura](docs/images/arquitectura.png)
 
-Comprueba la instalación desde esta carpeta:
+La guía de arquitectura explica cada pieza sin tecnicismos, y Docker detalla cómo desplegarla con contenedores.
 
-```bash
-dotnet --version
-```
+## Ejecutar en local
 
-Debe mostrar una versión que empiece por `10.0`.
-Si el comando `code` no se reconoce, abre VS Code e instala C# Dev Kit desde
-**Extensions**.
+Necesitas Git y el kit de desarrollo (SDK) de .NET 10 que admite `global.json`. El perfil local usa SQLite.
 
-## Primer arranque
+> [!WARNING]
+> Con los ajustes de desarrollo, cada arranque elimina y recrea la base de datos configurada. Usa una base dedicada a la demo.
 
-Clona el repositorio y abre **su carpeta** (no una carpeta superior) en VS Code. C# Dev Kit carga automáticamente `G2AspNet.sln`.
+Abre una terminal en la carpeta donde quieras descargar el proyecto y ejecuta:
 
 ```bash
 git clone https://github.com/certidevs/g2_aspnet.git
 cd g2_aspnet
-code .
 dotnet restore G2AspNet.sln
-dotnet tool restore
 dotnet run --project G2AspNet.csproj --launch-profile http
 ```
 
-Abre `http://localhost:5108`. El primer arranque crea `App_Data/g2.db`, crea las tablas y añade los usuarios demo:
+Abre `https://localhost:5001`. Si ves la portada de gestión académica, la aplicación funciona.
 
-| Usuario | Contraseña | Rol |
-| --- | --- | --- |
-| `admin` | `Admin123!` | Admin |
-| `user` | `User123!` | Teacher (profesor) |
-| `teacher` | `Teacher123!` | Teacher (profesor) |
-| `student` | `Student123!` | Student (alumno) |
-| `student2` | `Student123!` | Student (alumno) |
-| `student3` | `Student123!` | Student (alumno) |
+> [!TIP]
+> Las cuentas de ejemplo de cada perfil están en Demostración. En ese recorrido, el profesor crea un examen, el alumno se matricula y publica su nota, y el administrador gestiona usuarios.
 
-## Trabajo en equipo en GitHub
+## Compilar y probar
 
-Todo el grupo tiene permiso de escritura en este repositorio. Para no pisaros el trabajo:
-
-1. **Se trabaja directamente en `main`.** Quien ya sepa usar ramas puede usarlas, pero no es obligatorio.
-2. **Siempre `git pull` antes de `git push`** (y también antes de ponerte a trabajar, para tener lo último de los demás).
-3. **Un commit pequeño por cada cambio**, con un mensaje claro que diga qué has hecho y la issue a la que corresponde (por ejemplo, `#12 Añadir el campo IsPaid a Enrollment`).
-4. **No toques la entidad, el controlador ni las vistas de otra persona sin avisarle antes.** La tabla de abajo dice quién hace cada cosa.
-5. **No hagáis `git push --force`.**
-6. Repartid el trabajo con **Issues** (una persona por issue) y, si queréis, un tablero de **Projects**.
-
-El ciclo de trabajo diario es siempre el mismo:
+Desde la raíz, después de restaurar las dependencias:
 
 ```bash
-git pull
-# haces un cambio pequeño y compruebas que la aplicación arranca
-git add <fichero>
-git commit -m "#12 Descripción corta del cambio"
-git pull
-git push
+dotnet build G2AspNet.sln -c Release --no-restore
+dotnet test G2AspNet.sln -c Release --no-build
 ```
 
-### Entidades y quién las hace
+Las pruebas han pasado si el resumen final indica `Con error: 0` (en inglés, `Failed: 0`) y el comando termina sin errores.
 
-Tomado de las issues del repositorio. El responsable es la persona asignada a la issue; la entidad, su controlador y sus vistas tienen el mismo responsable.
+## Documentación
 
-| Entidad | Controlador | Vistas | Responsable | Ya hecho y pendiente |
-| --- | --- | --- | --- | --- |
-| `Academy` (#5) | `AcademyController` (#17) | `Views/Academy` (#18) | Poulgar | **Ejemplo completo**: listado, detalle, crear, editar, borrar y formulario. |
-| `Classroom` (#13) | `ClassroomController` (#19) | `Views/Classroom` (#20) | Poulgar | Listado y detalle hechos. Pendiente: crear, editar, borrar y formulario. |
-| `Course` (#6) | `CoursesController` (#21) | `Views/Courses` (#22) | rubenbitrian | Listado, detalle, formulario, crear, editar y borrar hechos. Pendiente: que el formulario permita elegir centro y profesor. |
-| `Lesson` (#7) | `LessonsController` (#25) | `Views/Lessons` (#26) | Dracorufo | Listado y detalle hechos. Pendiente: crear, editar, borrar y formulario. |
-| `Attendance` (#14) | `AttendancesController` (#27) | `Views/Attendances` (#28) | rubenbitrian | Listado, detalle, crear (con formulario) y aviso de duplicados hechos. Pendiente: editar y borrar. |
-| `Enrollment` (#12) | `EnrollmentsController` (#23) | `Views/Enrollments` (#24) | alfonvazquez | Listado, detalle, formulario, crear, editar y borrar hechos. |
-| `Grade` (#4) | `GradesController` (#10) | `Views/Grades` (#9) | alfonvazquez | Listado, detalle, formulario, crear, editar y borrar hechos. Pendiente: elegir la matrícula en una lista desplegable. |
+| Quiero… | Por dónde empezar |
+|---|---|
+| 🚀 Ejecutar por primera vez | Primeros pasos, configuración y problemas frecuentes |
+| 🧭 Usar la plataforma | Guías por rol, guía funcional, permisos por rol y pruebas manuales |
+| 🎤 Presentar el proyecto | Demo en directo, guion de diapositivas y material de presentación |
+| 💻 Desarrollar | Arquitectura MVC, controladores y vistas, modelo de datos, exámenes y sistema de diseño |
+| ☁️ Desplegar | Guía de producción sin tecnicismos, Docker y despliegue continuo |
+| 🤝 Contribuir | Flujo de trabajo, IDE, dependencias y pruebas e integración continua |
+| 🗂️ Consultar el historial | Planificación, informe de identidad y pulido visual |
 
-**Ejemplo para copiar:** `Academy` es la entidad completa y funcionando (`AcademyController` y `Views/Academy/Form.cshtml`). En `Classroom` y `Lesson` el código de crear, editar y borrar ya está escrito pero **comentado**: buscad el marcador `DESCOMENTA` en su controlador, su `Form.cshtml`, `Index` y `Details`, descomentadlo y ajustadlo.
+## Equipo
 
-### Base de datos en desarrollo
+Grupo 2:
 
-Este proyecto **no usa migraciones**. Al arrancar, la aplicación borra `App_Data/g2.db`, la vuelve a crear a partir de las entidades y carga los datos demo de `Data/DbInitializer.cs` (es el equivalente a `create-drop` con H2 en Spring Boot). Por eso:
+ 
+ 
+Alfonso 
+ 
+ 
 
-- Si cambias una entidad o una relación, **solo tienes que volver a ejecutar la aplicación**.
-- Si haces `git pull` con cambios de otras personas, **solo tienes que volver a ejecutarla**.
-- No hay que ejecutar `dotnet ef` ni borrar la base a mano.
-- Los datos que crees a mano al probar se pierden al reiniciar. Lo que deba existir siempre se añade a `DbInitializer`.
+Con aportaciones del resto del equipo (Academy, Classroom, Course, Lesson, Attendance).
 
-## Comandos de trabajo diario
+## Licencia
 
-Todos se ejecutan desde la raíz de este repositorio.
-
-```bash
-# Restaurar dependencias NuGet y herramientas locales tras clonar o actualizar
-dotnet restore G2AspNet.sln
-dotnet tool restore
-
-# Ejecutar la aplicación
-dotnet run --project G2AspNet.csproj --launch-profile http
-
-# Ejecutar con recarga al guardar archivos
-dotnet watch --project G2AspNet.csproj run --launch-profile http
-
-# Compilar y ejecutar los tests
-dotnet build G2AspNet.sln
-dotnet test G2AspNet.sln
-```
-
-### Entity Framework y SQLite
-
-La base de datos se recrea al arrancar (ver *Base de datos en desarrollo*): no hay migraciones que crear ni aplicar.
-
-### CI y Docker
-
-[GitHub Actions](.github/workflows/build-and-test.yml) ejecuta restauración, compilación Release y tests en cada `push` a `main` y en cada *pull request* hacia `main`.
-
-Docker es opcional:
-
-```bash
-docker build -t g2_aspnet:local .
-docker run --rm -p 10000:10000 g2_aspnet:local
-```
-
-El contenedor queda disponible en `http://localhost:10000`.
-
-## IDEs
-
-En VS Code, selecciona el perfil `http` y pulsa F5 para depurar. Las tareas `G2: compilar` y `G2: ejecutar tests` están disponibles en **Terminal → Run Task**. En Windows, Visual Studio 2026 también abre `G2AspNet.sln`; consulta [la guía de IDEs](docs/IDE-SETUP.md).
-
-[ Firmado por Poulgar usando Push ]
-[ Firmado por Alfonso usando Push y rama auxiliar]
-[ Firmado por Rubén usando Push y sin rama auxiliar]
-[ Firmado por Juanma usando Push y rama auxiliar]
+El repositorio no tiene un archivo de licencia general. Las licencias de los componentes de terceros se conservan con sus recursos.
