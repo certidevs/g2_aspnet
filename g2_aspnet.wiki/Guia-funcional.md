@@ -7,18 +7,20 @@
 | Usuarios | Administración de cuentas, búsqueda, creación, edición, asignación de rol, activación y eliminación. |
 | Centros | Listado, búsqueda por nombre, filtro por ciudad, detalle, creación, edición y eliminación. |
 | Cursos | Listado con búsqueda, detalle, creación, edición y eliminación; selección de centro y profesor. |
-| Aulas | Consulta del listado y del detalle. Las acciones de creación, edición y eliminación están comentadas. |
-| Lecciones | Consulta del listado y del detalle, con curso, aula y asistencias. Las acciones de creación, edición y eliminación están comentadas. |
+| Aulas | Consulta del listado y del detalle, con curso, aula y asistencias. |
+| Lecciones | Consulta del listado y del detalle, con curso, aula y asistencias. |
+| Exámenes | Listado, detalle, creación, edición y eliminación; preguntas con 2 a 5 opciones; intentos de alumnos con calificación. |
+| Preguntas | Listado, detalle, creación, edición y eliminación de preguntas asociadas a un examen. |
 | Matrículas | Solicitud de matrícula, consulta, edición y eliminación con comprobaciones de propietario y administrador. |
 | Calificaciones | Consulta, creación, edición y eliminación; selección de matrícula mediante un desplegable. |
-| Asistencias | Listado con búsqueda, detalle, creación, edición y eliminación; comprobación de duplicados por lección y matrícula. |
+| Asistencias | Listado con búsqueda, detalle, creación, edición y eliminación; comprobación de duplicados por lección y matrícula. Cambio de estado sin recargar la página (AJAX). |
 | Interfaz | Navegación adaptable y tema claro u oscuro. |
 
 Tenemos pendientes las altas, modificaciones y bajas de aulas y lecciones. El código de ejemplo sigue comentado.
 
 ## Perfiles y permisos
 
-Los roles definidos son `Admin`, `Teacher` y `Student`. El registro público asigna actualmente el rol `Teacher` a las nuevas cuentas.
+Los roles definidos son `Admin`, `Gestor`, `Teacher` y `Student`. El registro público asigna actualmente el rol `Teacher` a las nuevas cuentas.
 
 | Área | Comportamiento actual |
 | --- | --- |
@@ -30,22 +32,26 @@ Los roles definidos son `Admin`, `Teacher` y `Student`. El registro público asi
 | Edición y eliminación de matrícula | El propietario o `Admin`. Al editar, solo `Admin` puede cambiar `IsPaid`. |
 | Consulta de notas | `Admin` y `Teacher` ven todas; el resto de cuentas autenticadas ve sus propias notas. |
 | Creación, edición y eliminación de notas | Requieren `Admin` o `Teacher`. |
-| Centros, cursos y asistencias | Sus controladores no exigen autenticación ni un rol. Las operaciones de escritura presentes también carecen de esa restricción. |
-| Aulas y lecciones | Las consultas activas no exigen autenticación. |
+| Aulas | Requieren autenticación. `Admin` y `Teacher` tienen acceso completo; `Student` ve solo sus cursos. |
+| Lecciones | Requieren autenticación. `Admin` y `Teacher` tienen acceso completo; `Student` ve solo sus cursos. |
+| Centros | Requieren autenticación para operaciones de escritura. |
+| Cursos | Requieren autenticación para operaciones de escritura. |
+| Asistencias | Requieren autenticación. El personal ve todas; el estudiante solo las suyas. Cambio de estado con AJAX. |
+| Exámenes | `Admin` y `Teacher` crean y gestionan exámenes; `Student` ve los de sus cursos. |
+| Preguntas | `Admin` y `Teacher` gestionan preguntas de exámenes propios. |
 
-No existe una política general que obligue a iniciar sesión en toda la aplicación. La protección antifalsificación de formularios no sustituye a los permisos. El acceso del profesorado a notas y detalles de matrículas tampoco se limita a sus cursos.
+No existe una política general que obligue a iniciar sesión en toda la aplicación. La protección antifalsificación de formularios no sustituye a los permisos.
 
 Código relacionado: [controladores](https://github.com/certidevs/g2_aspnet/tree/main/Controllers) y [configuración del pipeline](https://github.com/certidevs/g2_aspnet/blob/main/Program.cs).
 
 ## Trabajo pendiente
 
-- Completar las operaciones de aulas y lecciones.
-- Cerrar los permisos de centros, cursos y asistencias.
+- Ampliar las pruebas de matrículas, notas, asistencias y exámenes.
+- Cerrar los permisos de centros y cursos.
 - Revisar el rol asignado en el registro público.
 - Limitar el acceso del profesorado a los cursos que corresponda.
-- Ampliar las pruebas de matrículas, notas y asistencias.
 
-Consulta [Autenticación y roles](https://github.com/certidevs/g2_aspnet/wiki/Autenticacion-y-roles).
+Consulta [Autenticación y roles](Autenticacion-y-roles).
 
 ---
 

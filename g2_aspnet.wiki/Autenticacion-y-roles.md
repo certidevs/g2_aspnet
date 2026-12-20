@@ -10,7 +10,7 @@ El registro público asigna `Teacher`; tenemos pendiente revisar este comportami
 
 ## Permisos
 
-Los roles definidos son `Admin`, `Teacher` y `Student`. El registro público asigna actualmente el rol `Teacher` a las nuevas cuentas.
+Los roles definidos son `Admin`, `Gestor`, `Teacher` y `Student`. El registro público asigna actualmente el rol `Teacher` a las nuevas cuentas.
 
 | Área | Comportamiento actual |
 | --- | --- |
@@ -22,8 +22,13 @@ Los roles definidos son `Admin`, `Teacher` y `Student`. El registro público asi
 | Edición y eliminación de matrícula | El propietario o `Admin`. Al editar, solo `Admin` puede cambiar `IsPaid`. |
 | Consulta de notas | `Admin` y `Teacher` ven todas; el resto de cuentas autenticadas ve sus propias notas. |
 | Creación, edición y eliminación de notas | Requieren `Admin` o `Teacher`. |
-| Centros, cursos y asistencias | Sus controladores no exigen autenticación ni un rol. Las operaciones de escritura presentes también carecen de esa restricción. |
-| Aulas y lecciones | Las consultas activas no exigen autenticación. |
+| Aulas | Requieren autenticación. `Admin` y `Teacher` tienen acceso completo; `Student` ve solo sus cursos. |
+| Lecciones | Requieren autenticación. `Admin` y `Teacher` tienen acceso completo; `Student` ve solo sus cursos. |
+| Centros | Requieren autenticación para operaciones de escritura. |
+| Cursos | Requieren autenticación para operaciones de escritura. |
+| Asistencias | Requieren autenticación. El personal ve todas; el estudiante solo las suyas. Cambio de estado con AJAX. |
+| Exámenes | `Admin` y `Teacher` crean y gestionan exámenes; `Student` ve los de sus cursos. |
+| Preguntas | `Admin` y `Teacher` gestionan preguntas de exámenes propios. |
 
 No existe una política general que obligue a iniciar sesión en toda la aplicación. La protección antifalsificación de formularios no sustituye a los permisos. El acceso del profesorado a notas y detalles de matrículas tampoco se limita a sus cursos.
 

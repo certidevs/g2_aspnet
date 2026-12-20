@@ -1,6 +1,6 @@
 # G2 · Gestión de academias y centros de formación
 
-Aplicación web del Grupo 2 para gestionar centros de formación, cursos, matrículas, calificaciones y asistencias. La estamos desarrollando como proyecto del curso de .NET.
+Aplicación web del Grupo 2 para gestionar centros de formación, cursos, matrículas, calificaciones, asistencias y exámenes. La estamos desarrollando como proyecto del curso de .NET.
 
 > **En desarrollo:** cada arranque elimina y recrea la base de datos. No uses una base con datos que quieras conservar.
 
@@ -11,6 +11,7 @@ Aplicación web del Grupo 2 para gestionar centros de formación, cursos, matrí
 - Gestión de centros y cursos, con selección de centro y profesor.
 - Consulta de aulas y lecciones.
 - Matrículas, calificaciones y registro de asistencias.
+- Exámenes con preguntas, opciones de respuesta y intentos de alumnos.
 - Tema claro u oscuro.
 
 Las operaciones disponibles y las pendientes están en la [guía funcional](https://github.com/certidevs/g2_aspnet/wiki/Guia-funcional).
@@ -20,7 +21,8 @@ Las operaciones disponibles y las pendientes están en la [guía funcional](http
 | Perfil | Uso |
 | --- | --- |
 | `Admin` | Administra usuarios, consulta todas las matrículas y gestiona notas. |
-| `Teacher` | Consulta y gestiona calificaciones; accede al detalle de matrículas. |
+| `Gestor` | Gestiona usuarios y centros, con acceso de consulta a la mayoría de módulos. |
+| `Teacher` | Consulta y gestiona calificaciones; accede al detalle de matrículas; crea exámenes. |
 | `Student` | Consulta sus matrículas y notas y solicita matrícula para sí mismo. |
 
 Tenemos pendientes los permisos de algunos módulos. La tabla completa está en [Autenticación y roles](https://github.com/certidevs/g2_aspnet/wiki/Autenticacion-y-roles).
@@ -52,7 +54,7 @@ dotnet tool restore
 dotnet run --project G2AspNet.csproj --launch-profile http
 ```
 
-Abre [http://localhost:5108](http://localhost:5108). El perfil HTTPS utiliza [https://localhost:7022](https://localhost:7022). Más detalles en [Primeros pasos](https://github.com/certidevs/g2_aspnet/wiki/Primeros-pasos).
+Abre [http://localhost:5000](http://localhost:5000). El perfil HTTPS utiliza [https://localhost:5001](https://localhost:5001). Más detalles en [Primeros pasos](Primeros-pasos).
 
 ## Configuración y base de datos
 

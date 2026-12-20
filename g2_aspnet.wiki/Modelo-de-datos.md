@@ -10,6 +10,10 @@
 | `Enrollment` | Matrícula que relaciona una cuenta con un curso; incluye fecha, estado y marca de pago. |
 | `Grade` | Calificación de una matrícula, con nota entre 0 y 10, tipo, fecha y comentario. |
 | `Attendance` | Asistencia de una matrícula a una lección, con estado presente, ausente, tarde o justificado. |
+| `Exam` | Examen de un curso, con título, descripción, fechas de apertura y cierre, número de intentos y estado. |
+| `Question` | Pregunta de un examen, con texto, hasta cuatro opciones y la opción correcta. |
+| `ExamAttempt` | Intento de un alumno en un examen, con nota, fecha de inicio y fin, y validación del profesor. |
+| `ExamAnswer` | Respuesta de un alumno a una pregunta de un examen, con la opción seleccionada y comentario. |
 
 Relaciones principales:
 
@@ -25,6 +29,13 @@ erDiagram
     Enrollment ||--o{ Grade : tiene
     Enrollment ||--o{ Attendance : registra
     Lesson ||--o{ Attendance : tiene
+    Course ||--o{ Exam : tiene
+    ApplicationUser o|--o{ Exam : imparte
+    Exam ||--o{ Question : incluye
+    Exam ||--o{ ExamAttempt : registra
+    ApplicationUser ||--o{ ExamAttempt : realiza
+    ExamAttempt ||--o{ ExamAnswer : contiene
+    Question ||--o{ ExamAnswer : recibe
 ```
 
 ### Reglas de integridad
