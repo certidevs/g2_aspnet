@@ -44,7 +44,7 @@
 - [Arquitectura](#arquitectura)
 - [Ejecutar en local](#ejecutar-en-local)
 - [Compilar y probar](#compilar-y-probar)
-- [Documentación](#documentación)
+<!-- - [Documentación](#documentación) -->
 - [Equipo](#equipo)
 
 ## Qué ofrece a cada perfil
