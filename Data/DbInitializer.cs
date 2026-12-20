@@ -463,9 +463,9 @@ public static class DbInitializer
                 // Interfaces web con componentes modernos: empieza la semana que viene (martes de 10:00 a 12:00).
                 new Lesson { Name = "Componentes y plantillas", Description = "Qué es un componente y cómo se reutiliza.", StartDate = new DateTime(2026, 11, 10, 10, 0, 0), EndDate = new DateTime(2026, 11, 10, 12, 0, 0), CourseId = webCourse.Id, ClassroomId = angularLab.Id },
                 new Lesson { Name = "Estado y eventos", Description = "Cómo reacciona un componente a las acciones del usuario.", StartDate = new DateTime(2026, 11, 17, 10, 0, 0), EndDate = new DateTime(2026, 11, 17, 12, 0, 0), CourseId = webCourse.Id, ClassroomId = angularLab.Id },
-                new Lesson { Name = "Mecánica Clásica", Description = "Leyes de Newton, movimiento y fuerzas.", StartDate = fechaLeccion18Utc, EndDate = fechaLeccion18Utc.AddHours(2), CourseId = fisicaCourseDb.Id, ClassroomId = netAdvanced.Id },
-                new Lesson { Name = "Cálculo Multivariable", Description = "Integrales dobles, triples y campos vectores.", StartDate = fechaLeccion19Utc, EndDate = fechaLeccion19Utc.AddHours(2), CourseId = matesCourseDb.Id, ClassroomId = angularLab.Id },
-                new Lesson { Name = "Lección de prueba 1", Description = "Lección creada 3 horas después del arranque del servidor.", StartDate = ahora.AddHours(3), EndDate = ahora.AddHours(5), CourseId = cursoPrueba1Db.Id }
+                new Lesson { Name = "Mecánica Clásica", Description = "Leyes de Newton, movimiento y fuerzas.", StartDate = ahora.AddHours(3), EndDate = ahora.AddHours(5), CourseId = fisicaCourseDb.Id, ClassroomId = netAdvanced.Id },
+                new Lesson { Name = "Cálculo Multivariable", Description = "Integrales dobles, triples y campos vectores.", StartDate = ahora.AddHours(25), EndDate = ahora.AddHours(27), CourseId = matesCourseDb.Id, ClassroomId = angularLab.Id },
+                new Lesson { Name = "Lección de prueba 1", Description = "Lección creada 3 horas después del arranque del servidor.", StartDate = ahora.AddHours(1), EndDate = ahora.AddHours(3), CourseId = cursoPrueba1Db.Id }
             );
 
             context.SaveChanges();
