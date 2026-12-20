@@ -23,13 +23,13 @@
   <img src="https://img.shields.io/badge/GitHub%20Actions-CI%2FCD-2088FF?logo=githubactions&logoColor=white" alt="Integración continua">
 </p>
 
-<p align="center">
+<!-- <p align="center">
   <a href="#demo-en-línea"><b>🚀 Demo en línea</b></a> ·
   <a href="docs/guias-por-rol/README.md">🧭 Guías por rol</a> ·
   <a href="#documentación">📖 Documentación</a> ·
   <a href="https://github.com/certidevs/g2_aspnet/wiki">📚 Wiki</a> ·
   <a href="CONTRIBUTING.md">🤝 Contribuir</a>
-</p>
+</p> -->
 
 ![Portada pública de Academy.NET: cabecera con botones de acceso y registro, y contadores de exámenes activos, matrículas registradas y calificaciones publicadas](wwwroot/images/img/Portada.png)
 
@@ -51,22 +51,22 @@
 
 El equipo docente crea exámenes, publica notas y gestiona las matriculaciones. Cada alumno consulta sus exámenes disponibles, su estado de matrícula y sus calificaciones. Al iniciar sesión, cada perfil ve un panel con lo que le corresponde.
 
-| 👨‍🏫 Profesor / Administración | 🎓 Alumno |
+| 👨‍🏫 Profesor | 🎓 Alumno |
 |---|---|
-| ![Panel del profesor: contadores de exámenes abiertos, pendientes de revisión y revisados; tabla de exámenes por curso y alumnos matriculados](wwwroot/images/img/Teacher.png) | ![Panel del alumno: exámenes disponibles para realizar, matrículas activas y notas publicadas](wwwroot/images/img/Student.png) |
-| Gestiona el estado académico del centro: exámenes publicados, alumnos por curso y carga de trabajo. También administra las cuentas de usuario y roles. | Consulta sus exámenes pendientes, ve el progreso de sus matrículas y accede a sus notas publicadas. |
+| <img src="wwwroot/images/img/Teacher.png" style="max-height: 800px; height: auto;" alt="Panel del profesor: contadores de exámenes abiertos, pendientes de revisión y revisados; tabla de exámenes por curso y alumnos matriculados"> | <img src="wwwroot/images/img/Student.png" style="max-height: 800px; height: auto;" alt="Panel del alumno: exámenes disponibles para realizar, matrículas activas y notas publicadas"> |
+| Gestiona el estado académico del centro: exámenes publicados, alumnos por curso y carga de trabajo. | Consulta sus exámenes pendientes, ve el progreso de sus matrículas y accede a sus notas publicadas. |
 | **📝 Creación de exámenes** | **📊 Publicación de notas** |
-| ![Formulario de creación de examen: preguntas, opciones de respuesta, fechas de apertura y cierre, y estados](wwwroot/images/img/FormExam.png) | ![Formulario de notas: valor del 0 al 10, tipo de calificación, comentarios](wwwroot/images/img/Grades.png) |
-| Diseña exámenes personalizados con preguntas y opciones de respuesta, define calendario y publica los resultados cuando estén listos. | Asigna calificaciones por examen y alumno, con tipo de nota (parcial, final, recuperación) y comentarios opcionales. |
+| <img src="wwwroot/images/img/FormExam.png" style="max-height: 600px; height: auto;" alt="Formulario de creación de examen: preguntas, opciones de respuesta, fechas de apertura y cierre, y estados"> | <img src="wwwroot/images/img/Grades.png" style="max-height: 600px; height: auto;" alt="Formulario de notas: valor del 0 al 10, tipo de calificación, comentarios"> |
+| Diseña exámenes personalizados con preguntas y opciones de respuesta, define calendario y publica los resultados cuando estén listos. | Revisa tus calificaciones, con tipo de nota (parcial, final, recuperación) y comentarios. |
 | **📊 Asistencia en tiempo real** | **📋 Gestión de asistencias** |
-| ![Cambio de estado de asistencia sin recargar](wwwroot/images/img/AttendanceTeacher.png) | ![Asistencia en tiempo real](wwwroot/images/img/AttendanceStudent.png) |
+| <img src="wwwroot/images/img/AttendanceTeacher.png" style="max-height: 400px; height: auto;" alt="Cambio de estado de asistencia sin recargar"> | <img src="wwwroot/images/img/AttendanceStudent.png" style="max-height: 400px; height: auto;" alt="Asistencia en tiempo real"> |
 | Marca la asistencia de los alumnos con un solo clic y los cambios se reflejan al instante sin recargar la página. | El alumno ve su propia asistencia actualizada en tiempo real. |
 
 Una cuenta nueva se crea con el rol `Student`: accede a su propio panel y gestiona su perfil hasta que un administrador le asigna otro rol.<!--  Las [guías por rol](docs/guias-por-rol/README.md) explican el uso paso a paso. -->
 
 ## Funciones principales
 
-- 📝 **Exámenes:** creación con preguntas y opciones de respuesta (de 2 a 5 por pregunta), fechas de apertura y cierre, número de intentos y estados (abierto, pendiente de revisión, revisado).
+- 📝 **Exámenes:** creación con preguntas y opciones de respuesta, fechas de apertura y cierre, número de intentos y estados (abierto, pendiente de revisión, revisado).
 - 📋 **Matriculaciones:** inscripción de alumnos en cursos, control de estado de matrícula (pendiente, activa, completada), consulta de plazas disponibles y listado de alumnos por curso.
 - 📊 **Calificaciones:** publicación de notas por examen y alumno, con tipo de calificación (parcial, final, recuperación), valor numérico del 0 al 10 y comentarios opcionales.
 - 👥 **Asistencias con AJAX:** cambio de estado de asistencia (presente, ausente, tarde, justificado) sin recargar la página, con actualización inmediata del badge de estado tanto para el profesor como para el alumno.
@@ -85,14 +85,14 @@ Una cuenta nueva se crea con el rol `Student`: accede a su propio panel y gestio
 | Pruebas | Pruebas unitarias y de integración sobre controladores y servicios |
 | Despliegue | Docker, GitHub Actions |
 
-<details>
+<!-- <details>
 <summary><b>Ver arquitectura de la plataforma</b></summary>
 
 ![Arquitectura de Academy.NET: el navegador accede por HTTPS a la aplicación ASP.NET Core MVC, que usa Entity Framework Core con SQLite para persistencia; GitHub publica las versiones con GitHub Actions.](docs/img/arquitectura-academy.png)
 
 La [guía de arquitectura](docs/arquitectura.md) explica cada capa sin tecnicismos, y [Docker](docs/despliegue.md) detalla cómo desplegarla con contenedores.
 
-</details>
+</details> -->
 
 ## Ejecutar en local
 
@@ -144,14 +144,15 @@ Grupo 2 — Academy.NET:
 
 <table>
   <tr>
-    <td align="center"><a href="https://github.com/"><img src="https://github.com/.png?size=100" width="80" alt=""><br><sub><b>Alfonso</b></sub></a></td>
-    <td align="center"><a href="https://github.com/"><img src="https://github.com/.png?size=100" width="80" alt=""><br><sub><b>Integrante 2</b></sub></a></td>
-    <td align="center"><a href="https://github.com/"><img src="https://github.com/.png?size=100" width="80" alt=""><br><sub><b>Integrante 3</b></sub></a></td>
-    <td align="center"><a href="https://github.com/"><img src="https://github.com/.png?size=100" width="80" alt=""><br><sub><b>Integrante 4</b></sub></a></td>
+    <td align="center"><a href="https://github.com/"><img src="https://github.com/alfonvazquez.png?size=100" width="80" alt=""><br><sub><b>Alfonso</b></sub></a></td>
+    <td align="center"><a href="https://github.com/"><img src="https://github.com/rubenbitrian.png?size=100" width="80" alt=""><br><sub><b>Integrante 2</b></sub></a></td>
+    <td align="center"><a href="https://github.com/"><img src="https://github.com/Poulgar.png?size=100" width="80" alt=""><br><sub><b>Integrante 3</b></sub></a></td>
+    <td align="center"><a href="https://github.com/"><img src="https://github.com/Dracorufo.png?size=100" width="80" alt=""><br><sub><b>Integrante 4</b></sub></a></td>
   </tr>
 </table>
 
 Desarrollado por el Grupo 2 como plataforma de gestión académica.
+Con aportaciones de los mentores Alan Sastre ([alansastre](https://github.com/alansastre)) y María del Olmo ([mariadelolmo-cdevs](https://github.com/mariadelolmo-cdevs)).
 
 ## Licencia
 
