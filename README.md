@@ -112,8 +112,8 @@ dotnet run --project G2AspNet.csproj --launch-profile http
 
 Abre <http://localhost:5000> (o <https://localhost:5001>). Si ves la portada de Academy.NET, la plataforma funciona.
 
-> [!TIP]
-> Las cuentas de prueba de cada perfil están en [Demostración](docs/demo.md). En ese recorrido, el profesor crea un examen, el alumno se matricula y publica su nota, y el administrador gestiona usuarios.
+<!-- > [!TIP]
+> Las cuentas de prueba de cada perfil están en [Demostración](docs/demo.md). En ese recorrido, el profesor crea un examen, el alumno se matricula y publica su nota, y el administrador gestiona usuarios. -->
 
 ## Compilar y probar
 
